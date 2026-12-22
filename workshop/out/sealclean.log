@@ -1,0 +1,18 @@
+ruled 3696 nothing left of ['3D966']
+traced again 3695
+usual half width 20.7
+mended 2241
+flooded area percentiles [ 0.   7.2 10.8 16.8 22.3 27.6]
+Traceback (most recent call last):
+  File "/home/claude/w/code/seal_repair.py", line 28, in <module>
+    N[0x3F117]=[q for q in g(0x3F117) if cen(q)[0]<470]+fit(seal(0x591C),(480,12,755,757))
+                                                            ~~~~^^^^^^^^
+  File "/home/claude/w/code/seal_repair.py", line 20, in <lambda>
+    sk=read_skb(O+'sk_seal.skb'); g=lambda c: unpack(sk[c])[1]; seal=lambda u: g([c for c in INV[u] if c in sk and c not in ASM][0]); N={}
+                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+cleaned 439 of 10966
+361 Counter({'all seal parts': 253, 'some modern strokes': 102, 'glyphwiki': 6})
+empty []
+written 11327
+SEALDONE

@@ -1,0 +1,57 @@
+# Provenance
+
+Both fonts are inked by a program that paints over pen paths. A pen path is a line down the middle of each stroke, with a width at every point. This file says where the 172,636 pen paths came from, under which licence, and what I looked at and left out.
+
+The counts are for Wodewose. In Ringmend, 215 of the characters that this table counts as made here are traced from Noto instead: the Greek letters, those Cyrillic letters that don't look like a Latin one, and the Fraktur alphabets. Letters built from them are partly Noto's too. The file `licence-by-range.csv` has the truth for each family, character by character.
+
+## Used
+
+| Source | Characters | What was taken | Version | Licence |
+| --- | ---: | --- | --- | --- |
+| [GlyphWiki](https://glyphwiki.org) | 112,571 | Stroke data for Han, Tangut, kana, some Jurchen and a few symbols | Dump of 21 December 2026 | Free for any use, no warranty |
+| [Noto fonts](https://github.com/notofonts/notofonts.github.io) | 27,116 | Centre lines of the outlines, and the shaping rules | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
+| [Noto Sans Gurung Khema](https://github.com/notofonts/gurung-khema) and [Noto Serif Ol Onal](https://github.com/notofonts/ol-onal) | in Noto's count | Built here from the project sources, because no release exists yet | Commits f41f88e and f869167 | SIL OFL 1.1 |
+| [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | 10,968 | Centre lines of its traced seals | Commit 9743369, 22 September 2026 | SIL OFL 1.1 |
+| [New Gardiner](https://github.com/nederhof/newgardiner) | 3,430 | Centre lines of Egyptian Hieroglyphs Extended-A | Commit ada0a76, 24 November 2026 | SIL OFL 1.1 |
+| [GNU Unifont](https://unifoundry.com/unifont/) | 894 | Its 16-pixel drawings, turned into pen paths | 18.0.02 | SIL OFL 1.1 |
+| [Fairfax HD](https://github.com/kreativekorp/open-relay) | 548 | Rare Latin and Cyrillic letters, legacy computing symbols | Commit 00c1567, 12 December 2026 | SIL OFL 1.1 |
+| Aegyptus by George Douros | 549 | Hieroglyphs that New Gardiner lacks | 6.17, from the Debian package fonts-ancient-scripts 2.60-5 | "Fonts are free for any use" |
+| [Kanchenjunga](https://github.com/silnrsi/font-kanchenjunga), [Zaghawa Beria](https://github.com/silnrsi/font-zaghawa-beria) and [Scheherazade New](https://github.com/silnrsi/font-scheherazade) by SIL | 119 | Kirat Rai, Beria Erfe and eleven Arabic characters | Commits 5d9b992, 1cdc2b6 and 6e9c3b7 | SIL OFL 1.1 |
+| [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg | 43 | New musical symbols | The release font file, downloaded 22 December 2026 | SIL OFL 1.1 |
+| [Unicode Character Database](https://www.unicode.org/Public/18.0.0/ucd/) | | Names, categories, blocks and the source tables for seals, Tangut and Jurchen | 18.0.0 | Unicode License v3 |
+
+The licence texts are in the `licences` folder. The Aegyptus fonts changed their licence after the version used here. The Debian package records the terms that version was published under, and its copyright file is in the folder too.
+
+## Made here
+
+| What | Characters |
+| --- | ---: |
+| Latin, Greek and Cyrillic letters, figures and punctuation, typed out as point recipes | 549 |
+| Symbols drawn stroke by stroke, such as the asteroids and the signs of alchemy | 133 |
+| Accented letters, small capitals, letterlike symbols and the like, built from those | 2,214 |
+| Hangul syllables and jamo, from an original set of parts | 11,620 |
+| Box drawing, blocks, braille, tally marks and other shapes that follow a rule | 1,398 |
+| Seals pieced together from parts of the Kaiyuan seals. 102 of them needed some modern strokes and 6 fall back on GlyphWiki | 360 |
+| Odds and ends, such as the stacked Arabic honorifics and sixteen hieroglyphs | 105 |
+
+Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else behind the features were drawn here as well. The rules that put accents on letters outside Latin, Greek and Cyrillic, hang the marks of Garay, Tai Yo and Tulu-Tigalari, stack Tulu-Tigalari consonants and group hieroglyphs were written here too.
+
+## Looked at, not copied
+
+- The Unicode code charts, to tell which character is which and to catch wrong drawings. I had them open for the hieroglyphs, the seals, Jurchen, the chant signs of Znamenny notation, the newest symbols and any letter that looked doubtful. Sixteen hieroglyphs were composed or redrawn with the chart beside me. No outline was traced or taken from a chart.
+- The Jurchen scans of BabelStone, only to match characters to their numbers. Their terms allow use but not sale, which does not fit the OFL.
+- [Yi Bai's table of character parts](https://github.com/yi-bai/ids) (MIT licence, commit 2f5edf5) and Noto Serif Tangut. A program compared the finished characters with them to find mistakes. Nothing from them is in the fonts.
+
+## Left out
+
+- The Baravu Tulu font, because its repository has no licence.
+- The JSesh and Unicodia hieroglyphs, because their licences do not fit the OFL.
+- The Tifinagh in the merged Noto font. It has a Tuareg variant in which two pairs of letters look the same, so these fonts follow Noto Sans Tifinagh.
+- Fieldhand, the brush font in progress in Coonie's Font Workshop. It gave this project the idea of a brush engine, but no file, outline or line of code.
+
+## The licence of the result
+
+- Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
+- The two Han B files hold nothing but GlyphWiki's Han, so that choice covers them as whole files.
+- The other 16 font files are under the SIL Open Font License 1.1 as files, because they contain outlines traced from fonts under that licence.
+- LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.

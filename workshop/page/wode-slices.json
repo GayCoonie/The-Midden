@@ -1,0 +1,152 @@
+[
+ {
+  "file": "wode-core.woff2",
+  "bytes": 2052036,
+  "chars": 4502,
+  "from": "Wodewose-Variable.ttf"
+ },
+ {
+  "file": "wode-color.woff2",
+  "bytes": 4941780,
+  "chars": 7268,
+  "from": "Wodewose-Color.ttf"
+ },
+ {
+  "file": "wode-flat.woff2",
+  "bytes": 6525428,
+  "chars": 7268,
+  "from": "Wodewose-ColorFlat.ttf"
+ },
+ {
+  "file": "wode-scripts.woff2",
+  "bytes": 7734004,
+  "chars": 12555,
+  "from": "Wodewose-Regular.ttf"
+ },
+ {
+  "file": "wode-symbols.woff2",
+  "bytes": 2244256,
+  "chars": 6845,
+  "from": "Wodewose-Regular.ttf"
+ },
+ {
+  "file": "wode-old.woff2",
+  "bytes": 6901296,
+  "chars": 12068,
+  "from": "WodewoseOld-Regular.ttf"
+ },
+ {
+  "file": "wode-signs.woff2",
+  "bytes": 9155260,
+  "chars": 821,
+  "from": "WodewoseSigns-Regular.ttf"
+ },
+ {
+  "file": "wode-hana1.woff2",
+  "bytes": 4094912,
+  "chars": 9582,
+  "from": "WodewoseHanA-Regular.ttf"
+ },
+ {
+  "file": "wode-hana2.woff2",
+  "bytes": 3450760,
+  "chars": 6998,
+  "from": "WodewoseHanA-Regular.ttf"
+ },
+ {
+  "file": "wode-hana3.woff2",
+  "bytes": 3762716,
+  "chars": 6996,
+  "from": "WodewoseHanA-Regular.ttf"
+ },
+ {
+  "file": "wode-hana4.woff2",
+  "bytes": 3418720,
+  "chars": 6592,
+  "from": "WodewoseHanA-Regular.ttf"
+ },
+ {
+  "file": "wode-hana5.woff2",
+  "bytes": 4827168,
+  "chars": 11527,
+  "from": "WodewoseHanA-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb1.woff2",
+  "bytes": 3620376,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb2.woff2",
+  "bytes": 3824736,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb3.woff2",
+  "bytes": 3903580,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb4.woff2",
+  "bytes": 4120656,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb5.woff2",
+  "bytes": 4203204,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb6.woff2",
+  "bytes": 4349280,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb7.woff2",
+  "bytes": 3934544,
+  "chars": 7544,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanb8.woff2",
+  "bytes": 3882384,
+  "chars": 7542,
+  "from": "WodewoseHanB-Regular.ttf"
+ },
+ {
+  "file": "wode-hanc1.woff2",
+  "bytes": 3335040,
+  "chars": 6885,
+  "from": "WodewoseHanC-Regular.ttf"
+ },
+ {
+  "file": "wode-hanc2.woff2",
+  "bytes": 3120316,
+  "chars": 6885,
+  "from": "WodewoseHanC-Regular.ttf"
+ },
+ {
+  "file": "wode-hanc3.woff2",
+  "bytes": 3581588,
+  "chars": 6885,
+  "from": "WodewoseHanC-Regular.ttf"
+ },
+ {
+  "file": "wode-hanc4.woff2",
+  "bytes": 3662060,
+  "chars": 6885,
+  "from": "WodewoseHanC-Regular.ttf"
+ },
+ {
+  "file": "wode-hanc5.woff2",
+  "bytes": 3603372,
+  "chars": 6883,
+  "from": "WodewoseHanC-Regular.ttf"
+ }
+]

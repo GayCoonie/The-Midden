@@ -1,0 +1,28 @@
+    13 R NotoZnamennyMusicalNotation: 38 of 187 differ [66, 67, 68, 69, 70, 80, 87, 88]
+   113 W NotoSansDuployan: 5810 of 6000 differ [111, 114, 115, 116, 117, 118, 119, 120]
+   113 W NotoSansDuployan: 803 of 804 differ [6004, 6005, 6006, 6007, 6008, 6009, 6011, 6012]
+   123 R NotoSansDuployan: 803 of 804 differ [6004, 6005, 6006, 6007, 6008, 6009, 6011, 6012]
+   128 R NotoSansDuployan: 5810 of 6000 differ [111, 114, 115, 116, 117, 118, 119, 120]
+   352 W his: 4468 of 6000 differ [8, 9, 10, 12, 13, 14, 15, 16]
+   361 W his: 3678 of 4326 differ [7111, 7112, 7113, 7114, 7115, 7117, 7118, 7119]
+   389 R his: 3678 of 4326 differ [7111, 7112, 7113, 7114, 7115, 7117, 7118, 7119]
+   395 R his: 4468 of 6000 differ [8, 9, 10, 12, 13, 14, 15, 16]
+   409 W liv: 5589 of 6000 differ [35, 36, 37, 38, 39, 40, 41, 42]
+   417 W liv: 5730 of 6000 differ [6096, 6097, 6098, 6099, 6100, 6101, 6102, 6103]
+   427 W liv: 5584 of 6000 differ [12133, 12134, 12135, 12136, 12137, 12138, 12139, 12140]
+   427 W liv: 193 of 207 differ [24278, 24279, 24280, 24282, 24284, 24285, 24286, 24287]
+   436 W liv: 5353 of 6000 differ [18156, 18157, 18158, 18159, 18160, 18161, 18162, 18163]
+   459 R liv: 5589 of 6000 differ [35, 36, 37, 38, 39, 40, 41, 42]
+   470 R liv: 5730 of 6000 differ [6096, 6097, 6098, 6099, 6100, 6101, 6102, 6103]
+   492 R liv: 5584 of 6000 differ [12133, 12134, 12135, 12136, 12137, 12138, 12139, 12140]
+   493 R liv: 193 of 207 differ [24278, 24279, 24280, 24282, 24284, 24285, 24286, 24287]
+   502 R liv: 5353 of 6000 differ [18156, 18157, 18158, 18159, 18160, 18161, 18162, 18163]
+compared 460574 inked outlines in 164 jobs | differ 74454 {'R_NotoZnamennyMusicalNotation': 38, 'W_NotoSansDuployan': 6613, 'R_NotoSansDuployan': 6613, 'W_his': 8146, 'R_his': 8146, 'W_liv': 22449, 'R_liv': 22449} 1627 s
+fixed R NotoZnamennyMusicalNotation 187
+fixed W NotoSansDuployan 6804
+fixed R NotoSansDuployan 6804
+fixed W his 11396
+fixed R his 11396
+fixed W liv 24207
+fixed R liv 24207
+VERIFYDONE

@@ -1,0 +1,29 @@
+   2.7 W volume 2 {'his': 6898, 'xcomp': 14, 'NotoSerifTodhri': 52, 'xgw': 49, 'xpx': 74, 'NotoSerifYezidi': 47, 'NotoSerifOldUyghur': 26, 'NotoSerifAhom': 65, 'NotoSerifDogra': 60, 'NotoSerifMakasar': 25, 'proc': 311, 'xegy': 3995, 'NotoMusic': 70, 'NotoSerifOttomanSiyaq': 61} 11747
+   accents copied into the Old volume: 328
+   3.0   xcomp 14 of 14
+   3.0   xgw 49 of 49
+   3.0   xpx 74 of 74
+   3.1   proc 311 of 311
+   4.2   xegy 3995 of 3995
+   4.3   NotoMusic 70 of 70
+   8.8   part his 11435 chars 6898 + 8
+   8.8   part NotoSerifAhom 79 chars 65 + 0
+   8.8   part NotoSerifDogra 122 chars 60 + 0
+   8.8   part NotoSerifYezidi 49 chars 47 + 0
+   8.8   part NotoSerifOldUyghur 101 chars 26 + 0
+   8.8   part NotoSerifMakasar 29 chars 25 + 0
+   8.9   part NotoSerifTodhri 62 chars 52 + 0
+   8.9   part NotoSerifOttomanSiyaq 63 chars 61 + 0
+  11.1  merged 16786
+  14.4   inked his 11395 of 11435
+  14.4   inked NotoSerifAhom 78 of 79
+  14.4   inked NotoSerifDogra 119 of 122
+  14.4   inked NotoSerifYezidi 48 of 49
+  14.4   inked NotoSerifOldUyghur 99 of 101
+  14.4   inked NotoSerifMakasar 28 of 29
+  14.5   inked NotoSerifTodhri 61 of 62
+  14.5   inked NotoSerifOttomanSiyaq 62 of 63
+   groups: signs 5067 flat 229 small copies 35927 glyphs now 52729
+   marks that can sit on any letter: 376 taught to act like fatha and kasra: 0
+  19.0  grafting eyes 413296 861072
+  21.4 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 12898932 glyphs 52766 chars 12102

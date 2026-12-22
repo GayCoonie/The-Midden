@@ -1,0 +1,152 @@
+[
+ {
+  "file": "ring-core.woff2",
+  "bytes": 2545744,
+  "chars": 4502,
+  "from": "Ringmend-Variable.ttf"
+ },
+ {
+  "file": "ring-color.woff2",
+  "bytes": 6097440,
+  "chars": 7268,
+  "from": "Ringmend-Color.ttf"
+ },
+ {
+  "file": "ring-flat.woff2",
+  "bytes": 6073832,
+  "chars": 7268,
+  "from": "Ringmend-ColorFlat.ttf"
+ },
+ {
+  "file": "ring-scripts.woff2",
+  "bytes": 9769752,
+  "chars": 12555,
+  "from": "Ringmend-Regular.ttf"
+ },
+ {
+  "file": "ring-symbols.woff2",
+  "bytes": 2880304,
+  "chars": 6845,
+  "from": "Ringmend-Regular.ttf"
+ },
+ {
+  "file": "ring-old.woff2",
+  "bytes": 9150116,
+  "chars": 12068,
+  "from": "RingmendOld-Regular.ttf"
+ },
+ {
+  "file": "ring-signs.woff2",
+  "bytes": 12033568,
+  "chars": 821,
+  "from": "RingmendSigns-Regular.ttf"
+ },
+ {
+  "file": "ring-hana1.woff2",
+  "bytes": 5399656,
+  "chars": 9582,
+  "from": "RingmendHanA-Regular.ttf"
+ },
+ {
+  "file": "ring-hana2.woff2",
+  "bytes": 4677664,
+  "chars": 6998,
+  "from": "RingmendHanA-Regular.ttf"
+ },
+ {
+  "file": "ring-hana3.woff2",
+  "bytes": 5252724,
+  "chars": 6996,
+  "from": "RingmendHanA-Regular.ttf"
+ },
+ {
+  "file": "ring-hana4.woff2",
+  "bytes": 4686308,
+  "chars": 6592,
+  "from": "RingmendHanA-Regular.ttf"
+ },
+ {
+  "file": "ring-hana5.woff2",
+  "bytes": 6074064,
+  "chars": 11527,
+  "from": "RingmendHanA-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb1.woff2",
+  "bytes": 4816196,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb2.woff2",
+  "bytes": 5158560,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb3.woff2",
+  "bytes": 5293608,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb4.woff2",
+  "bytes": 5661464,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb5.woff2",
+  "bytes": 5830312,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb6.woff2",
+  "bytes": 6103956,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb7.woff2",
+  "bytes": 5424432,
+  "chars": 7544,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanb8.woff2",
+  "bytes": 5311316,
+  "chars": 7542,
+  "from": "RingmendHanB-Regular.ttf"
+ },
+ {
+  "file": "ring-hanc1.woff2",
+  "bytes": 4573580,
+  "chars": 6885,
+  "from": "RingmendHanC-Regular.ttf"
+ },
+ {
+  "file": "ring-hanc2.woff2",
+  "bytes": 4206004,
+  "chars": 6885,
+  "from": "RingmendHanC-Regular.ttf"
+ },
+ {
+  "file": "ring-hanc3.woff2",
+  "bytes": 4906940,
+  "chars": 6885,
+  "from": "RingmendHanC-Regular.ttf"
+ },
+ {
+  "file": "ring-hanc4.woff2",
+  "bytes": 5198076,
+  "chars": 6885,
+  "from": "RingmendHanC-Regular.ttf"
+ },
+ {
+  "file": "ring-hanc5.woff2",
+  "bytes": 5101896,
+  "chars": 6883,
+  "from": "RingmendHanC-Regular.ttf"
+ }
+]

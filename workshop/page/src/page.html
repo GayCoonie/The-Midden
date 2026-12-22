@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Midden: Wodewose and Ringmend</title>
+<meta name="description" content="A rubbish heap of letters: play with two typefaces that each hold every graphic character in Unicode 18.">
+<style id="faces">/*FACES*/</style>
+<script type="text/plain" id="gradient">/*GRADIENT*/</script>
+<script type="text/plain" id="flat">/*FLAT*/</script>
+<script>
+/* The color fonts come in two kinds. Chrome and Firefox draw gradients. Safari, and so every iPhone, draws only flat layers, whatever it says it supports.
+   So the page draws one small glyph that shows up red where gradients work, looks at the pixel, and then loads the kind that this browser can draw. Add ?flat to the address to see the flat kind anywhere. */
+window.MIDDEN_KIND = (async () => {
+  let ok; const root = document.documentElement, get = id => document.getElementById(id);
+  try {
+    const f = new FontFace('Dip', Uint8Array.from(atob('/*DIP*/'), c => c.charCodeAt(0)).buffer); document.fonts.add(await f.load());
+    const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.font = '24px Dip'; x.fillText('A', 0, 24);
+    const p = x.getImageData(12, 12, 1, 1).data; ok = p[0] > 200 && p[1] < 60 && p[3] > 200; document.fonts.delete(f);
+  } catch { ok = false; }      /* flat layers work everywhere, so they are the answer whenever something goes wrong */
+  if (/[?&]flat\b/.test(location.search)) ok = false;
+  root.classList.toggle('flat', !ok); get('faces').append('\n' + get(ok ? 'gradient' : 'flat').textContent); get('gradient').remove(); get('flat').remove();
+  return ok ? 'gradient' : 'flat';
+})();
+</script>
+<style id="palettes">/*PALETTES*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="lay sky" id="top">
+  <div class="wall w" aria-hidden="true" data-wall="✶ ☾ ✧ ❦ ☄ ✦ ☽ ✷ "></div>
+  <h1 class="title"><small class="wc alive" data-alive="W" data-pal="w4">The</small> <span class="rc alive" data-alive="R" data-pal="r1">Midden</span></h1>
+  <p class="lead">A midden is an old rubbish heap. Archaeologists love them and so do raccoons. This one is stocked with two typefaces, and each of them holds all 172,636 graphic characters in Unicode 18.</p>
+  <p class="lead">The letters are alive, so poke them. The rubbish is loose, so throw it.</p>
+  <nav class="go" aria-label="Parts of the heap"><a class="btn hot" href="#mess">Make a mess</a><a class="btn" href="#paint">Paint with a tail</a><a class="btn" href="#tongues">Say it older</a><a class="btn" href="#heap">Dig through the heap</a><a class="btn" href="#guide">Learn their habits</a><button class="btn tip" type="button" id="tip">Tip out another bin</button></nav>
+  <div class="scene" id="scene"></div>
+  <div class="pit" id="pit" aria-hidden="true"></div>
+</header>
+
+<section class="lay mess" id="mess">
+  <div class="wall" aria-hidden="true" data-wall="🥫🦴🐟🗑🍕👢🧦🍌🥡🪣🧸📼🍖🫙🔑"></div>
+  <h2 data-alive="R" class="alive rc" data-pal="r1">Make a mess</h2>
+  <p class="lead">Type on the bench. Turn things on until it stops looking respectable.</p>
+  <div class="bench">
+    <div class="stagebox" id="stagebox"><textarea id="stage" aria-label="Your text" spellcheck="false" dir="auto" rows="3"></textarea><div id="poked" class="alive" hidden></div></div>
+    <form class="tools" id="tools" onsubmit="return false">
+      <fieldset class="big"><legend>Typeface</legend><div class="picks" id="fontpick"></div></fieldset>
+      <fieldset><legend>Color</legend><div class="picks" id="palpick"></div><p class="flatnote">This browser draws the colors flat. Chrome and Firefox on a computer add gradients.</p>
+        <div class="row" style="margin-top:.7rem"><label class="row">Ink <input type="color" id="inkcol" value="#1d1129"></label><label class="row">Ground <input type="color" id="ground" value="#ece6ff"></label></div></fieldset>
+      <fieldset><legend>Shape</legend>
+        <label class="slide"><span>Size</span><input type="range" id="size" min="14" max="420" value="120"><output id="size_"></output></label>
+        <label class="slide"><span id="axname">Mend</span><input type="range" id="axis" min="0" max="100" value="0"><output id="axis_"></output></label>
+        <label class="slide"><span>Spacing</span><input type="range" id="track" min="-12" max="60" value="0"><output id="track_"></output></label>
+        <label class="slide"><span>Lines</span><input type="range" id="lead" min="70" max="220" value="112"><output id="lead_"></output></label>
+      </fieldset>
+      <fieldset><legend>Habits</legend><div class="picks" id="feats"></div></fieldset>
+      <div class="row"><button class="btn hot" id="throw">Throw in a phrase</button><button class="btn" id="shuffle">Shuffle the lot</button><button class="btn" id="breathe" aria-pressed="false">Let it breathe</button><button class="btn" id="poke" aria-pressed="false">Poke the letters</button></div>
+      <div class="row"><button class="btn" id="css">Copy the CSS</button><button class="btn" id="link">Copy a link</button><button class="btn" id="save">Save as a picture</button><button class="btn" id="print">Print it</button></div>
+      <div class="say" id="say" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="lay paint" id="paint">
+  <div class="wall w" aria-hidden="true" data-wall="❦ ✒ ❧ ✎ ⁊ ꝑ ꝓ ꝝ ꝭ ⸙ ☙ "></div>
+  <h2 data-alive="W" class="alive wc" data-pal="w1">Paint with a tail</h2>
+  <p class="lead">Drag on the paper. These are small cousins of the two brushes that inked the fonts.</p>
+  <div class="easel"><canvas id="canvas" aria-label="Painting area. Drag to paint."></canvas></div>
+  <div class="kit"><fieldset><legend class="gone">Brush</legend><div class="picks" id="brushpick"></div></fieldset>
+    <label class="slide" style="min-width:min(100%,22rem)"><span>Thickness</span><input type="range" id="fat" min="8" max="90" value="38"><output id="fat_"></output></label>
+    <fieldset><legend class="gone">Paint</legend><div class="picks" id="paintpick"></div></fieldset>
+    <div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="wipe">Wipe it clean</button><button class="btn hot" id="keep">Save the painting</button></div></div>
+</section>
+
+<section class="lay tongues" id="tongues">
+  <div class="wall" aria-hidden="true" data-wall="ᚠᛟᚱᚦᚹᚨᛉᛗ𐌲𐌿𐍄𐌰ⰰⰱⰲ𐀀𐀁𐀂"></div>
+  <h2 data-alive="W" class="alive wc" data-pal="w4">Say it older</h2>
+  <p class="lead">Every script in Unicode, dead or alive. Tap a line to put it on the bench.</p>
+  <div class="picks" id="tonguepick"></div>
+  <div id="tongue"></div>
+</section>
+
+<section class="lay heap" id="heap">
+  <div class="wall" aria-hidden="true" data-wall="𓀀𓂀𓆣𓃭𓅓𓋹𓊹𓆏𓃠𓄿𓆓𓇳𒀀𒀭𒂗𒈗"></div>
+  <h2 data-alive="R" class="alive rc" data-pal="r3">The whole heap</h2>
+  <p class="lead">All 172,636 of them. Search by name or code point, or paste a character to find out what it is.</p>
+  <div class="find"><label class="gone" for="q">Search</label><input id="q" type="search" placeholder="raccoon, U+1F99D, thorn"><label class="gone" for="blk">Block</label><select id="blk"></select><button class="btn hot" id="lucky">Pull one out at random</button></div>
+  <p class="say" id="found" role="status" style="color:var(--plum);margin:.7rem 0 0"></p>
+  <div class="dig"><div class="look" id="look"><div class="pair"><div class="w" id="lw"></div><div style="font-variation-settings:'MEND' 0" id="lr"></div></div><h3 id="lname"></h3><p id="lmeta"></p><p id="lsrc"></p><div class="row"><button class="btn hot" id="tobench">Put it on the bench</button><button class="btn" id="copychar">Copy it</button></div></div>
+  <div class="grid" id="grid" tabindex="0" aria-label="Characters"><div class="in" id="in"></div></div></div>
+  <div class="picks" id="gridfont" style="margin-top:1rem"></div>
+</section>
+
+<section class="lay guide" id="guide">
+  <div class="wall w" aria-hidden="true" data-wall="þȝæſꝛ⁊ꝑꝓꝯꝰꝝꝭƿðꝥꝗ"></div>
+  <h2 data-alive="W" class="alive wc" data-pal="w3">Their habits</h2>
+  <p class="lead">Each font carries OpenType features. In an app that supports them they live under stylistic sets, ligatures or typography settings. Flip them here to see what they do.</p>
+  <h3 class="w">Wodewose behaves like a scribe</h3><ul class="demos" id="demoW"></ul>
+  <h3 style="font-variation-settings:'MEND' 0">Ringmend behaves like a raccoon</h3><ul class="demos" id="demoR"></ul>
+</section>
+
+<footer class="lay rock" id="rock">
+  <div class="wall" aria-hidden="true" data-wall="🦴💀🐚🦷🪨⚱🏺🪦⚙🔩"></div>
+  <h2 data-alive="R" class="alive rc" data-pal="r2">Bedrock</h2>
+  <div class="bed"><div>
+  <p class="lead">A program with two brushes inked every glyph. The nib that made Wodewose is wide, flat and tilted at 40 degrees, and it runs dry. The brush that made Ringmend is a raccoon’s tail.</p>
+  <p>The brushes need something to trace, so each character has a pen path. Some were drawn for these fonts. Most came from people who gave their drawings away.</p>
+  <p>Both families are free. The files come under the SIL Open Font License 1.1, and whatever was drawn or written for them here is also yours under CC BY 4.0, MIT or Apache 2.0, as you like. The fonts, the manuals, the charts of every glyph, the source code and the full list of credits are <a href="https://github.com/GayCoonie/The-Midden">on GitHub</a>.</p>
+  <p class="w" style="font-size:1.7rem;line-height:1.25">Wodewose is Middle English for the wild man of the woods.</p><p>Ringmend takes its name from a line of Coonie’s about the rings they mend.</p>
+  <a class="btn" href="#top">Climb back out</a></div>
+  <ul class="tally" id="tally"></ul></div>
+  <div class="fossils wc alive" data-alive="W" id="fossils">🦕🐚🦴🦖🐌🦷🐢</div>
+</footer>
+<script>/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

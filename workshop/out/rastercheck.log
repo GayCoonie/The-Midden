@@ -1,0 +1,19 @@
+Ringmend-Regular.ttf              glyphs  38203 drawn  114608 errors 1 [(300, 11841, 'n0.uniFDFD', 'FT_Exception:  (raster overflow)')] no ink 0 [] 26 s
+RingmendHanA-Regular.ttf          glyphs  42057 drawn  126171 errors 0 [] no ink 0 [] 65 s
+RingmendHanB-Regular.ttf          glyphs  60355 drawn  181065 errors 0 [] no ink 0 [] 105 s
+RingmendHanC-Regular.ttf          glyphs  34428 drawn  103284 errors 0 [] no ink 0 [] 51 s
+RingmendOld-Regular.ttf           glyphs  52672 drawn  158016 errors 0 [] no ink 0 [] 45 s
+RingmendSigns-Regular.ttf         glyphs  47563 drawn  142689 errors 0 [] no ink 0 [] 20 s
+Ringmend-Color.ttf                glyphs  37985 drawn  113955 errors 0 [] no ink 0 [] 17 s
+Ringmend-Variable.ttf           0 glyphs   4972 drawn   14899 errors 17 [(300, 2438, 'u1F130', 'FT_Exception:  (raster overflow)'), (300, 2440, 'u1F132', 'FT_Exception:  (raster overflow)'), (300, 2441, 'u1F133', 'FT_Exception:  (raster overflow)')] no ink 0 [] 19 s
+Ringmend-Variable.ttf         100 glyphs   4972 drawn   14899 errors 17 [(300, 2438, 'u1F130', 'FT_Exception:  (raster overflow)'), (300, 2440, 'u1F132', 'FT_Exception:  (raster overflow)'), (300, 2441, 'u1F133', 'FT_Exception:  (raster overflow)')] no ink 0 [] 27 s
+Wodewose-Regular.ttf              glyphs  38136 drawn  114407 errors 1 [(300, 11774, 'n0.uniFDFD', 'FT_Exception:  (raster overflow)')] no ink 0 [] 31 s
+WodewoseHanB-Regular.ttf          glyphs  60353 drawn  181059 errors 0 [] no ink 0 [] 104 s
+WodewoseHanA-Regular.ttf          glyphs  42055 drawn  126165 errors 0 [] no ink 0 [] 61 s
+WodewoseOld-Regular.ttf           glyphs  52766 drawn  158298 errors 0 [] no ink 0 [] 39 s
+WodewoseHanC-Regular.ttf          glyphs  34426 drawn  103278 errors 0 [] no ink 0 [] 41 s
+WodewoseSigns-Regular.ttf         glyphs  47561 drawn  142683 errors 0 [] no ink 0 [] 14 s
+Wodewose-Color.ttf                glyphs  25693 drawn   77079 errors 0 [] no ink 0 [] 13 s
+Wodewose-Variable.ttf           0 glyphs   4905 drawn   14715 errors 0 [] no ink 0 [] 12 s
+Wodewose-Variable.ttf         100 glyphs   4905 drawn   14715 errors 0 [] no ink 0 [] 14 s
+freetype 2.13.2 | glyphs 634007 | pictures 1901985 | errors 36 | outlines without ink 0

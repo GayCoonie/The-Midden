@@ -1,0 +1,22 @@
+09:10:17 start
+09:10:22 where: 172636 found 172634 [('han', 102999), ('liv', 12921), ('sealx', 11328), ('hangul', 11172), ('sini', 7111), ('his', 6899), ('core', 4486), ('xegy', 3995), ('kana
+09:10:27 pagedata: data.js 251632
+09:13:51 volumes built
+  21.2 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 17912688 glyphs 52672 chars 12102
+  21.4 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 12898932 glyphs 52766 chars 12102
+  48.8 saved /home/claude/w/fonts/Wodewose-Regular.ttf 21300564 glyphs 38136 chars 23656
+  52.3 saved /home/claude/w/fonts/Ringmend-Regular.ttf 29895600 glyphs 38203 chars 23656
+  39.8 saved /home/claude/w/fonts/WodewoseSigns-Regular.ttf 17651392 glyphs 47561 chars 823
+  43.5 saved /home/claude/w/fonts/RingmendSigns-Regular.ttf 24867892 glyphs 47563 chars 823
+  16.3 saved /home/claude/w/fonts/WodewoseHanA-Regular.ttf 32210688 glyphs 42055 chars 41696
+  23.1 saved /home/claude/w/fonts/RingmendHanA-Regular.ttf 47791540 glyphs 42057 chars 41696
+  29.0 saved /home/claude/w/fonts/WodewoseHanB-Regular.ttf 52068584 glyphs 60353 chars 60351
+  18.0 saved /home/claude/w/fonts/WodewoseHanC-Regular.ttf 28418276 glyphs 34426 chars 34424
+  36.3 saved /home/claude/w/fonts/RingmendHanB-Regular.ttf 77794396 glyphs 60355 chars 60351
+  20.0 saved /home/claude/w/fonts/RingmendHanC-Regular.ttf 42877600 glyphs 34428 chars 34424
+ASMDONE
+09:14:02 variable: /home/claude/w/fonts/Wodewose-Variable.ttf 3986692 glyphs 4905 moving 4887 | /home/claude/w/fonts/Ringmend-Variable.ttf 5134492 glyphs 4972 moving 4952
+09:14:47 colour: /home/claude/w/fonts/Wodewose-Color.ttf 13742120 glyphs 25693 coloured 7651 chars 7268 | /home/claude/w/fonts/Ringmend-Color.ttf 20274128 glyphs 37985 coloured 7716 chars 7268
+09:14:47 FONTSDONE
+09:41:24 slices: wode.css 24 slices 101730176 bytes | ring.css 24 slices 136155648 bytes
+09:41:24 REBUILDDONE

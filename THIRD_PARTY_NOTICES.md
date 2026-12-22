@@ -1,0 +1,49 @@
+# Third-party notices
+
+Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nothing here is relicensed by [LICENSING.md](LICENSING.md).
+
+## In the fonts
+
+| Source | Rights holder | Licence |
+| --- | --- | --- |
+| [GlyphWiki](https://glyphwiki.org) | Copyright 2009 GlyphWiki Project | [Unlimited permission, no warranty](docs/licences/GlyphWiki.txt) |
+| [Noto fonts](https://github.com/notofonts) | Copyright 2022 and 2024 The Noto Project Authors, Copyright 2013 Google LLC, and for Duployan Copyright 2018-2019, 2022-2023 David Corbett | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
+| [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | Copyright (c) 2026 Kaiyuan Small Seal Font Contributors | [OFL-1.1](docs/licences/Kaiyuan%20Small%20Seal%20OFL.txt) |
+| [New Gardiner](https://github.com/nederhof/newgardiner) | Copyright (c) 2020 Mark-Jan Nederhof, with Reserved Font Name NewGardiner | [OFL-1.1](docs/licences/New%20Gardiner%20OFL.txt) |
+| [GNU Unifont](https://unifoundry.com/unifont/) | Copyright (c) the GNU Unifont contributors | OFL-1.1 (Unifont is also offered under GPL-2.0-or-later with the font embedding exception) |
+| [Fairfax HD](https://github.com/kreativekorp/open-relay) | Copyright (c) 2017-2020 Kreative Software | [OFL-1.1](docs/licences/Fairfax%20HD%20OFL.txt) |
+| Aegyptus 6.17 | Copyright 2007-2015 George Douros | [Free for any use](docs/licences/Aegyptus%206.17%20Debian%20copyright.txt) |
+| [Kanchenjunga](https://github.com/silnrsi/font-kanchenjunga) | Copyright (c) 2021-2026 SIL Global, with Reserved Font Names "Kanchenjunga", "Andika" and "SIL" | [OFL-1.1](docs/licences/Kanchenjunga%20OFL.txt) |
+| [Zaghawa Beria](https://github.com/silnrsi/font-zaghawa-beria) | Copyright (c) 2007-2024 SIL International | [OFL-1.1](docs/licences/Zaghawa%20Beria%20OFL.txt) |
+| [Scheherazade New](https://github.com/silnrsi/font-scheherazade) | Copyright (c) 1994-2026 SIL Global, with Reserved Font Names "Scheherazade" and "SIL" | [OFL-1.1](docs/licences/Scheherazade%20New%20OFL.txt) |
+| [Bravura](https://github.com/steinbergmedia/bravura) | Copyright (c) 2015 Steinberg Media Technologies GmbH, with Reserved Font Name "Bravura" | [OFL-1.1](docs/licences/Bravura%20OFL.txt) |
+
+## In the workshop
+
+| Where | What | Licence |
+| --- | --- | --- |
+| `workshop/data` | Files of the Unicode Character Database 18.0.0, unchanged: Blocks, DerivedAge, DerivedCoreProperties, emoji-data, emoji-sequences, JurchenSources, NamesList, NushuSources, PropertyValueAliases, ReadMe, Scripts, SealSources, StandardizedVariants, TangutSources, UnicodeData and Unikemet. The names and blocks in `workshop/page/data.js`, in the page and in the coverage tables come from them. | [Unicode License v3](docs/licences/Unicode%20License%20v3.txt), Copyright 1991-2026 Unicode, Inc. |
+| `workshop/data/ids_lv0.txt` | [Yi Bai's table of character parts](https://github.com/yi-bai/ids), used for checking only | [MIT](docs/licences/Yi%20Bai%20character%20table%20MIT.txt), Copyright (c) 2021 Yi Bai |
+| `workshop/data/gw_plain.json`, `gw_pins.json.xz` | Stroke data from GlyphWiki | [Unlimited permission](docs/licences/GlyphWiki.txt) |
+| `workshop/data/unifont.json` | The 16-pixel drawings of GNU Unifont 18.0.02 | OFL-1.1 |
+| `workshop/data/NotoZnamennyMusicalNotation-Regular.ttf` | A Noto font, unchanged | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
+| `workshop/out/W.fea`, `workshop/out/R.fea` | Shaping rules, for a large part taken over from the Noto and SIL fonts | OFL-1.1 |
+| `workshop/code/kage.py` | Reads the KAGE stroke format that GlyphWiki uses. The program itself is the project's own. | As in [LICENSING.md](LICENSING.md) |
+
+The pictures in `workshop/docs/src/shots` and the specimens were made with the two fonts themselves.
+
+## On the `archive` branch
+
+`workshop-sources` holds the source fonts and data above as they were downloaded, each with its licence file. Some more fonts from the same projects lie beside them and were not used: Charis by SIL (OFL-1.1, Reserved Font Names "Charis" and "SIL"), Fairfax Serif, Constructium, Kreative Square and Alco Sans by Kreative Software (OFL-1.1), and the rest of George Douros's fonts in the Debian package `fonts-ancient-scripts` 2.60-5. Those fonts are free for any use, and the packaging by Alex Myczko and Andrew Shadura is under the GPL.
+
+`workshop-pen-paths` holds cut-down copies of the Noto, Kanchenjunga and Zaghawa Beria fonts that the shaping rules are read from. They are under the OFL. The one made from Kanchenjunga is renamed, because that name is reserved.
+
+## Notice for the seal data
+
+Kaiyuan Small Seal asks that [its own notices](docs/licences/Kaiyuan%20Small%20Seal%20third-party%20notices.md) travel with its fonts, so they are included. Its table of seals comes from `SealSources.txt` of Unicode 18.0.0, under the [Unicode License v3](docs/licences/Unicode%20License%20v3.txt).
+
+## Looked at, not included
+
+The Unicode code charts and the Jurchen scans of BabelStone served for comparison. No picture or outline from them is in the fonts or in this repository. The fonts JSesh, Unicodia and Baravu Tulu were looked at and left out, because their terms do not fit.
+
+The page asks no other server for anything. It bundles no program library.

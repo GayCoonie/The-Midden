@@ -1,0 +1,54 @@
+   2.4 R volume 1 {'core': 4486, 'proc': 1051, 'liv': 12921, 'xpx': 248, 'xScheh': 6, 'xcomp': 75, 'NotoSerifTibetan': 212, 'his': 1, 'NotoSansSyriacWestern': 1, 'NotoNaskhArabic': 1, 'NotoEmoji': 934, 'NotoSansSymbols': 57, 'NotoSansSymbols2': 1808, 'NotoSansMono': 6, 'xgeo': 580, 'NotoSerifKhojki': 2, 'NotoSansDuployan': 1, 'NotoSansTifinagh': 59, 'xgw': 46, 'NotoSerifDivesAkuru': 49, 'NotoSansTamilSupplement': 51, 'xGurung': 58, 'xKirat': 58, 'xBeria': 50, 'NotoZnamennyMusicalNotation': 185, 'NotoMusic': 471, 'xMusic': 43, 'NotoSerifNPHmong': 71, 'NotoSerifToto': 31, 'xOlOnal': 44} 23606
+   5.0   proc 1050 of 1051
+   5.1   xpx 248 of 248
+   5.1   xScheh 6 of 6
+   5.1   xcomp 75 of 75
+   5.2   his 1 of 1
+   5.7   NotoEmoji 934 of 934
+   5.7   NotoSansSymbols 57 of 57
+   6.3   NotoSansSymbols2 1808 of 1808
+   6.3   NotoSansMono 6 of 6
+   6.5   xgeo 580 of 580
+   6.5   NotoSansDuployan 1 of 1
+   6.5   xgw 46 of 46
+   6.5   NotoZnamennyMusicalNotation 185 of 185
+   6.6   NotoMusic 471 of 471
+   6.7   xMusic 43 of 43
+   Devanagari letters mapped to their own glyphs: 112
+  14.7   part liv 24396 chars 12921 + 12
+  16.3   part NotoSerifTibetan 1888 chars 212 + 0
+  17.4   part NotoSerifDivesAkuru 794 chars 49 + 0
+  17.4   part NotoSerifToto 36 chars 31 + 0
+  17.5   part NotoSerifNPHmong 73 chars 71 + 0
+  17.5   part NotoSansTamilSupplement 52 chars 51 + 0
+  17.5   part NotoSerifKhojki 6 chars 2 + 0
+  17.6   part NotoSansTifinagh 146 chars 59 + 0
+  17.6   part NotoSansSyriacWestern 5 chars 1 + 0
+  17.6   part NotoNaskhArabic 6 chars 1 + 0
+  17.6   part xKirat 63 chars 58 + 0
+  17.6   part xGurung 137 chars 58 + 0
+  17.7   part xOlOnal 45 chars 44 + 0
+  17.7   part xBeria 51 chars 50 + 0
+  17.7  compiling features
+  21.6  features done
+  29.4  merged 38203
+  38.0   inked liv 24206 of 24396
+  38.9   inked NotoSerifTibetan 1883 of 1888
+  39.4   inked NotoSerifDivesAkuru 793 of 794
+  39.4   inked NotoSerifToto 35 of 36
+  39.4   inked NotoSerifNPHmong 72 of 73
+  39.5   inked NotoSansTamilSupplement 51 of 52
+  39.5   inked NotoSerifKhojki 4 of 6
+  39.5   inked NotoSansTifinagh 143 of 146
+  39.5   inked NotoSansSyriacWestern 2 of 5
+  39.5   inked NotoNaskhArabic 4 of 6
+  39.5   inked xKirat 62 of 63
+  39.6   inked xGurung 136 of 137
+  39.6   inked xOlOnal 44 of 45
+  39.6   inked xBeria 50 of 51
+   marks that can sit on any letter: 317 taught to act like fatha and kasra: 15
+   Znamenny: [('MarkBasePos', 52, 117), ('MarkMarkPos', 12, 12), ('MarkMarkPos', 25, 24), ('MarkMarkPos', 1, 3), ('priznak', 5, 116)]
+   Hebrew points placed like their twins: [('0x5c8', 91, 0), ('0x5c9', 93, 0)]
+  49.9  grafting eyes 1626952 2233412
+   variation sequences: 33
+  52.3 saved /home/claude/w/fonts/Ringmend-Regular.ttf 29895600 glyphs 38203 chars 23656

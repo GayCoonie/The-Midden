@@ -1,0 +1,38 @@
+   2.1 W volume 2 {'his': 6898, 'xcomp': 14, 'NotoSerifTodhri': 52, 'xgw': 49, 'xpx': 105, 'NotoSerifYezidi': 47, 'NotoSerifOldUyghur': 26, 'NotoSerifAhom': 65, 'NotoSerifDogra': 60, 'NotoSerifDivesAkuru': 49, 'NotoSerifMakasar': 25, 'proc': 311, 'xegy': 3995, 'NotoMusic': 70, 'NotoSerifOttomanSiyaq': 61} 11827
+   2.1   xcomp 14 of 14
+   2.1   xgw 49 of 49
+   2.1   xpx 105 of 105
+   2.3   proc 311 of 311
+   4.0   xegy 3995 of 3995
+   4.0   NotoMusic 70 of 70
+   7.8   part his 11432 chars 6898 + 6
+   7.9   part NotoSerifAhom 79 chars 65 + 0
+   7.9   part NotoSerifDogra 122 chars 60 + 0
+   8.8   part NotoSerifDivesAkuru 794 chars 49 + 0
+   8.8   part NotoSerifYezidi 49 chars 47 + 0
+   8.9   part NotoSerifOldUyghur 101 chars 26 + 0
+   8.9   part NotoSerifMakasar 29 chars 25 + 0
+   8.9   part NotoSerifTodhri 62 chars 52 + 0
+   8.9   part NotoSerifOttomanSiyaq 63 chars 61 + 0
+  11.9  merged 17280
+  15.8   inked his 11393 of 11432
+  15.8   inked NotoSerifAhom 78 of 79
+  15.8   inked NotoSerifDogra 119 of 122
+  16.0   inked NotoSerifDivesAkuru 793 of 794
+  16.1   inked NotoSerifYezidi 48 of 49
+  16.1   inked NotoSerifOldUyghur 99 of 101
+  16.1   inked NotoSerifMakasar 28 of 29
+  16.1   inked NotoSerifTodhri 61 of 62
+  16.1   inked NotoSerifOttomanSiyaq 62 of 63
+hb.repack failed to serialize 'GSUB', attempting fonttools resolutions ; the error message was: RepackerError
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6
+Don't know how to split GSUB lookup type 6

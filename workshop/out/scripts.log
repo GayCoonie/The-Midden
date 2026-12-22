@@ -1,0 +1,28 @@
+{'lgcx': 2196, 'liv': 12992, 'his': 6901, 'NotoSerifTibetan': 212, 'NotoSerifAhom': 65, 'NotoSerifDogra': 60, 'NotoSerifDivesAkuru': 49, 'NotoSerifYezidi': 47, 'NotoSerifToto': 31, 'NotoSerifOldUyghur': 26, 'NotoSerifMakasar': 25, 'NotoSerifNPHmong': 71, 'NotoSerifTodhri': 52, 'NotoSerifOttomanSiyaq': 61, 'NotoSansTamilSupplement': 51, 'NotoSansDuployan': 145, 'NotoSerifKhojki': 2, 'NotoSansSyriacWestern': 1, 'NotoNaskhArabic': 1, 'NotoSansSignWriting': 672, 'NotoMusic': 541, 'NotoZnamennyMusicalNotation': 185, 'NotoSansSymbols2': 1868, 'NotoSansSymbols': 57, 'NotoEmoji': 949, 'NotoSansMono': 6} sum 27266 5.1
+left 19115 [('Seal', 11328), ('Egyptian Hieroglyphs Extended-A', 3995), ('Jurchen', 914), ('Symbols for Legacy Computing Supplement', 695), ('Archaic Cuneiform Numerals', 311), ('Braille Patterns', 256), ('Variation Selectors Supplement', 240), ('Latin Extended-G', 142), ('Box Drawing', 128), ('Tulu-Tigalari', 80), ('Garay', 69), ('Gurung Khema', 58), ('Kirat Rai', 58), ('Arabic Extended-C', 57), ('Tai Yo', 55), ('Tolong Siki', 54), ('Miscellaneous Symbols Supplement', 53), ('Beria Erfe', 50), ('Musical Symbols Supplement', 50), ('Cyrillic Extended-D', 45), ('Ol Onal', 44), ('Combining Diacritical Marks Extended', 39), ('Symbols for Legacy Computing', 38), ('Block Elements', 32), ('Miscellaneous Symbols and Arrows Extended', 29), ('Sidetic', 26), ('Arabic Presentation Forms-A', 25), ('Dives Akuru', 23), ('Musical Symbols', 23), ('Supplemental Arrows-C', 21), ('Symbols and Pictographs Extended-A', 21), ('Myanmar Extended-C', 20), ('Geometric Shapes Extended', 17), ('Egyptian Hieroglyph Format Controls', 16), ('Variation Selectors', 13), ('Cuneiform Numbers and Punctuation', 12), ('Syriac Supplement', 11), ('Latin Extended-D', 8), ('Sharada Supplement', 8), ('Supplemental Punctuation', 4), ('Alchemical Symbols', 4), ('Chess Symbols', 4), ('Armenian', 3), ('Balinese', 3), ('Currency Symbols', 3), ('Control Pictures', 3), ('Latin Extended-F', 3), ('Hebrew', 2), ('Arabic Extended-B', 2), ('Oriya', 2), ('Cyrillic Extended-C', 2), ('Glagolitic', 2), ('Latin Extended-E', 2), ('Bengali Supplement', 2), ('Transport and Map Symbols', 2), ('Telugu', 1), ('Kannada', 1), ('Superscripts and Subscripts', 1), ('Miscellaneous Symbols and Arrows', 1), ('Halfwidth and Fullwidth Forms', 1), ('Devanagari Extended-A', 1), ('Kawi', 1), ('Enclosed Alphanumeric Supplement', 1)]
+lgcx {'glyphs': 2167, 'inked': 2167, 'rref': 39.7} 23.6
+liv {'glyphs': 24273, 'inked': 24118, 'rref': 37.3} 243.5
+his {'glyphs': 11432, 'inked': 11394, 'rref': 37.7} 339.4
+NotoSerifTibetan {'glyphs': 1888, 'inked': 1884, 'rref': 32.0} 362.2
+NotoSerifAhom {'glyphs': 79, 'inked': 79, 'rref': 39.9} 363.0
+NotoSerifDogra {'glyphs': 122, 'inked': 120, 'rref': 35.0} 363.9
+NotoSerifDivesAkuru {'glyphs': 794, 'inked': 794, 'rref': 34.8} 388.6
+NotoSerifYezidi {'glyphs': 49, 'inked': 49, 'rref': 28.4} 388.9
+NotoSerifToto {'glyphs': 36, 'inked': 36, 'rref': 35.6} 389.2
+NotoSerifOldUyghur {'glyphs': 101, 'inked': 100, 'rref': 48.3} 389.6
+NotoSerifMakasar {'glyphs': 29, 'inked': 29, 'rref': 28.1} 389.9
+NotoSerifNPHmong {'glyphs': 73, 'inked': 73, 'rref': 33.7} 390.3
+NotoSerifTodhri {'glyphs': 62, 'inked': 62, 'rref': 32.7} 390.7
+NotoSerifOttomanSiyaq {'glyphs': 63, 'inked': 63, 'rref': 32.5} 391.5
+NotoSansTamilSupplement {'glyphs': 52, 'inked': 51, 'rref': 39.1} 392.5
+NotoSansDuployan {'glyphs': 9524, 'inked': 6638, 'rref': 34.9} 419.9
+NotoSerifKhojki {'glyphs': 6, 'inked': 5, 'rref': 17.8} 420.0
+NotoSansSyriacWestern {'glyphs': 5, 'inked': 3, 'rref': 28.0} 420.2
+NotoNaskhArabic {'glyphs': 6, 'inked': 5, 'rref': 35.0} 420.3
+NotoSansSignWriting {'glyphs': 37882, 'inked': 37877, 'rref': 21.0} 650.0
+NotoMusic {'glyphs': 542, 'inked': 542, 'rref': 18.0} 652.9
+NotoZnamennyMusicalNotation {'glyphs': 187, 'inked': 187, 'rref': 20.7} 654.2
+NotoSansSymbols2 {'glyphs': 1869, 'inked': 1869, 'rref': 23.9} 679.3
+NotoSansSymbols {'glyphs': 58, 'inked': 58, 'rref': 29.9} 680.4
+NotoEmoji {'glyphs': 951, 'inked': 949, 'rref': 20.1} 705.0
+NotoSansMono {'glyphs': 7, 'inked': 6, 'rref': 39.6} 705.1

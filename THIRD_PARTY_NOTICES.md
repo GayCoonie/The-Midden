@@ -27,7 +27,6 @@ Wodewose and Ringmend stand on drawings that other people gave away. This file l
 | `workshop/data/gw_plain.json`, `gw_pins.json.xz` | Stroke data from GlyphWiki | [Unlimited permission](docs/licences/GlyphWiki.txt) |
 | `workshop/data/unifont.json` | The 16-pixel drawings of GNU Unifont 18.0.02 | OFL-1.1 |
 | `workshop/data/NotoZnamennyMusicalNotation-Regular.ttf` | A Noto font, unchanged | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
-| `workshop/out/W.fea`, `workshop/out/R.fea` | Shaping rules, for a large part taken over from the Noto and SIL fonts | OFL-1.1 |
 | `workshop/code/kage.py` | Reads the KAGE stroke format that GlyphWiki uses. The program itself is the project's own. | As in [LICENSING.md](LICENSING.md) |
 
 The pictures in `workshop/docs/src/shots` and the specimens were made with the two fonts themselves.
@@ -36,7 +35,7 @@ The pictures in `workshop/docs/src/shots` and the specimens were made with the t
 
 `workshop-sources` holds the source fonts and data above as they were downloaded, each with its licence file. Some more fonts from the same projects lie beside them and were not used: Charis by SIL (OFL-1.1, Reserved Font Names "Charis" and "SIL"), Fairfax Serif, Constructium, Kreative Square and Alco Sans by Kreative Software (OFL-1.1), and the rest of George Douros's fonts in the Debian package `fonts-ancient-scripts` 2.60-5. Those fonts are free for any use, and the packaging by Alex Myczko and Andrew Shadura is under the GPL.
 
-`workshop-pen-paths` holds cut-down copies of the Noto, Kanchenjunga and Zaghawa Beria fonts that the shaping rules are read from. They are under the OFL. The one made from Kanchenjunga is renamed, because that name is reserved.
+`workshop-pen-paths` holds cut-down copies of the Noto, Kanchenjunga and Zaghawa Beria fonts that the shaping rules are read from. They are under the OFL. The rules themselves go on into the `Regular`, `Old` and `Signs` files of both families. The one made from Kanchenjunga is renamed, because that name is reserved.
 
 ## Notice for the seal data
 

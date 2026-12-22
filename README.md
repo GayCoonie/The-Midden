@@ -16,11 +16,13 @@ Two typefaces, each with all 172,636 graphic characters of Unicode 18, and a pag
 
 Open **[gaycoonie.github.io/The-Midden](https://gaycoonie.github.io/The-Midden/)**, on a phone or a computer.
 
-Without a connection, download [`site/pocket.html`](site/pocket.html) and open it in a browser. It is one file of about 25 MB and carries around 7,500 characters. To have every character offline, take the whole `site` folder and open `index.html`. The `fonts` folder has to stay beside it.
+Without a connection, download [`The-Midden-pocket.html`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-pocket.html) and open it in a browser. It is one file of about 25 MB and carries around 7,500 characters. To have every character offline, unpack [`The-Midden-offline.zip`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-offline.zip) and open `index.html`. The `fonts` folder has to stay beside it.
 
 ## Install
 
-Start with [`Wodewose-Regular.ttf`](fonts/Wodewose-Regular.ttf) or [`Ringmend-Regular.ttf`](fonts/Ringmend-Regular.ttf). They hold Latin, Greek, Cyrillic, the living scripts, symbols and emoji. The other files add the rest, because one font file can hold no more than 65,535 glyphs.
+Download [Wodewose.zip](https://github.com/GayCoonie/The-Midden/releases/latest/download/Wodewose.zip) or [Ringmend.zip](https://github.com/GayCoonie/The-Midden/releases/latest/download/Ringmend.zip) from the [latest release](https://github.com/GayCoonie/The-Midden/releases/latest). Each has the nine font files of its family and the manual.
+
+Start with `Wodewose-Regular.ttf` or `Ringmend-Regular.ttf`. They hold Latin, Greek, Cyrillic, the living scripts, symbols and emoji. The other files add the rest, because one font file can hold no more than 65,535 glyphs.
 
 | File | What it adds |
 | --- | --- |
@@ -47,7 +49,7 @@ The manuals have the exact table of which file holds what: [Wodewose](docs/Wodew
 | [`workshop`](workshop) | The program, the recipes, the settings and the logs, for changing things |
 | [`archive` branch](https://github.com/GayCoonie/The-Midden/tree/archive) | The big packed files: every pen path, the source fonts and data, and the drafts and proofs along the way |
 
-The whole branch `main` is about 900 MB. `git clone --depth 1 --single-branch https://github.com/GayCoonie/The-Midden` leaves the archive out. If you only want the fonts, download them from the `fonts` folder.
+The whole branch `main` is about 900 MB. `git clone --depth 1 --single-branch https://github.com/GayCoonie/The-Midden` leaves the archive out. If you only want the fonts, take them from the [release](https://github.com/GayCoonie/The-Midden/releases/latest).
 
 ## Good to know
 

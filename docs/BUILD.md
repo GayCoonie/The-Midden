@@ -181,3 +181,5 @@ python3 kindtest.py && python3 savetest.py                          # gradient o
 ## 9. Put it online
 
 Copy the new files into this repository: `page/index.html`, `page/pocket.html`, the two stylesheets and `page/fonts` into `site`, the fonts into `fonts`, the books into `docs` and `specimens`. When something in `site` changes on `main`, the workflow in `.github/workflows/pages.yml` puts the page online again.
+
+For a release, `python3 workshop/code/release.py OUT_FOLDER`, run from the top of the repository, packs the zips that people download.

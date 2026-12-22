@@ -43,7 +43,7 @@ The two Han B files hold nothing of the kind. Their 60,350 characters come from 
 
 Under the whole choice are the letters drawn by hand and whatever was built only from them, all Hangul, everything that is drawn by a rule, and the characters whose pen paths come from GlyphWiki or Aegyptus, two sources that ask for nothing in return. If a drawing contains even one part from an OFL font, it counts as OFL. So does everything where the records leave a doubt.
 
-Glyphs without a code point follow the same rule. An alternate of a Wodewose letter that was drawn here carries the whole choice, and a joined form of Devanagari traced from Noto is under the OFL. The shaping rules taken over from the source fonts (much of `workshop/out/W.fea` and `R.fea`, and the same tables inside the font files) are under the OFL too.
+Glyphs without a code point follow the same rule. An alternate of a Wodewose letter that was drawn here carries the whole choice, and a joined form of Devanagari traced from Noto is under the OFL. The shaping rules of the scripts that came from Noto and SIL fonts were taken over from those fonts. They sit in the `Regular`, `Old` and `Signs` files, and they are under the OFL too. The features and the kerning of the hand-drawn letters, in `workshop/out/W.fea` and `R.fea`, are original.
 
 The pen paths on the `archive` branch go by the source that they were traced from, in the same way.
 

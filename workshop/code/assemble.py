@@ -155,7 +155,7 @@ def build(st,v):
             if x: L.append('feature %s { sub [%s] by [%s]; } %s;'%(t,' '.join(gn(int(n[2:],16)) for n in x),' '.join(x),t))
         addOpenTypeFeaturesFromString(base,'\n'.join(L)); log(' vert',len(vs),'jamo',len(V),len(T))
     if parts:
-        L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B))
+        L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B)); pickle.dump({P.name:(P.nm,P.dx,sorted(P.sol)) for P in parts},open(O+f'own_names_{st}{v}.pkl','wb'))
     quad=None
     if v==2:      # hieroglyphs that stack and sit side by side
         import quadrat
@@ -199,5 +199,5 @@ def build(st,v):
     extras.sequences(base,B,v,UVS)
     base['OS/2'].usMaxContext=12; base['OS/2'].achVendID='COON'
     os.makedirs(OUT,exist_ok=True); fn=OUT+(FAM[st]+VN[v]).replace(' ','')+'-Regular.ttf'; base.save(fn); log('saved',fn,os.path.getsize(fn),'glyphs',len(B.order),'chars',len(base.getBestCmap()))
-    pickle.dump({'box':B.box,'met':B.met},open(O+f'asm_{st}{v}.pkl','wb'))
+    pickle.dump({'box':B.box,'met':B.met,'order':list(B.order)},open(O+f'asm_{st}{v}.pkl','wb'))
 if __name__=='__main__': build(sys.argv[1],int(sys.argv[2]))

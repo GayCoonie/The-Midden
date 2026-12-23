@@ -8,7 +8,7 @@ from fontTools import unicodedata as UD
 from fontTools.ttLib import TTFont,newTable
 from fontTools.ttLib.tables import otTables as ot
 from ucd import *
-RULES='/home/claude/own/'; SOL=RULES+'sol/'; O='/home/claude/w/out/'
+RULES='/home/claude/own/'; SOL=os.environ.get('SOL',RULES+'sol/'); O='/home/claude/w/out/'
 if RULES not in sys.path: sys.path.append(RULES)
 HEAD={'Deva','Beng','Gong','Guru','Modi','Sylo','Tirh','Gukh','Newa','Ogam'}      # letters hang from one line, or stand on it
 JOINED={'Arab','Syrc','Mong','Nkoo','Phag','Mand','Mani','Phlp','Adlm','Rohg','Sogd','Chrs','Ougr'}|HEAD
@@ -39,8 +39,12 @@ class Part:
                 if m in('single','liga'): [want(y,sc) for y in a[0].values()]
                 elif m=='multiple': [want(z,sc) for y in a[0].values() for z in y if s.cm.get(0x25cc)!=z]
             for L in d['layers']:
-                for x,y,*_ in (L[0] if isinstance(L,tuple) else L):
-                    for g in y: want(g,sc)
+                for r in (L[0] if isinstance(L,tuple) else L):
+                    for g in sorted(r.glyphs()): want(g,sc)
+            p=RULES+f'var/{name}_{sc}.pkl'; d['var']=pickle.load(open(p,'rb')) if os.path.exists(p) else dict(langs={},opt={})      # language forms and optional sets, by variants.py
+            for m in [*d['var']['langs'].values(),*d['var']['opt'].values()]:
+                for x,y in sorted(m.items()):
+                    if x in seen: want(y,sc); x in d['marks'] and d['marks'].add(y)
         s.seen=seen; s.marks=set().union(*[d['marks'] for d in s.sol.values()]) if s.sol else set(); s.subs=set().union(*[d.get('subs',set()) for d in s.sol.values()]) if s.sol else set()      # subs: lower forms with a width of their own, which the rules treat like marks
 def side(v,lo=-40,hi=6): return 'join' if lo<=v<=hi else 'out' if v<lo else 'free'
 def widths(st,part,box,seenw):
@@ -107,13 +111,17 @@ def replay(L,calls,f,tag,shift):
         at[i]=getattr(L,m)(*a,**k)
 def lay(font,B,parts):
     """writes GSUB, GPOS and GDEF records for all parts"""
-    from bb import Layout; import learn3,place
+    from bb import Layout; import learn5,place; learn5.TIGHT=True; learn5.LIM=600      # few tables: a font has room for some thousands
     L=Layout(font); cls={}; circ=B.cm.get(0x25cc); tags=[]
     for P in parts:
         nm=P.nm; f=lambda g: nm.get(g)
         for g in P.seen:
             if g in P.marks or g in P.subs: cls[nm[g]]=3
             else: cls.setdefault(nm[g],1)
+        for d in P.sol.values():      # vowel harmony looks past the consonants: they are the only glyphs of class 1 there
+            if d.get('cons'):
+                for g in P.seen:
+                    if P.seen[g]=='Mong' and cls.get(nm[g])==1 and g not in d['cons']: cls[nm[g]]=2
         for sc,d in P.sol.items():
             tag=tuple(d['tag']); tags+=tag; n0=len(L.L['GSUB'])
             for F,k,m in d['seeds']:
@@ -125,26 +133,26 @@ def lay(font,B,parts):
                 else: q={tuple(f(x) for x in a):f(b) for a,b in m.items()}
                 q={a:b for a,b in q.items() if b and a and (k=='s' or None not in a)}
                 if q: (L.single if k=='s' else L.liga)(q,feats=(F,),scripts=tag)
-            def E(t):      # a place in a context names one glyph, or several that act alike
-                o=[]
-                for g in t:
-                    if g=='|': o.append(g)
-                    elif isinstance(g,tuple): h=tuple(x if x=='|' else f(x) for x in g); h=tuple(x for x in h if x); o.append(h or None)
-                    else: o.append(f(g))
-                return tuple(o)
-            lost=0
             for R in d['layers']:
-                R,keep=R if isinstance(R,tuple) else (R,None); q=[]
-                for x,y,l,r,(kb,ka) in R:
-                    z=(E(x),E(y),l,r,(E(kb),E(ka)))
-                    if None in z[0]+z[1]+z[4][0]+z[4][1]: lost+=1; continue
-                    q.append(z)
-                if q: learn3.put(L,q,d['late'],tag,keep=None if keep is None else frozenset(f(g) for g in keep if f(g)))
+                R,keep,flag=(*R,0)[:3] if isinstance(R,tuple) else (R,None,0); q=learn5.Rules(x for x in (r.rename(f) for r in R) if x)
+                if q: learn5.put(L,q,d['late'],tag,flag=flag,keep=None if keep is None else frozenset(f(g) for g in keep if f(g)))
+            for F,m in sorted(d['var']['opt'].items()):
+                q={f(a):f(b) for a,b in m.items() if f(a) and f(b)}
+                if q: L.single(q,feats=(F,),scripts=tag)
+            for l,m in sorted(d['var']['langs'].items()):
+                q={f(a):f(b) for a,b in m.items() if f(a) and f(b)}
+                if q: i=L.single(q); L.langs=getattr(L,'langs',[])+[(c,l,d['late'],i) for c in tag]
             if d.get('calls'): replay(L,d['calls'],f,tag,{nm[g]:P.dx.get(g,0) for g in P.seen})
             if len(L.L['GSUB'])==n0: g=next(iter(nm.values())); L.single({g:g},feats=(d['late'],),scripts=tag)
-            if lost: print('   ',sc,'rules left out because a glyph is missing',lost)
             if d.get('place'):
                 pl=d['place']; q=dict(filter=pl.get('filter')); q['own']={f(m):v for m,v in pl['own'].items() if f(m)}; q['own2']={f(m):v for m,v in pl['own2'].items() if f(m)}; q['K']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K']]; q['K2']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K2']]
+                for m in [*d['var']['langs'].values(),*d['var']['opt'].values()]:      # a letter in another form carries its marks where the usual form does
+                    for x,y in m.items():
+                        if f(x) and f(y):
+                            for k in q['K']+q['K2']:
+                                if f(x) in k: k.setdefault(f(y),k[f(x)])
+                            for k in('own','own2'):
+                                if f(x) in q[k]: q[k].setdefault(f(y),q[k][f(x)])
                 shift={nm[g]:P.dx.get(g,0) for g in P.seen}
                 if circ and P.cm.get(0x25cc) and nm.get(P.cm[0x25cc])==circ and P.cm[0x25cc] not in P.dx: x=TTFont(O+f'sub/{P.name}.ttf',lazy=True)['glyf'][P.cm[0x25cc]]; b=B.box[circ]; shift[circ]=round((b[0]+b[2])/2-(x.xMin+x.xMax)/2*P.k)      # the dotted circle comes from another part: line up the middles
                 S=type('S',(),{})(); S.place=q; S.late=d['late']; place.put(S,L,tag,shift)
@@ -174,13 +182,26 @@ def merge(font,L,cls):
         t.LookupList.LookupCount=len(t.LookupList.Lookup); by=defaultdict(lambda:defaultdict(set)); have={r.ScriptTag for r in t.ScriptList.ScriptRecord}; key={}
         for c,f,i in L.F[tag]: by[c][f].add(i+n0)
         for c in sorted(by):
-            assert c not in have,c
+            if c in have:      # the font has rules for this script already: ours join them, in every language of the script
+                r=next(r for r in t.ScriptList.ScriptRecord if r.ScriptTag==c); 
+                for d in [r.Script.DefaultLangSys]+[x.LangSys for x in r.Script.LangSysRecord]:
+                    if d is None: continue
+                    for f,ls in sorted(by[c].items()):
+                        now=[i for i in d.FeatureIndex if t.FeatureList.FeatureRecord[i].FeatureTag==f]; q=ot.FeatureRecord(); q.FeatureTag=f; q.Feature=ot.Feature(); q.Feature.FeatureParams=None
+                        q.Feature.LookupListIndex=sorted(ls.union(*[t.FeatureList.FeatureRecord[i].Feature.LookupListIndex for i in now])); q.Feature.LookupCount=len(q.Feature.LookupListIndex)
+                        d.FeatureIndex=[i for i in d.FeatureIndex if i not in now]+[len(t.FeatureList.FeatureRecord)]; d.FeatureCount=len(d.FeatureIndex); t.FeatureList.FeatureRecord.append(q)
+                continue
             r=ot.ScriptRecord(); r.ScriptTag=c; r.Script=ot.Script(); d=r.Script.DefaultLangSys=ot.DefaultLangSys(); d.ReqFeatureIndex=0xffff; d.LookupOrder=None; d.FeatureIndex=[]; r.Script.LangSysRecord=[]; r.Script.LangSysCount=0
             for f,ls in sorted(by[c].items()):
                 k=(f,tuple(sorted(ls)))
                 if k not in key: q=ot.FeatureRecord(); q.FeatureTag=f; q.Feature=ot.Feature(); q.Feature.FeatureParams=None; q.Feature.LookupListIndex=list(k[1]); q.Feature.LookupCount=len(k[1]); key[k]=len(t.FeatureList.FeatureRecord); t.FeatureList.FeatureRecord.append(q)
                 d.FeatureIndex.append(key[k])
             d.FeatureCount=len(d.FeatureIndex); t.ScriptList.ScriptRecord.append(r)
+            for c_,l,F,i in sorted(getattr(L,'langs',())) if tag=='GSUB' else ():      # a language has everything that its script has, and one step more
+                if c_!=c: continue
+                x=ot.LangSysRecord(); x.LangSysTag=l; e=x.LangSys=ot.LangSys(); e.ReqFeatureIndex=0xffff; e.LookupOrder=None; now=[j for j in d.FeatureIndex if t.FeatureList.FeatureRecord[j].FeatureTag==F]
+                q=ot.FeatureRecord(); q.FeatureTag=F; q.Feature=ot.Feature(); q.Feature.FeatureParams=None; q.Feature.LookupListIndex=sorted({i+n0}.union(*[t.FeatureList.FeatureRecord[j].Feature.LookupListIndex for j in now])); q.Feature.LookupCount=len(q.Feature.LookupListIndex)
+                e.FeatureIndex=[j for j in d.FeatureIndex if j not in now]+[len(t.FeatureList.FeatureRecord)]; e.FeatureCount=len(e.FeatureIndex); t.FeatureList.FeatureRecord.append(q); r.Script.LangSysRecord.append(x); r.Script.LangSysCount=len(r.Script.LangSysRecord)
         t.ScriptList.ScriptRecord.sort(key=lambda r:r.ScriptTag); t.ScriptList.ScriptCount=len(t.ScriptList.ScriptRecord); t.FeatureList.FeatureCount=len(t.FeatureList.FeatureRecord)
 
 def selectors(parts,B):

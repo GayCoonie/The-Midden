@@ -3,10 +3,10 @@ Nothing is read from the source font's rule tables. A text goes in, glyphs and p
 Usage: auto.py SOURCE SCRIPT ... ; the answer goes to sol/SOURCE_SCRIPT.pkl"""
 import sys,os,json,random,time,pickle,re; sys.path[:0]=['/home/claude/own','/home/claude/w/code']
 from collections import Counter,defaultdict
-from bb import *; from ucd import NAME,CAT; import learn3 as learn2
+from bb import *; from ucd import NAME,CAT; import learn5 as learn2
 from fontTools import unicodedata as UD
 INV=json.load(open('/home/claude/own/inv.json')); J='\u200d'; NJ='\u200c'; SOLD='/home/claude/own/sol/'
-JOIN={'Arab','Syrc','Mong','Nkoo','Phag','Mand','Mani','Phlp','Adlm','Rohg','Sogd','Chrs','Ougr'}
+JOIN={'Arab','Syrc','Mong','Nkoo','Phag','Mand','Mani','Phlp','Adlm','Rohg','Sogd','Chrs','Ougr','Dupl'}      # Duployan too: every letter takes its form from its neighbours
 INDIC={'Deva','Beng','Guru','Gujr','Orya','Taml','Telu','Knda','Mlym'}
 TAG={'Deva':'dev2','Beng':'bng2','Guru':'gur2','Gujr':'gjr2','Orya':'ory2','Taml':'tml2','Telu':'tel2','Knda':'knd2','Mlym':'mlm2','Mymr':'mym2','Laoo':'lao ','Yiii':'yi  ','Nkoo':'nko ','Vaii':'vai '}
 PLAIN={'Thai','Laoo','Hebr','Ethi','Armn','Thaa','Hmng','Tfng','Wcho','Mend','Bass','Avst','Phli','Prti','Merc','Sogo','Hung','Perm','Samr','Toto','Yezi','Hmnp','Glag','Copt','Geor','Cher','Bamu','Zyyy','Zinh','Nagm','Onao','Elym','Medf','Tnsa','Wara','Talu','Vith','Aghb','Sunu','Pauc','Krai','Tglg0'}      # no reordering in these
@@ -26,6 +26,7 @@ class Ask:
         return r
     def g(s,t): return tuple(q[0] for q in s.raw(t))
     def v(s,t): return tuple(q[0] for q in s.raw(t) if q[0] in s.ink)
+    def k(s,t): return tuple(q[0] for q in s.raw(t) if q[0] in s.ink or q[0] in s.own)      # without the source's own empty spacers
 def kinds(cs):
     K=defaultdict(list)
     for c in cs:
@@ -46,10 +47,30 @@ def arab(cs):
         K['C' if a=='Lo' and base or c==0x640 else 'S' if a=='Mn' else 'X'].append(chr(c))
     K['usual']=[c for c in 'ابتثجحخدذرزسشصضطظعغفقكلمنهويءآأإؤئةىپچژگکیٹڈڑںھہۂۃےۓڤڭۆۇېەێۋۈ' if c in K['C']]; return K
 MONG=[(0x1820,0x1843,.55),(0x1843,0x185d,.15),(0x185d,0x1873,.1),(0x1873,0x1878,.05),(0x1880,0x18ab,.15)]
+def mongol(R):
+    """a made-up word that keeps to the syllables and the vowel harmony of real ones"""
+    kind=R.choices('HTSMA',(60,14,12,8,6))[0]; ch=lambda *r:[chr(c) for q in r for c in (range(q[0],q[1]) if isinstance(q,tuple) else (q,))]
+    if kind=='H':
+        V=R.choice([ch(0x1820,0x1820,0x1823,0x1824,0x1822),ch(0x1821,0x1821,0x1825,0x1826,0x1822)]); C=ch(0x1828,0x182a,0x182c,0x182d,0x182e,0x182f,0x1830,0x1831,0x1832,0x1833,0x1834,0x1835,0x1836,0x1837)*4+ch(0x182b,0x1838,(0x1839,0x1843),0x1827); E=ch(0x1828,0x1829,0x182a,0x182d,0x182d,0x182e,0x182f,0x1830,0x1833,0x1837,0x1837)
+    elif kind=='T': V=ch(0x1820,(0x1844,0x184a),0x1822); C=ch((0x184b,0x185d),0x1828,0x182f,0x1830,0x1837,0x1834); E=ch(0x184a,0x1828,0x182f,0x1830,0x1837,0x184b,0x184f,0x1843)
+    elif kind=='S': V=ch(0x1820,0x1823,(0x185d,0x1862)); C=ch((0x1862,0x1873),0x1828,0x182a,0x182f,0x182e,0x1836,0x1838); E=ch(0x1828,0x1829,0x1862,0x1830,0x182f,0x1837,0x182e,0x1870)
+    elif kind=='M': V=ch(0x1820,0x1823,0x185d,0x1873,0x1860,0x1861); C=ch((0x1874,0x1878),0x1864,0x1865,0x1866,0x1828,0x182a,0x182f,0x182e,0x1836,0x1867,0x1868,0x1869,0x186f); E=ch(0x1828,0x1829,0x1874,0x1830,0x182f,0x1875,0x182e,0x1870)
+    else: V=ch(0x1820,0x1822,0x1824,0x1821,0x1823,0x1887,0x1888); C=ch((0x1889,0x189b),0x1828,0x182a,0x182e,0x182f,0x1830,(0x189b,0x18a9)); E=ch(0x1828,0x182e,0x1830,0x1889)
+    x=''
+    for i in range(R.choices((1,2,3,4),(20,40,28,12))[0]):
+        if i or R.random()<.78: x+=R.choice(C)
+        x+=R.choice(V)
+        if R.random()<.1: x+=R.choice([x[-1],'\u1822'])
+        if R.random()<.28: x+=R.choice(E)
+        if kind=='A' and R.random()<.1: x+=R.choice(ch(0x1880,0x1881,0x1885,0x1886,0x18a9))
+    if kind=='H' and R.random()<.1: x+='\u180e'+('\u1820' if V[0]=='\u1820' else '\u1821')
+    if R.random()<.07: i=R.randint(1,len(x)); x=x[:i]+R.choice('\u180b\u180c\u180d')+x[i:]
+    if kind!='A' and R.random()<.05: x+='\u202f'+R.choice(['\u1824\u1828','\u1826\u1828','\u1822','\u1822\u1836\u1820\u1837','\u1833\u1824\u1837','\u1832\u1826\u1837','\u1833\u1821\u182d\u1821\u1828','\u1824\u1833','\u1826\u1833','\u1836\u1822\u1828'])
+    return x
 class Solver:
     def __init__(s,name,sc,extra=None,seed=1,log=print):
-        extra=EXTRA.get(sc,()) if extra is None else extra; s.extra=tuple(extra); s.name=name; s.sc=sc; s.log=log; s.t0=time.time(); S,t=src(name); s.t=t; s.o=t.getGlyphOrder(); s.cm=dict(t.getBestCmap()); s.cs=sorted(set(sum([d.get(sc,[]) for k,d in INV.items() if k.split('|')[0]==name],[]))|{c for c in extra if c in s.cm}); gl=t['glyf']; s.ink={g for g in s.o if gl[g].numberOfContours!=0 and g!='.notdef'}
-        s.S=Ask(S,s.o,s.ink); s.K=kinds(s.cs) if sc!='Arab' else arab(s.cs); s.sel=[]; s.R=random.Random(seed); s.CM={}; s.seeds=[]; s.layers=[]; s.tag=(TAG.get(sc) or sc.lower(),); s.skipping=False; s.late='rlig' if sc in JOIN else 'ccmp' if sc in PLAIN else 'pres'; s.marks=set(); s.subs=set(); s.cur=None
+        extra=EXTRA.get(sc,()) if extra is None else extra; s.extra=tuple(extra); s.name=name; s.sc=sc; s.log=log; s.t0=time.time(); S,t=src(name); s.t=t; s.o=t.getGlyphOrder(); s.cm=dict(t.getBestCmap()); s.cs=sorted(set(sum([d.get(sc,[]) for k,d in INV.items() if k.split('|')[0]==name],[]))|{c for c in extra if c in s.cm}); gl=t['glyf']; s.ink={g for g in s.o if gl[g].numberOfContours!=0 and g!='.notdef'}-{s.cm.get(c) for c in(0x180b,0x180c,0x180d,0x180e,0x180f,0x202f)}
+        s.S=Ask(S,s.o,s.ink); s.S.own=set(s.cm.values()); s.K=kinds(s.cs) if sc!='Arab' else arab(s.cs); s.sel=[]; s.R=random.Random(seed); s.CM={}; s.seeds=[]; s.layers=[]; s.tag=(TAG.get(sc) or sc.lower(),); s.skipping=False; s.late='rlig' if sc in JOIN else 'ccmp' if sc in PLAIN else 'pres'; s.marks=set(); s.subs=set(); s.cons=set(); s.cur=None; s.hot=None
         taken=set(s.cm.values())
         for c in s.cs:      # a letter goes straight to the glyph it shows alone, if its first glyph is never seen
             r=s.S.v(chr(c)); 
@@ -92,9 +113,18 @@ class Solver:
     def plain(s,R):
         """the kind of cluster that real words are made of"""
         K=s.K; C=K['main'] if len(K['main'])>9 else K['C'] or K['X']; pick=lambda q:R.choice(q) if q else ''
+        if s.sc=='Mong': return mongol(R)
         if s.sc in JOIN or s.sc in PLAIN: return s.rnd(R)
+        x=s.cluster(R)
+        while R.random()<.4 and len(x)<24: x=s.cluster(R)+x
+        return x
+    def cluster(s,R):
+        """a syllable or two"""
+        K=s.K; C=K['main'] if len(K['main'])>9 else K['C'] or K['X']; pick=lambda q:R.choice(q) if q else ''
+        if s.hot is None: s.hot=[c for c in C if re.search(r'LETTER (RA|YA)$',NAME.get(ord(c),''))]; s.ra=[c for c in s.hot if NAME[ord(c)].endswith(' RA')]
         x=pick(C) if R.random()<.9 or not K['V'] else pick(K['V'])
-        if K['H'] and R.random()<.4: x+=pick(K['H'])+pick(C)
+        if K['H'] and s.ra and R.random()<.09: x=pick(s.ra)+pick(K['H'])+pick(C)      # in real words ra and ya meet other letters far more often than the rest do
+        if K['H'] and R.random()<.4: x+=pick(K['H'])+(pick(s.hot) if s.hot and R.random()<.2 else pick(C))
         if K['D'] and R.random()<.2: x+=pick(K['D'])
         if K['M'] and R.random()<.75: x+=pick(K['M'])
         if K['S'] and R.random()<.2: x+=pick(K['S'])
@@ -113,10 +143,12 @@ class Solver:
         L3=C if s.sc in JOIN else B
         if len(L3)<=32: T+=[a+b+c for a in L3 for b in L3 for c in L3]
         elif s.sc in JOIN: T+=[''.join(R.choice(L3) for _ in range(3)) for _ in range(40000)]
+        if s.sc=='Mong': T=T[:30000]+[s.plain(R) for _ in range(30000)]
         T+=[s.rnd(R) for _ in range(n)]; return list(dict.fromkeys(x for x in T if x))
     # ---- forms by joining, repha and prebase forms, conjuncts
     def seed(s):
         S=s.S; cm={**s.cm,**s.CM}; K=s.K; add=lambda f,k,m: m and s.seeds.append((f,k,dict(m)))
+        if s.sc=='Dupl': return
         if s.sc in JOIN:
             F={'isol':{},'init':{},'medi':{},'fina':{}}; L=K['usual'] or K['C']+K['V']; D=[c for c in L if len(S.v(c))<3 and S.v(c+c)!=S.v(c)*2 and S.v(c+c+c)[1:2]!=S.v(c)[:1]][:60]; D=s.R.sample(D,min(8,len(D))) or L[:4]
             def part(t,i):
@@ -129,6 +161,14 @@ class Solver:
                     if not e: continue
                     r=e.most_common(1)[0][0]
                     if r!=(cm[c],) and len(r)<6: F[f].setdefault(cm[c],r)
+            if s.sc=='Syrc':      # alaph has three more forms, by the letter before it; the abbreviation line is stretched by the shaper
+                a='\u0710'; g=cm.get(0x710)
+                for f,q in(('fin2',[(x+a,1) for x in '\u0718\u0717\u0728\u072c']),('fin3',[(x+a,1) for x in '\u0715\u072a']),('med2',[(x+a+y,1) for x in D for y in D]+[(x+a+y,1) for x in '\u0718\u0717' for y in D])):
+                    e=Counter(r for r in (part(*z) for z in q) if r); r=e.most_common(1)[0][0] if e else ()
+                    if len(r)==1 and r[0]!=g: add(f,'s',{g:r[0]})
+                if 0x70f in s.cm:
+                    r=min((S.v('\u070f'+c) for c in '\u0710\u0718'),key=len)[:-1]
+                    if len(r)>1: add('stch','m',{s.cm[0x70f]:r})
             for f in F: add(f,'s',{a:b[0] for a,b in F[f].items()}) if all(len(b)==1 for b in F[f].values()) else add(f,'m',F[f])
             return
         if s.sc in PLAIN: return
@@ -143,7 +183,7 @@ class Solver:
                     if len(q)==2 and q[1:]==alone[x] and N0.v(x+m)[:1]==alone[x]: e[q[0]]+=1
                 if e and e.most_common(1)[0][1]>=.5*len(some): jump[cm[ord(m)]]=e.most_common(1)[0][0]
         add('pref','s',jump)
-        for h in K['H']:
+        for h in K['H']+(['\u103a\u1039'] if s.sc=='Mymr' else []):
             for r in C:      # a consonant that jumps over the next ones
                 e=Counter()
                 for x in some:
@@ -185,11 +225,12 @@ class Solver:
                     if c in q.cmap: q.cmap[c]=s.CM[c]
         for f,k,m in s.seeds: {'s':L.single,'l':L.liga,'m':L.multiple}[k]({a:list(b) for a,b in m.items()} if k=='m' else m,feats=(f,),scripts=sc)
         for r in s.layers:
-            if isinstance(r,tuple): learn2.put(L,r[0],s.late,sc,keep=r[1])
+            if isinstance(r,tuple): learn2.put(L,r[0],s.late,sc,keep=r[1],flag=r[2] if len(r)>2 else 0)
             else: learn2.put(L,r,s.late,sc)
         if not L.L['GSUB']: L.single({s.o[1]:s.o[1]},feats=(s.late,),scripts=sc)      # so that the script is known
+        if not pos and s.sc=='Hebr': L.markbase({s.cm[0x5b7]:('a',(0,0))},{s.cm[0x5d0]:{'a':(0,0)}},feats=('mark',),scripts=sc)      # a font that places marks: the shaper then leaves letters and points apart
         if pos: pos(L,sc)
-        L.finish({g:3 if g in s.marks or g in s.subs else 1 for g in s.o[1:]}); s.lay=L; return Ask(Shaper(data(n)),s.o,s.ink)
+        L.finish({g:3 if g in s.marks or g in s.subs else 2 if s.cons and g not in s.cons else 1 for g in s.o[1:]}); s.lay=L; return Ask(Shaper(data(n)),s.o,s.ink)
     def score(s,N,ss,keep=300):
         ok=0; bad=[]
         for t in ss:
@@ -208,10 +249,18 @@ class Solver:
             for g,k,x,y,a in s.S.raw(t):
                 if g in s.ink: z[g,a==0]+=1
         s.marks={g for g,b in z if b and not z[g,False]}; s.seen={g for g,_ in z}; gl=s.t['glyf']; mid=lambda g:(gl[g].yMin+gl[g].yMax)/2*1000/s.t['head'].unitsPerEm
+        if s.sc=='Mong':      # consonants, all forms: vowel harmony looks past them. The velars stay, because it is they that change
+            C={c for c in s.K['C'] if NAME[ord(c)].split()[-1] not in('QA','GA','HA','KA','GAA','HAA','GHA')}; other=set()
+            for t in T[:40000]:
+                r=[q for q in s.S.raw(t) if q[0] in s.ink]; ks=sorted({q[1] for q in r})+[len(t)]
+                for q in r:
+                    cs=[c for c in t[q[1]:min(k for k in ks if k>q[1])] if ord(c) not in(0x180b,0x180c,0x180d,0x180e,0x180f,0x202f)]
+                    (s.cons if len(cs)==1 and cs[0] in C else other).add(q[0])
+            s.cons-=other
         s.low={g for g in s.marks if mid(g)<150}; s.high={g for g in s.marks if mid(g)>=300}
     def fit(s,T,rounds,W,TE,say=''):
         """layers of rules from nothing, for these texts; stops when a round does not help"""
-        s.layers=[]; best=None; low=s.low|s.subs; plan=[low,s.high] if s.skipping and len(low)>0 else []; tr=[(s.S.g(t),s.S.v(t)) for t in T]
+        s.layers=[]; best=None; low=s.low|s.subs; plan=[low,s.high] if s.skipping and len(low)>0 else [s.cons] if s.cons else []; tr=[(s.S.k(t),s.S.v(t)) for t in T]
         for it in range(rounds+1):
             N=s.build(); a,b1=s.score(N,W); b,b2=s.score(N,TE); p,b3=s.score(N,s.TP); sc=round((a if W else p)+p+.3*b,5); b1=b1+b3
             s.log(' ',s.name,s.sc,say,'round',it,'words %d %.4f'%(len(W),a),'ordinary %.4f'%p,'wild %.4f'%b,'rules',s.nr(),round(time.time()-s.t0,1),flush=True)
@@ -227,37 +276,60 @@ class Solver:
                 keep=(s.marks|s.subs)-skip; Q=[]
                 for x,y in P: u=tuple(g for g in x if g not in skip); Q.append((u,u) if x is y else (u,tuple(g for g in y if g not in skip)))
                 r=learn2.learn(Q)
-                if r: r=(r,frozenset(keep)); break
+                if r: r=(r,frozenset(keep)) if skip is not s.cons else (r,None,2); break
             if not r: r=learn2.learn(P)
             if not r: break
             s.layers.append(r)
         s.layers=s.layers[:best[3]]; return best
     def gsub(s,rounds=6,ntest=8000,budget=200):
-        T=s.texts(15000); s.look(T); RT=random.Random(77); TE=[t for t in (s.rnd(RT) for _ in range(ntest)) if t]; s.TP=[s.plain(RT) for _ in range(ntest)]; W=s.words(); T+=W[1::2]; W=W[::2]; s.hist=[]; s.seed(); full=s.seeds; ways=[('all seeds',full)]
-        if any(f in('rphf','pref') for f,_,_ in full): ways+=[('no jumps',[q for q in full if q[0] not in('rphf','pref')])]
-        zz=(True,False) if s.sc not in JOIN and s.sc not in PLAIN and s.K['H'] else (False,)
-        ways=[(ways[0][0]+(', passing over marks' if z else '')+(', in kinds' if q else ''),ways[0][1],z,q) for z in zz for q in (True,False)]+[(nm,sd,None,None) for nm,sd in ways[1:]]
-        res=[]; F0=random.Random(8).sample(T,min(len(T),25000)) if len(T)>32000 else T
-        for nm,sd,z,kd in ways:
-            if z is None: t=max(res,key=lambda r:r[0]); z,kd=t[5],t[7]
-            s.seeds=sd; s.skipping=z; learn2.KINDS=kd; s.subs={y for f,k,m in sd if f in('blwf','pstf') and s.sc in INDIC for y in m.values()}; b=s.fit(F0,4 if z else 3,W,TE,nm); res.append((b[0],nm,sd,b,s.layers,z,s.subs,kd))
-            if b[0]>=2.2995: break
-        top=max(res,key=lambda r:r[0]); s.way=top[1]; s.seeds=top[2]; s.layers=top[4]; s.skipping=top[5]; s.subs=top[6]; learn2.KINDS=top[7]; b=top[3]; have=set(T); s.hist=[(top[1],b[1],b[2],b[6])]; keep=(b,s.layers)
+        T=s.texts(15000); s.look(T); RT=random.Random(77); TE=[t for t in (s.rnd(RT) for _ in range(ntest)) if t]; s.TP=[s.plain(RT) for _ in range(ntest)]; W=s.words(); T+=W[1::2]; W=W[::2]; s.hist=[]; s.seed(); full=s.seeds; R8=random.Random(8)
+        jumps=any(f in('rphf','pref') for f,_,_ in full); low={y for f,k,m in full if f in('blwf','pstf') and s.sc in INDIC for y in m.values()}
+        F0=R8.sample(T,min(len(T),11000)); t1,p1,w1=s.TP,TE,W; res=[]
+        def way(nm,sd,z,split,out,TT,rounds):
+            s.seeds=sd; s.skipping=z; learn2.SPLIT=split; learn2.OUT=out; s.subs=low if z or s.sc in INDIC and 0 else set(); b=s.fit(TT,rounds,W,TE,nm); return b[0],nm,sd,b,s.layers,z,s.subs,split,out
+        full_TP=s.TP; s.TP=full_TP[:2000]; TE0=TE; TE=TE[:2000]
+        # which way of asking suits this script? tried on a part of the texts
+        z0=s.sc not in JOIN and s.sc not in PLAIN and bool(s.K['H']); nm=lambda z,q,o,j=True: ', '.join(['all seeds' if j else 'no jumps']+(['passing over marks'] if z else [])+(['cut apart'] if q else [])+(['left as it was'] if not o else []))
+        known=SOLD+f'{s.name}_{s.sc}.pkl'; known=pickle.load(open(known,'rb'))['hist'][0][0] if os.environ.get('WARM') and os.path.exists(known) else None      # an earlier run has found the way: go straight to more texts
+        if known and known.split(',')[0] in('all seeds','no jumps'):
+            j='no jumps' not in known; res=[(0,known,full if j else [q for q in full if q[0] not in('rphf','pref')],None,None,'passing over marks' in known,None,'cut apart' in known,'left as it was' not in known)]; T+=[t for t in dict.fromkeys(s.plain(s.R) if k%3 else s.rnd(s.R) for k in range(int(os.environ['WARM']))) if t]
+        else:
+          for z in ((False,True) if z0 else (False,)):
+            for q in (True,False): res.append(way(nm(z,q,True),full,z,q,True,F0,4))
+        best=max(res,key=lambda r:r[0])
+        if len(res)>1: res.append(way(nm(best[5],best[7],False),full,best[5],best[7],False,F0,4)); best=max(res,key=lambda r:r[0])
+        if jumps and len(res)>1: res.append(way(nm(best[5],best[7],best[8],False),[q for q in full if q[0] not in('rphf','pref')],best[5],best[7],best[8],F0,4)); best=max(res,key=lambda r:r[0])
+        s.TP=full_TP; TE=TE0; go=lambda TT,say: way(say,best[2],best[5],best[7],best[8],TT,rounds)
+        s.way=best[1]; top=go(T,'all texts'); keep=(top[3],top[4]); s.subs=top[6]; have=set(T); b=top[3]; s.hist=[(best[1],b[1],b[2],b[6])]
         for turn in range(9):
             N=keep[0][4]; s.N=N
             if keep[0][0]>=2.2999 or time.time()-s.t0>budget: break
-            more=[]; 
+            more=[]; ok=all_=0
             for _ in range(4):
-                more+=[t for t in dict.fromkeys((s.rnd if k%2 else s.plain)(s.R) for k in range(15000)) if t and t not in have and N.v(t)!=s.S.v(t)]
-                if len(more)>3000: break
-            have.update(more); T=T+more; b=s.fit(T,rounds,W,TE,f'taught again {turn+1} (+{len(more)})'); s.hist.append((turn+1,b[1],b[2],b[6]))
+                new=[t for t in dict.fromkeys((s.rnd if k%2 else s.plain)(s.R) for k in range(12000)) if t and t not in have]; f=[t for t in new if N.v(t)!=s.S.v(t)]; g=[t for t in new if t not in set(f)]; more+=f+s.R.sample(g,min(len(g),len(f)//2+200))
+                if len(more)>5000: break
+            have.update(more); T=T+more; top=go(T,f'taught again {turn+1} (+{len(more)})'); b=top[3]; s.hist.append((turn+1,b[1],b[2],b[6]))
             gain=b[0]-keep[0][0]
             if gain>0: keep=(b,s.layers)
-            if gain<.0004 and turn>1: break
+            if gain<.0006 and turn>0: break
         b,s.layers=keep; s.N=b[4]; s.bad=b[5]; s.log(s.name,s.sc,'DONE',s.way,'words %d %.4f'%(len(W),b[1]),'ordinary %.4f'%b[6],'wild %.4f'%b[2],'rules',s.nr(),'layers',len(s.layers),getattr(s,'info',''),round(time.time()-s.t0,1),flush=True); return s
 def show(s,k=6):
     for t in s.bad[0][:k]+s.bad[1][:k]: s.log('   ',t.encode('unicode_escape').decode(),'want',s.S.v(t),'got',s.N.v(t))
-def save(s): pickle.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs),open(SOLD+f'{s.name}_{s.sc}.pkl','wb'))
+def again(n,sc):
+    """the answer of an earlier run, ready to use"""
+    o=Solver(n,sc); d=pickle.load(open(SOLD+f'{n}_{sc}.pkl','rb')); o.CM,o.seeds,o.layers,o.marks,o.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['late']; o.subs=d.get('subs',set()); o.cons=d.get('cons',set()); o.N=o.build(); return o
+def rate(s,o,n=6000):
+    """how many texts o gets right; the texts are the same for everyone"""
+    if not getattr(s,'exam',None): R=random.Random(2024); s.exam=[t for t in (s.plain(R) for _ in range(n)) if t],[t for t in (s.rnd(R) for _ in range(n)) if t],s.words()
+    p,r,w=(s.score(o.N,q)[0] for q in s.exam); return round((w if s.exam[2] else p)+p+.3*r,5),round(w,4),round(p,4),round(r,4)
+def save(s):
+    p=SOLD+f'{s.name}_{s.sc}.pkl'; pt=lambda h: (h[1]+h[3] if s.words() else 2*h[3])+.3*h[2]
+    if os.path.exists(p) and os.environ.get('WARM'):      # keep the better of the two runs, measured on the same texts
+        try: a=rate(s,s); b=rate(s,again(s.name,s.sc))
+        except Exception as e: s.log('the earlier run cannot be compared',repr(e)[:200]); a,b=(1,),(0,)
+        s.log('new',a,'earlier',b)
+        if b[0]>=a[0]: s.log('kept the earlier run'); return
+    pickle.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons),open(SOLD+f'{s.name}_{s.sc}.pkl','wb'))
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        n,sc=a.split(':'); s=Solver(n,sc).gsub(); show(s); save(s)
+        n,sc=a.split(':'); s=Solver(n,sc).gsub(budget=int(os.environ.get('BUDGET','200'))); show(s); save(s)

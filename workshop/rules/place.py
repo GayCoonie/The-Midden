@@ -3,7 +3,7 @@ Usage: place.py SOURCE:SCRIPT ... ; adds the answer to sol/SOURCE_SCRIPT.pkl"""
 from auto import *
 def load(n,sc):
     s=Solver(n,sc); p=SOLD+f'{n}_{sc}.pkl'
-    if os.path.exists(p): d=pickle.load(open(p,'rb')); s.CM,s.seeds,s.layers,s.marks,s.hist,s.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['hist'],d['late']; s.place=d.get('place'); s.subs=d.get('subs',set())
+    if os.path.exists(p): d=pickle.load(open(p,'rb')); s.CM,s.seeds,s.layers,s.marks,s.hist,s.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['hist'],d['late']; s.place=d.get('place'); s.subs=d.get('subs',set()); s.cons=d.get('cons',set())
     else: s.CM={}; s.seeds=[]; s.layers=[]; s.hist=[]; s.place=None
     return s
 near=lambda p,q,t=2: abs(p[0]-q[0])<=t and abs(p[1]-q[1])<=t
@@ -40,10 +40,22 @@ def fit(s,n=20000):
         for g,k,x,y,a in S.raw(t):
             if g in s.ink: z[g,a==0]+=1
     s.marks={g for g,b in z if b and not z[g,False]}; way={}
-    for t in sorted(T,key=len):
-        q=split(s,t)
-        if q and not q[-1][2]: way.setdefault(q[-1][0],[]).append(t) if len(way.get(q[-1][0],()))<3 else 0
-    Q=[t+m for v in way.values() for t in v for m in ms]; s.T2=Q; first=defaultdict(list); nxt=defaultdict(list); moved=Counter()
+    room=3
+    for t in sorted(T,key=len):      # every letter form with every mark: the mark goes in right after the letter, wherever that stands in a text
+        r=S.raw(t); ks=sorted({q[1] for q in r}); at={}
+        for g,k,*_ in r: at.setdefault(k,[]).append(g)
+        for k in ks:
+            b=[g for g in at[k] if g in s.ink and g not in s.subs and g not in s.marks]
+            if len(b)!=1: continue
+            nx=min((q for q in ks if q>k),default=len(t))
+            if nx<len(t) and s.o and at.get(nx) and all(g in s.marks for g in at[nx]): continue
+            w=way.setdefault((b[0],*[g for g in at[k] if g in s.marks]),[])
+            if len(w)<room: w.append((t[:nx],t[nx:]))
+    Q=[]
+    for i in range(room):
+        q=[v[i][0]+m+v[i][1] for v in way.values() if len(v)>i for m in ms]
+        if i==0 or len(Q)+len(q)<260000: Q+=q
+    s.T2=Q; first=defaultdict(list); nxt=defaultdict(list); moved=Counter()
     for t in T+Q:
         for b,p,M in split(s,t):
             if p[1]: moved[b,p[1]]+=1
@@ -52,12 +64,21 @@ def fit(s,n=20000):
                 if i==0: first[b,m].append(rel)
                 else: nxt[M[i-1][0],m].append((b,rel,(q[0]-M[i-1][1][0],q[1]-M[i-1][1][1]),M[0][0] if i>1 else None))
     R={k:mode(v)[0] for k,v in first.items()}; odd=sum(mode(v)[1]<len(v) for v in first.values())
-    Z={}; free=0
-    for (p,m),v in nxt.items():
-        w=[q for q in v if (q[0],m) in R]; kb=sum(near(R[q[0],m],q[1],3) for q in w); r,k,l=mode([q[2] for q in v])
-        if w and kb>=.995*len(w) or kb>=k: free+=1; continue
-        Z[p,m]=r
-        # else: neither the letter nor the mark before settles it
+    nx1={k:[q for q in v if q[3] is None] or v for k,v in nxt.items()}      # best seen where only one mark stands between
+    def stack():
+        Z={}
+        for (p,m),v in nx1.items():
+            w=[q for q in v if (q[0],m) in R]; kb=sum(near(R[q[0],m],q[1],3) for q in w); r,k,l=mode([q[2] for q in w or v])
+            if w and (kb>=.995*len(w) or kb>=k) or not w and k<.95*l: continue
+            Z[p,m]=r      # neither the letter nor the mark before settles it otherwise
+        return Z
+    Z=stack(); late=defaultdict(list)      # letters that never show this mark first, because they always carry a dot of their own: only texts where the mark before does not carry this one
+    for (p,m),v in nx1.items():
+        if (p,m) in Z: continue
+        for b,rel,_,_ in v:
+            if (b,m) not in R: late[b,m].append(rel)
+    for k,v in late.items(): R[k]=mode(v)[0]
+    Z=stack()
     bases=sorted({b for b,_ in R}); own,K=classes(R,{m for _,m in R},bases); own2,K2=classes(Z,{m for _,m in Z},sorted({p for p,_ in Z}))
     s.place=dict(own=own,K=K,own2=own2,K2=K2); s.moved=moved
     s.info2=f'marks {len(s.marks)} letters {len(bases)} kinds {len(K)}, places that vary {odd} of {len(first)}; mark on mark {len(Z)} pairs, kinds {len(K2)}; letters off the line {len(moved)}'
@@ -84,8 +105,20 @@ def check(s,N,ss,tol=4):
         ok+=good
         if not good and len(bad)<200: bad.append(t)
     return round(ok/max(1,n),4),same,bad
-def run(n,sc,out=print,extra=()):
-    s=load(n,sc); s.EX=extra; fit(s); R=random.Random(123); TE=[t for t in (s.rnd(R) for _ in range(10000)) if t]; W=s.words(); res=[]
+def guests(s):
+    """marks that belong to no single script, and that the source does put on letters of this one"""
+    if s.sc in('Zyyy','Zinh'): return ()
+    B=(s.K['main'] or s.K['C'] or s.K['X'])[:8]; out=[]
+    for c in s.cm:
+        if c in s.cs or CAT.get(c) not in('Mn','Me') or UD.script(chr(c))!='Zinh' or 0x300<=c<0x370 or 0xfe00<=c<=0xfe2f or c>=0xe0100: continue
+        n=0
+        for b in B:
+            q=S=s.S.raw(b+chr(c)); a=s.S.raw(b)
+            if len(q)==len(a)+1 and a and not (q[-1][2]==sum(z[4] for z in a) and q[-1][3]==0) and q[-1][4]==0 and not any(s.o[1]==z[0] or 'uni25CC'==z[0] for z in q): n+=1
+        if n>=max(1,.5*len(B)): out.append(c)
+    return tuple(out)
+def run(n,sc,out=print,extra=None):
+    s=load(n,sc); s.EX=guests(s) if extra is None else extra; s.extra=tuple(sorted({*s.extra,*s.EX})); fit(s); R=random.Random(123); TE=[t for t in (s.rnd(R) for _ in range(10000)) if t]; W=s.words(); res=[]
     for flt in (False,True):
         s.place['filter']=flt; N=s.build(pos=lambda L,q:put(s,L,q)); a=check(s,N,W); b=check(s,N,TE); res.append((a[0]+b[0],a,b,flt))
     best=max(res,key=lambda r:r[0]); s.place['filter']=best[3]; s.N=s.build(pos=lambda L,q:put(s,L,q)); out(n,sc,'words placed %s'%(best[1][0] if W else '-'),'random placed %.4f'%best[2][0],'same shapes',best[2][1],'of',len(TE),s.info2,round(time.time()-s.t0,1),flush=True)
@@ -94,6 +127,6 @@ def showp(s,k=6):
     for t in s.badp[:k]:
         a=split(s,t); S0=s.S; s.S=s.N; b=split(s,t); s.S=S0; rel=lambda q:[(g,)+tuple((m,w[0]-p[0],w[1]-p[1]) for m,w in M) for g,p,M in q if M]; print('   ',t.encode('unicode_escape').decode(),'want',rel(a),'got',rel(b))
 def save2(s):
-    p=SOLD+f'{s.name}_{s.sc}.pkl'; d=pickle.load(open(p,'rb')) if os.path.exists(p) else dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs); d['place']=s.place; d['marks']=s.marks; pickle.dump(d,open(p,'wb'))
+    p=SOLD+f'{s.name}_{s.sc}.pkl'; d=pickle.load(open(p,'rb')) if os.path.exists(p) else dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons); d['place']=s.place; d['marks']=s.marks; d['extra']=s.extra; pickle.dump(d,open(p,'wb'))
 if __name__=='__main__':
     for a in sys.argv[1:]: s=run(*a.split(':')); showp(s); save2(s)

@@ -184,24 +184,19 @@ def hebrew(font,B):
                 r=R[g.index(b)]; m=ot.MarkRecord(); m.Class=r.Class; m.MarkAnchor=ot.Anchor(); m.MarkAnchor.Format=1; m.MarkAnchor.XCoordinate,m.MarkAnchor.YCoordinate=at(r.MarkAnchor)
                 j=sum(1 for x in g if gid[x]<gid[a]); g.insert(j,a); R.insert(j,m); getattr(t,ar).MarkCount=len(R); done.append((hex(new),i,l.LookupFlag))
     print('   Hebrew points placed like their twins:',done)
-ZNF='/home/claude/w/data/NotoZnamennyMusicalNotation-Regular.ttf'      # a copy from src/noto, so that the fonts can be built without the sources archive
+ZNF='/home/claude/own/sol/znamenny.pkl'      # written by rules/zn.py
 def znamenny(font,B,join):
-    """marks on neumes: the anchors of Noto Znamenny, and for the five priznak modifiers, which that font leaves unattached, a place at the side of the neume where Unicode's chart shows them round its dotted circle"""
-    from fontTools.ttLib import TTFont
-    from fontTools.otlLib.builder import MarkBasePosBuilder,MarkMarkPosBuilder
-    from fontTools.feaLib.ast import Anchor
+    """marks on neumes: places that zn.py found by looking at texts set with Noto Znamenny, and for the five priznak modifiers, which that font leaves unattached, a place at the side of the neume where Unicode's chart shows them round its dotted circle"""
+    import pickle; from fontTools.otlLib.builder import MarkBasePosBuilder,MarkMarkPosBuilder
     from fontTools.otlLib import builder as OB
-    z=TTFont(ZNF); g=z['GPOS'].table; nm={n:B.cm.get(c) for c,n in z.getBestCmap().items()}; made=[]
-    an=lambda a: OB.buildAnchor(int(a.XCoordinate),int(a.YCoordinate))
-    for l in g.LookupList.Lookup:
-        for t in l.SubTable:
-            if type(t).__name__=='ExtensionPos': t=t.ExtSubTable
-            k=type(t).__name__
-            if k=='MarkBasePos': mk,ba,recs,rows,at=t.MarkCoverage.glyphs,t.BaseCoverage.glyphs,t.MarkArray.MarkRecord,t.BaseArray.BaseRecord,'BaseAnchor'
-            elif k=='MarkMarkPos': mk,ba,recs,rows,at=t.Mark1Coverage.glyphs,t.Mark2Coverage.glyphs,t.Mark1Array.MarkRecord,t.Mark2Array.Mark2Record,'Mark2Anchor'
-            else: continue
-            m={nm[n]:('c%d'%r.Class,an(r.MarkAnchor)) for n,r in zip(mk,recs) if nm.get(n)}; b={nm[n]:{'c%d'%i:an(a) for i,a in enumerate(getattr(r,at)) if a} for n,r in zip(ba,rows) if nm.get(n)}; used={c for c,_ in m.values()}; b={n:{c:a for c,a in d.items() if c in used} for n,d in b.items()}
-            q=(MarkBasePosBuilder if k=='MarkBasePos' else MarkMarkPosBuilder)(font,None); q.marks=m; setattr(q,'bases' if k=='MarkBasePos' else 'baseMarks',b); made.append((k,q.build(),len(m),len(b)))
+    P=pickle.load(open(ZNF,'rb')); made=[]; an=lambda p: OB.buildAnchor(round(p[0]),round(p[1])); f=B.cm.get
+    for k,own,K in (('MarkBasePos',P['own'],P['K']),('MarkMarkPos',P['own2'],P['K2'])):
+        b={}
+        for i,q in enumerate(K):
+            for c,p in q.items():
+                if f(c): b.setdefault(f(c),{})['c%d'%i]=an(p)
+        q=(MarkBasePosBuilder if k=='MarkBasePos' else MarkMarkPosBuilder)(font,None); q.marks={f(m):('c%d'%i,an(p)) for m,(i,p) in own.items() if f(m)}; used={c for c,_ in q.marks.values()}; b={n:{c:a for c,a in d.items() if c in used} for n,d in b.items()}; setattr(q,'bases' if k=='MarkBasePos' else 'baseMarks',b)
+        if q.marks and b: made.append((k,q.build(),len(q.marks),len(b)))
     q=MarkBasePosBuilder(font,None); neum=[B.cm[c] for c in range(0x1CF50,0x1CFC4) if c in B.cm and B.box.get(B.cm[c])]; q.bases={n:{} for n in neum}
     for c in range(0x1CF42,0x1CF47):
         n=B.cm.get(c)

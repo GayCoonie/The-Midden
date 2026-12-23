@@ -25,9 +25,12 @@ def bare(t):
 def data(t): b=io.BytesIO(); t.save(b); return b.getvalue()
 from fontTools.otlLib import builder as OB
 from fontTools.ttLib.tables import otTables as ot
+def logged(f):
+    def g(s,*a,**k): i=f(s,*a,**k); s.log.append((f.__name__,a,k,i)); return i
+    return g
 class Layout:
     """GSUB and GPOS put together from plain Python data. Lookups run in the order they are added; every one goes through an extension record, so size is no worry."""
-    def __init__(s,font): s.f=font; s.gm=font.getReverseGlyphMap(); s.L={'GSUB':[],'GPOS':[]}; s.F={'GSUB':[],'GPOS':[]}; s.sets=[]
+    def __init__(s,font): s.f=font; s.gm=font.getReverseGlyphMap(); s.L={'GSUB':[],'GPOS':[]}; s.F={'GSUB':[],'GPOS':[]}; s.sets=[]; s.log=[]      # log: the calls, so that the same rules can be written into another font
     def add(s,tag,subs,flag=0,markset=None,feats=(),scripts=()):
         """subs: subtables; feats: feature tags it belongs to; scripts: script tags. returns the lookup's number"""
         typ=subs[0].__class__.LookupType; et={'GSUB':7,'GPOS':9}[tag]; l=ot.Lookup(); l.LookupType=et; l.LookupFlag=flag; l.SubTable=[]
@@ -40,6 +43,7 @@ class Layout:
         for t in feats:
             for c in scripts: s.F[tag].append((c,t,i))
         return i
+    @logged
     def liga(s,m,**k):
         """{(glyph,glyph..): glyph}; longer ones win"""
         K=sorted(m,key=lambda q:(s.gm[q[0]],-len(q))); out=[]; cur={}; n=0; last=None
@@ -47,8 +51,11 @@ class Layout:
             if n>2500 and q[0]!=last: out.append(cur); cur={}; n=0
             cur[q]=m[q]; n+=1; last=q[0]
         out.append(cur); return s.add('GSUB',[OB.buildLigatureSubstSubtable(c) for c in out if c],**k)
+    @logged
     def single(s,m,**k): return s.add('GSUB',[OB.buildSingleSubstSubtable(m)],**k)
+    @logged
     def multiple(s,m,**k): return s.add('GSUB',[OB.buildMultipleSubstSubtable(m)],**k)
+    @logged
     def chain(s,rules,**k):
         """rules: [(before, input, after, {position: lookup})]; each a list of glyph sets; before in reading order"""
         out=[]
@@ -58,6 +65,7 @@ class Layout:
             for p,l in sorted(do.items()): r=ot.SubstLookupRecord(); r.SequenceIndex=p; r.LookupListIndex=l; x.SubstLookupRecord.append(r)
             x.SubstCount=len(x.SubstLookupRecord); out.append(x)
         return s.add('GSUB',out,**k)
+    @logged
     def markbase(s,marks,bases,mk=False,**k):
         """marks {glyph:(class,(x,y))}, bases {glyph:{class:(x,y)}}"""
         A=lambda p: OB.buildAnchor(round(p[0]),round(p[1])); cl=sorted({c for c,_ in marks.values()}); ix={c:i for i,c in enumerate(cl)}; M={g:(ix[c],A(p)) for g,(c,p) in marks.items()}; B={g:{ix[c]:A(p) for c,p in d.items() if c in ix} for g,d in bases.items()}; B={g:d for g,d in B.items() if d}

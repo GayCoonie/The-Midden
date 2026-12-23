@@ -4,7 +4,6 @@ from collections import defaultdict,Counter
 import numpy as np
 from fontTools.ttLib import TTFont,newTable
 from fontTools.ttLib.tables import _g_l_y_f, otTables as ot
-from fontTools.merge import Merger,Options
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.otlLib import builder as OB
 from ttf import *; from ucd import *; from skb import *; from store import cmap as subcmap
@@ -49,33 +48,7 @@ def oub(st,name): return read_oub(O+f'{st}_{name}.oub')
 MARKREC={'R':{'eyes.mk':"[p]o -86,92,84 86,92,84; [x]o -86,92,59 86,92,59; [p]o -70,82,35 102,82,35; [x]o -60,96,11 112,96,11",'ears.mk':"[f p]~-250,-34! -286,110 -230,212 -128,140 -84,6!; [f p]~250,-34! 286,110 230,212 128,140 84,6!; [x]~-214,50,20 -222,120,24 -166,92,17; [x]~214,50,20 222,120,24 166,92,17",'dead.mk':"[p w.42]-146,34 -38,142; [p w.42]-146,142 -38,34; [p w.42]38,34 146,142; [p w.42]38,142 146,34"},
  'W':{'eyes.mk':"[f p]-196,116! -112,30! -24,74! -66,140!; [f p]196,116! 112,30! 24,74! 66,140!; [x]o -106,88,27 106,88,27; [p]o -102,84,11 110,84,11"}}
 SETNAME={'R':{'eyes.mk':('ss03','Eyes: every glyph looks at you'),'ears.mk':('ss04','Ears on everything'),'dead.mk':('ss05','Undead eyes')},'W':{'eyes.mk':('ss08','Watched: eyes in the wood')}}
-UVS={}      # variation sequences that a source font knows: {(base, selector): glyph}
-def loadpart(name,cps,prefix):
-    p=O+f'sub/{name}.ttf'; old=TTFont(p,lazy=True).getGlyphOrder(); new=['.notdef']+[prefix+re.sub(r'[^A-Za-z0-9._]','_',n) for n in old[1:]]
-    seen=Counter(); 
-    for i,n in enumerate(new):
-        seen[n]+=1
-        if seen[n]>1: new[i]=n+'.d%d'%seen[n]
-    f=TTFont(p); f.setGlyphOrder(new)
-    for t in ('GSUB','GPOS','GDEF','cmap','hmtx'): 
-        if t in f: f[t].tables if t=='cmap' else getattr(f[t],'table',None)
-    for t in list(f.keys()):
-        if t not in('GlyphOrder','head','hhea','maxp','OS/2','hmtx','cmap','loca','glyf','name','post','GDEF','GPOS','GSUB'): del f[t]
-    for t in ('GSUB','GPOS'):
-        if t not in f: continue
-        tb=f[t].table
-        if not tb or not tb.ScriptList: del f[t]; continue
-        tb.ScriptList.ScriptRecord=[r for r in tb.ScriptList.ScriptRecord if r.ScriptTag not in('latn','grek','cyrl')]; tb.ScriptList.ScriptCount=len(tb.ScriptList.ScriptRecord)
-        if getattr(tb,'FeatureVariations',None): tb.FeatureVariations=None; tb.Version=0x00010000
-    po=f['post']; po.formatType=2.0; po.extraNames=[]; po.mapping={}
-    gl=newTable('glyf'); gl.glyphs={n:_g_l_y_f.Glyph(b'') for n in new}; gl.glyphOrder=new; gl.axisTags=[]; f['glyf']=gl; f['loca']=newTable('loca'); f.recalcBBoxes=False
-    if f['head'].unitsPerEm!=1000:
-        from fontTools.ttLib.scaleUpem import scale_upem
-        scale_upem(f,1000)
-    cm=f.getBestCmap(); keep={c:g for c,g in cm.items() if c in cps or c in(0x200c,0x200d,0x25cc,0x34f,0x200b,0x2060,0x20,0xa0,0x2d) or c in extras.CONTROL}
-    for t in f['cmap'].tables:
-        if t.format==14: UVS.update({(b,vs):g or cm[b] for vs,l in t.uvsDict.items() for b,g in l if b in cps})
-    return f,new,{c:g for c,g in cm.items() if c in cps},keep
+UVS={}      # variation sequences that a source font answers with another shape: {(base, selector): glyph}
 def sortfeatures(tb):
     fr=tb.FeatureList.FeatureRecord; o=sorted(range(len(fr)),key=lambda i:(fr[i].FeatureTag,i)); m={old:new for new,old in enumerate(o)}; tb.FeatureList.FeatureRecord=[fr[i] for i in o]
     for s in tb.ScriptList.ScriptRecord:
@@ -148,31 +121,29 @@ def build(st,v):
     if v in(3,5): extras.circle(st,B,oub)
     # stores addressed by code point
     cpstores=[s for s in vols if (s not in GIDS or (v==1 and s in HISTORIC)) and s!='core']
+    from spacing import widths,READ
     for s in cpstores:
         want=vols[s]; byk=defaultdict(list)
         for c,k in want.items(): byk[k].append(c)
-        n0=0
-        for k,g in oub(st,s):
+        n0=0; got=[(k,g) for k,g in oub(st,s) if k in byk or s=='jamo']; own=widths(st,[(c,s,g) for k,g in got for c in byk.get(k,()) if CAT[c] not in('Mn','Me')]) if s in READ or s in('xgeo','xcomp') else {}
+        for k,g in got:
             for c in byk.get(k,()):
                 a=g.adv; dx=0
                 if CAT[c] in('Mn','Me') and a>0 and s in PLAINGID: a=0
                 if st=='R' and s in('xpx',) and a>0: a+=26; dx=13
+                if c in own: a,dx=own[c]
                 B.add(gn(c),g if len(g.x) else None,a,(c,),dx); n0+=1
             if s=='jamo' and k>=0x1000000: B.add('jm%04X'%(k-0x1000000),g,0,())
         log(' ',s,n0,'of',len(want))
     for n,r in MARKREC[st].items():
         g=run(st,[pack(1,parse(r),0,fine=1)],'H=40 ROUGH=0.6 SLIT=0' if st=='W' else 'H=60 HMIN=6 GAPMIN=9 NMAX=1 ROUGH=0.6','/tmp/mk'+st+str(v))[1]; B.add(n,g,0)
     # shaped parts
-    parts0=any(s in vols and s not in cpstores for s in GIDS)
-    tmp='/tmp/asm_%s%d_'%(st,v); parts=[]; later={}
-    for i,s in enumerate([s for s in GIDS if s in vols and s not in cpstores]):
-        f,order,cm,keep=loadpart(s,set(vols[s]),'n%d.'%i); have=set(B.cm)
-        if s=='liv': cm,keep=extras.early(f,cm,keep)
-        new={c:g for c,g in cm.items() if c not in have}; extra={c:g for c,g in keep.items() if c not in have and c not in new}; allc={**new,**extra}
-        setcmap(f,allc); B.cm.update({c:None for c in allc}); f.save(tmp+f'{i}.ttf'); parts.append(tmp+f'{i}.ttf')
-        later[s]=order; log('  part',s,len(order),'chars',len(new),'+',len(extra)); f.close()
-    B.cm={c:n for c,n in B.cm.items() if n}
-    base=B.font(fam,names=names(st,v),xh=500 if st=='W' else 520,post3=v in(3,4,5) and not parts0)
+    import own as OWN
+    for c in (0x20,0xa0,0x2d,0x200b,0x200c,0x200d,0x34f,0x2060):      # signs that shaping rules look past
+        if c not in B.cm and v in(2,6): B.add(gn(c),None,250 if c in(0x20,0xa0) else 0,(c,)) if c!=0x20 or 0x20 not in B.cm else 0
+    if 0x25cc not in B.cm and v in(2,6): extras.circle(st,B,oub)
+    parts=OWN.add(st,v,B,[(s,vols[s]) for s in GIDS if s in vols and s not in cpstores],oub)
+    base=B.font(fam,names=names(st,v),xh=500 if st=='W' else 520,post3=True)
     ends={n:B.box[n] for n in B.box}
     if fea: log(' compiling features'); addOpenTypeFeaturesFromString(base,fea); log(' features done')
     if v==3:
@@ -184,28 +155,7 @@ def build(st,v):
             if x: L.append('feature %s { sub [%s] by [%s]; } %s;'%(t,' '.join(gn(int(n[2:],16)) for n in x),' '.join(x),t))
         addOpenTypeFeaturesFromString(base,'\n'.join(L)); log(' vert',len(vs),'jamo',len(V),len(T))
     if parts:
-        em=base['glyf']; e2=newTable('glyf'); e2.glyphs={n:_g_l_y_f.Glyph(b'') for n in B.order}; e2.glyphOrder=B.order; e2.axisTags=[]; base['glyf']=e2; keepn=[x for x in base['name'].names if x.nameID>=256]; base.save(tmp+'base.ttf'); 
-        o=Options(); o.drop_tables=['gasp']; m=Merger(o); f=m.merge([tmp+'base.ttf']+parts); log(' merged',len(f.getGlyphOrder()))
-        go=f.getGlyphOrder(); assert len(set(go))==len(go)
-        B2=Builder(); B2.order=list(go); B2.raw=dict(B.raw); B2.met=dict(B.met); B2.box=dict(B.box); B2.mp,B2.mc,B2.bb=B.mp,B.mc,list(B.bb)
-        hm=f['hmtx'].metrics
-        for s,order in later.items():
-            got=0; done=set()
-            for k,g in oub(st,s):
-                if k>=len(order): continue
-                n=order[k]
-                if n=='.notdef' or n in done: continue
-                done.add(n); d=enc(g); B2.raw[n]=d; a=hm[n][0]; got+=1
-                if len(g.x):
-                    B2.met[n]=(a,int(g.x.min())); B2.box[n]=(int(g.x.min()),int(g.y.min()),int(g.x.max()),int(g.y.max())); B2.mp=max(B2.mp,len(g.x)); B2.mc=max(B2.mc,len(g.ends)); b=B2.box[n]; B2.bb=[min(B2.bb[0],b[0]),min(B2.bb[1],b[1]),max(B2.bb[2],b[2]),max(B2.bb[3],b[3])]
-            for n in order[1:]:
-                if n not in done: B2.met[n]=(hm[n][0],0)
-            log('  inked',s,got,'of',len(order))
-        B2.cm=dict(f.getBestCmap()); extras.controls(st,v,B2); fin=B2.font(fam,names=names(st,v),xh=500 if st=='W' else 520,post3=v in(3,4,5)); 
-        fin['name'].names+=keepn
-        for t in ('GSUB','GPOS','GDEF'):
-            if t in f: fin[t]=f[t]
-        B=B2; base=fin
+        L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B))
     quad=None
     if v==2:      # hieroglyphs that stack and sit side by side
         import quadrat
@@ -249,7 +199,5 @@ def build(st,v):
     extras.sequences(base,B,v,UVS)
     base['OS/2'].usMaxContext=12; base['OS/2'].achVendID='COON'
     os.makedirs(OUT,exist_ok=True); fn=OUT+(FAM[st]+VN[v]).replace(' ','')+'-Regular.ttf'; base.save(fn); log('saved',fn,os.path.getsize(fn),'glyphs',len(B.order),'chars',len(base.getBestCmap()))
-    for p in parts+[tmp+'base.ttf']:
-        if os.path.exists(p): os.remove(p)
     pickle.dump({'box':B.box,'met':B.met},open(O+f'asm_{st}{v}.pkl','wb'))
 if __name__=='__main__': build(sys.argv[1],int(sys.argv[2]))

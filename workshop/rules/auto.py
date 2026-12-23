@@ -1,14 +1,19 @@
 """auto.py - writes shaping rules of our own for a script by asking a source font what it does with texts.
 Nothing is read from the source font's rule tables. A text goes in, glyphs and places come out, and rules are fitted to that.
-Usage: auto.py SOURCE SCRIPT ... ; the answer goes to sol/SOURCE_SCRIPT.pkl"""
-import sys,os,json,random,time,pickle,re; sys.path[:0]=['/home/claude/own','/home/claude/w/code']
+Usage: auto.py SOURCE SCRIPT ... ; the answer goes to sol/SOURCE_SCRIPT.json"""
+import sys,os,json,random,time,pickle,re; sys.path[:0]=['/home/claude/w/rules','/home/claude/w/code']
 from collections import Counter,defaultdict
-from bb import *; from ucd import NAME,CAT; import learn5 as learn2
+from bb import *
+from fontTools.ttLib.tables.otBase import OTLOffsetOverflowError; from ucd import NAME,CAT; import learn,book
 from fontTools import unicodedata as UD
-INV=json.load(open('/home/claude/own/inv.json')); J='\u200d'; NJ='\u200c'; SOLD='/home/claude/own/sol/'
+INV=json.load(open('/home/claude/w/rules/inv.json')); J='\u200d'; NJ='\u200c'; SOLD='/home/claude/w/rules/sol/'
 JOIN={'Arab','Syrc','Mong','Nkoo','Phag','Mand','Mani','Phlp','Adlm','Rohg','Sogd','Chrs','Ougr','Dupl'}      # Duployan too: every letter takes its form from its neighbours
+MAIN={'Khmr':(0x1780,0x17a2),'Java':(0xa98f,0xa9b2),'Bali':(0x1b13,0x1b33),'Sund':(0x1b8a,0x1ba0),'Batk':(0x1bc0,0x1be3),'Lepc':(0x1c00,0x1c23),'Cham':(0xaa06,0xaa28),'Mymr':(0x1000,0x1021),'Mlym':(0xd15,0xd39),'Taml':(0xb95,0xbb9),'Newa':(0x1140e,0x11434),'Tibt':(0xf40,0xf68),'Mtei':(0xabc0,0xabda)}      # the letters of everyday words, where their names do not show it
+KINS=set(os.environ.get('KINS','Soyo Sidd').split())      # scripts whose letters each have their own form in a stack, with names that tell which letter it is
+STACKS={'Tibt','Newa','Sidd','Zanb','Gonm','Diak','Kawi','Khmr','Java','Orya','Beng','Sinh','Telu','Knda','Mymr','Nand','Tirh','Kthi','Gran','Gujr'}      # scripts whose tall stacks are too many for learned rules alone
 INDIC={'Deva','Beng','Guru','Gujr','Orya','Taml','Telu','Knda','Mlym'}
 TAG={'Deva':'dev2','Beng':'bng2','Guru':'gur2','Gujr':'gjr2','Orya':'ory2','Taml':'tml2','Telu':'tel2','Knda':'knd2','Mlym':'mlm2','Mymr':'mym2','Laoo':'lao ','Yiii':'yi  ','Nkoo':'nko ','Vaii':'vai '}
+BARE={'Lana','Rjng','Tagb','Tglg','Tavt','Mahj','Hmng','Nagm','Krai'}      # scripts in which the source shows no dotted circle for a lone sign and leaves every vowel where it was typed: a shaper that finds no rules under the script's own name does that
 PLAIN={'Thai','Laoo','Hebr','Ethi','Armn','Thaa','Hmng','Tfng','Wcho','Mend','Bass','Avst','Phli','Prti','Merc','Sogo','Hung','Perm','Samr','Toto','Yezi','Hmnp','Glag','Copt','Geor','Cher','Bamu','Zyyy','Zinh','Nagm','Onao','Elym','Medf','Tnsa','Wara','Talu','Vith','Aghb','Sunu','Pauc','Krai','Tglg0'}      # no reordering in these
 _src={}
 def src(n):
@@ -31,6 +36,7 @@ def kinds(cs):
     K=defaultdict(list)
     for c in cs:
         n=NAME.get(c,''); g=CAT.get(c,'Cf'); w=n.split(' LETTER ')[-1].split(' ')
+        if g=='Lo' and re.search('PREFIXED|CLUSTER-INITIAL|REPHA|AKURU INITIAL',n): K['P'].append(chr(c)); continue      # letters that only stand before another
         if g[0]=='M':
             k='H' if re.search('VIRAMA|HALANT|COENG|SAKOT|STACKER|CONJOINER|PAMAAEH|JOINER',n) else 'M' if 'VOWEL SIGN' in n or ' VOWEL ' in n else 'D' if re.search('CONSONANT SIGN|SUBJOINED|MEDIAL',n) else 'S'
         elif g[0]=='L': k='V' if re.fullmatch('(SHORT |LONG |VOCALIC |INDEPENDENT VOWEL .*|CANDRA |ARCHAIC )*(A|AA|I|II|U|UU|E|EE|AI|O|OO|AU|R|RR|L|LL|EA|UE|UEE|AE|AU|OE)',' '.join(w)) and len(cs)<260 and ' LETTER ' in n and (len(w)>1 or w[0] not in('R','L')) else 'C'
@@ -39,7 +45,7 @@ def kinds(cs):
         if k=='C' and re.fullmatch('(K|KH|G|GH|NG|C|CH|J|JH|NY|TT|TTH|DD|DDH|NN|T|TH|D|DH|N|P|PH|B|BH|M|Y|R|L|V|W|SH|SS|S|H)A',w[0]) and len(w)==1: K['main'].append(chr(c))
     return K
 HAR=[*range(0x64b,0x656),0x670]
-EXTRA={'Arab':HAR+[0x640,0x60c,0x61b,0x61f,*range(0x600,0x606),0x6dd,0x8e2],'Syrc':HAR+[0x640,0x70f],'Kthi':[0x110bd,0x110cd],'Mong':[0x180b,0x180c,0x180d,0x180f,0x180e,0x202f,0x1802,0x1803,0x1805],'Deva':[0x951,0x952,0x953,0x954,*range(0x1cd0,0x1cfa),0x964,0x965]}
+EXTRA={'Arab':HAR+[0x640,0x60c,0x61b,0x61f,*range(0x600,0x606),0x6dd,0x890,0x891,0x8e2],'Gonm':[0x11d45],'Gong':[0x11d97],'Syrc':HAR+[0x640,0x70f],'Kthi':[0x110bd,0x110cd],'Mong':[0x180b,0x180c,0x180d,0x180f,0x180e,0x202f,0x1802,0x1803,0x1805],'Deva':[0x951,0x952,0x953,0x954,*range(0x1cd0,0x1cfa),0x964,0x965]}
 def arab(cs):
     K=defaultdict(list)
     for c in cs:
@@ -67,20 +73,44 @@ def mongol(R):
     if R.random()<.07: i=R.randint(1,len(x)); x=x[:i]+R.choice('\u180b\u180c\u180d')+x[i:]
     if kind!='A' and R.random()<.05: x+='\u202f'+R.choice(['\u1824\u1828','\u1826\u1828','\u1822','\u1822\u1836\u1820\u1837','\u1833\u1824\u1837','\u1832\u1826\u1837','\u1833\u1821\u182d\u1821\u1828','\u1824\u1833','\u1826\u1833','\u1836\u1822\u1828'])
     return x
+def shifters(R):
+    """Khmer syllables with the two signs that change the voice of a consonant. They are common in real words, and random texts have too few of them"""
+    C=[chr(c) for c in range(0x1780,0x17a3)]; V=['']+[chr(c) for c in range(0x17b6,0x17c6)]; p=R.choice((.3,.6,1))
+    one=lambda: ('\u17a0\u17d2'+R.choice('\u179f\u179f\u1782\u179c\u1793\u179b\u1798') if R.random()<.12 else R.choice(C)+('\u17d2'+R.choice(C) if R.random()<.2 else ''))+(R.choice('\u17c9\u17ca') if R.random()<p else '')+R.choice(V)+(R.choice('\u17c6\u17c7\u17cb\u17cd') if R.random()<.15 else '')
+    return ''.join(one() for _ in range(R.choice((1,2,2,3))))
+def tib(R):
+    """a syllable as Tibetan builds them: letter before, letter above, root, letter below, vowel, one or two letters after, and the dot that ends it"""
+    sub=lambda c: chr(ord(c)+0x50); up=R.random(); x=''
+    if up<.3:
+        a,rs=R.choice([('\u0f62','\u0f40\u0f42\u0f44\u0f47\u0f49\u0f4f\u0f51\u0f53\u0f56\u0f58\u0f59\u0f5b'),('\u0f63','\u0f40\u0f42\u0f44\u0f45\u0f47\u0f4f\u0f51\u0f54\u0f56\u0f67'),('\u0f66','\u0f40\u0f42\u0f44\u0f49\u0f4f\u0f51\u0f53\u0f54\u0f56\u0f58\u0f59')]); r=R.choice(rs); x=a+sub(r)
+    else: r=R.choice('\u0f40\u0f41\u0f42\u0f44\u0f45\u0f46\u0f47\u0f49\u0f4f\u0f50\u0f51\u0f53\u0f54\u0f55\u0f56\u0f58\u0f59\u0f5a\u0f5b\u0f5d\u0f5e\u0f5f\u0f60\u0f61\u0f62\u0f63\u0f64\u0f66\u0f67\u0f68'); x=r
+    if R.random()<.35:
+        q=[c for c,s in(('\u0fb1','\u0f40\u0f41\u0f42\u0f54\u0f55\u0f56\u0f58\u0f67'),('\u0fb2','\u0f40\u0f41\u0f42\u0f4f\u0f50\u0f51\u0f53\u0f54\u0f55\u0f56\u0f58\u0f66\u0f67'),('\u0fb3','\u0f40\u0f42\u0f56\u0f5f\u0f62\u0f66'),('\u0fad','\u0f40\u0f41\u0f42\u0f49\u0f51\u0f5a\u0f5e\u0f5f\u0f62\u0f63\u0f64\u0f66\u0f67')) if r in s]
+        if q: x+=R.choice(q)
+    if R.random()<.05: x+='\u0f71'
+    if R.random()<.6: x+=R.choice('\u0f72\u0f74\u0f7a\u0f7c')
+    if R.random()<.04: x+=R.choice('\u0f7e\u0f83\u0f7f')
+    if R.random()<.3: x=R.choice('\u0f42\u0f51\u0f56\u0f58\u0f60')+x
+    if R.random()<.6: x+=R.choice('\u0f42\u0f44\u0f51\u0f53\u0f56\u0f58\u0f60\u0f62\u0f63\u0f66')+('\u0f66' if R.random()<.15 else '\u0f60\u0f72' if R.random()<.08 else '')
+    return x+R.choice(('\u0f0b','\u0f0b','\u0f0b','\u0f0d',''))
 class Solver:
     def __init__(s,name,sc,extra=None,seed=1,log=print):
         extra=EXTRA.get(sc,()) if extra is None else extra; s.extra=tuple(extra); s.name=name; s.sc=sc; s.log=log; s.t0=time.time(); S,t=src(name); s.t=t; s.o=t.getGlyphOrder(); s.cm=dict(t.getBestCmap()); s.cs=sorted(set(sum([d.get(sc,[]) for k,d in INV.items() if k.split('|')[0]==name],[]))|{c for c in extra if c in s.cm}); gl=t['glyf']; s.ink={g for g in s.o if gl[g].numberOfContours!=0 and g!='.notdef'}-{s.cm.get(c) for c in(0x180b,0x180c,0x180d,0x180e,0x180f,0x202f)}
-        s.S=Ask(S,s.o,s.ink); s.S.own=set(s.cm.values()); s.K=kinds(s.cs) if sc!='Arab' else arab(s.cs); s.sel=[]; s.R=random.Random(seed); s.CM={}; s.seeds=[]; s.layers=[]; s.tag=(TAG.get(sc) or sc.lower(),); s.skipping=False; s.late='rlig' if sc in JOIN else 'ccmp' if sc in PLAIN else 'pres'; s.marks=set(); s.subs=set(); s.cons=set(); s.cur=None; s.hot=None
+        s.S=Ask(S,s.o,s.ink); s.S.own=set(s.cm.values()); s.K=kinds(s.cs) if sc!='Arab' else arab(s.cs);
+        if sc in MAIN: s.K['main']=[c for c in s.K['C'] if MAIN[sc][0]<=ord(c)<=MAIN[sc][1]]
+        s.sel=[]; s.R=random.Random(seed); s.CM={}; s.seeds=[]; s.layers=[]; s.tag=(TAG.get(sc) or sc.lower(),); s.skipping=False; s.late='rlig' if sc in JOIN else 'ccmp' if sc in PLAIN else 'pres'; s.marks=set(); s.subs=set(); s.cons=set(); s.cur=None; s.hot=None
+        if sc in BARE: s.tag=('DFLT',); s.late='ccmp'
         taken=set(s.cm.values())
         for c in s.cs:      # a letter goes straight to the glyph it shows alone, if its first glyph is never seen
             r=s.S.v(chr(c)); 
             if len(r)==1 and r[0]!=s.cm[c] and r[0] not in taken: s.CM[c]=r[0]; taken.add(r[0])
         C=s.K['main'] if len(s.K['main'])>9 else s.K['C']
         if sc not in JOIN and sc not in PLAIN and len(C)>4:
-            R=random.Random(5); XY=[(R.choice(C),R.choice(C)) for _ in range(40)]; H=[]
+            R=random.Random(5); XY=[(R.choice(C),R.choice(C)) for _ in range(40)]; H=[]; ALL=[(a,b) for a in C for b in C]; ALL=ALL if len(ALL)<1500 else R.sample(ALL,1500)
             for m in [chr(c)+z for c in s.cs if CAT.get(c,'Cf')[0]=='M' for z in ('',J)]:
                 if m[-1]==J and (m[0] in H or 0x200d not in s.cm): continue
-                if sum(s.S.v(a+m+b)!=s.S.v(a+m)+s.S.v(b) and s.S.v(a+m+b)!=s.S.v(b)+s.S.v(a+m) for a,b in XY)>=(3 if re.search('VIRAMA|HALANT|COENG',NAME.get(ord(m[0]),'')) and m[-1]!=J else 11): H.append(m)
+                old=re.search('VIRAMA|HALANT|COENG',NAME.get(ord(m[0]),'')) and m[-1]!=J      # a vowel killer that joins only some pairs of letters counts too
+                if sum(s.S.v(a+m+b)!=s.S.v(a+m)+s.S.v(b) and s.S.v(a+m+b)!=s.S.v(b)+s.S.v(a+m) for a,b in (ALL if old else XY))>=(3 if old else 11) or old and sum(s.cm.get(ord(m)) not in s.S.v(a+m+b)!=s.S.v(a)+s.S.v(b) for a,b in XY)>=3: H.append(m)
             for k in 'MSDH': s.K[k]=[m for m in s.K[k] if m not in H]
             s.K['H']=H if sc!='Sinh' else ['\u0dca\u200d']
     # ---- texts
@@ -99,6 +129,7 @@ class Solver:
                 if s.sel and R.random()<.1: x+=R.choice(s.sel)
             return x
         if R.random()<.06: return ''.join(chr(R.choice(s.cs)) for _ in range(R.randint(2,4)))
+        if K['P'] and R.random()<.1: K={**K,'C':K['P']}
         x=pick(C) if R.random()<.88 or not K['V'] else pick(K['V'])
         if K['H']:
             while R.random()<.38 and len(x)<6: x+=pick(K['H'])+pick(C)
@@ -115,16 +146,34 @@ class Solver:
         K=s.K; C=K['main'] if len(K['main'])>9 else K['C'] or K['X']; pick=lambda q:R.choice(q) if q else ''
         if s.sc=='Mong': return mongol(R)
         if s.sc in JOIN or s.sc in PLAIN: return s.rnd(R)
+        if s.sc=='Khmr' and R.random()<.45: return shifters(R)
         x=s.cluster(R)
         while R.random()<.4 and len(x)<24: x=s.cluster(R)+x
         return x
+    def ordered(s,R):
+        """one to three syllables with every kind of sign that the script has, in the order in which people type them: letter, dot or shifter, letter below, medial, vowel, tone, the rest"""
+        if s.sc=='Khmr': return shifters(R)
+        if not hasattr(s,'kinds'):
+            nm=lambda c: NAME.get(ord(c),''); cs=[chr(c) for c in s.cs]; M=[c for c in cs if CAT[ord(c)][0]=='M' and c not in s.K['H']]; has=lambda *w: [c for c in M if any(x in nm(c) for x in w)]
+            med,ton,vow,dot=has('MEDIAL','SUBJOINED'),has('TONE'),has('VOWEL SIGN'),has('SHIFTER','NUKTA','ASAT'); L=[c for c in cs if CAT[ord(c)]=='Lo' and 'LETTER' in nm(c) and not re.search(r'LETTER (A|AA|I|II|U|UU|E|EE|AI|O|OO|AU|VOCALIC .*)$',nm(c))]
+            s.kinds=L or s.K['C'] or s.K['X'],dot,med,vow,ton,[c for c in M if c not in med+ton+vow+dot]
+        C,dot,med,vow,ton,rest=s.kinds; x=''
+        for _ in range(R.choice((1,1,2,3))):
+            x+=R.choice(C)
+            if dot and R.random()<.12: x+=R.choice(dot)
+            if s.K['H'] and R.random()<.3: x+=R.choice(s.K['H'])+R.choice(C)
+            for q,p in ((med,.3),(vow,.7),(ton,.3),(rest,.15)):
+                if q and R.random()<p: x+=R.choice(q)
+        return x
     def cluster(s,R):
         """a syllable or two"""
+        if s.sc=='Tibt' and R.random()<.75: return tib(R)
         K=s.K; C=K['main'] if len(K['main'])>9 else K['C'] or K['X']; pick=lambda q:R.choice(q) if q else ''
         if s.hot is None: s.hot=[c for c in C if re.search(r'LETTER (RA|YA)$',NAME.get(ord(c),''))]; s.ra=[c for c in s.hot if NAME[ord(c)].endswith(' RA')]
         x=pick(C) if R.random()<.9 or not K['V'] else pick(K['V'])
         if K['H'] and s.ra and R.random()<.09: x=pick(s.ra)+pick(K['H'])+pick(C)      # in real words ra and ya meet other letters far more often than the rest do
         if K['H'] and R.random()<.4: x+=pick(K['H'])+(pick(s.hot) if s.hot and R.random()<.2 else pick(C))
+        if K['P'] and R.random()<.1: x=pick(K['P'])+x
         if K['D'] and R.random()<.2: x+=pick(K['D'])
         if K['M'] and R.random()<.75: x+=pick(K['M'])
         if K['S'] and R.random()<.2: x+=pick(K['S'])
@@ -139,6 +188,7 @@ class Solver:
         B=K['C']+K['V']; MM=K['M']+K['S']+K['D']+K['H']; Q=[a+x+y for a in B for x in MM for y in MM]; T+=Q if len(Q)<20000 else R.sample(Q,20000)
         Q=[a+h+b+m for h in K['H'] for a in (K['main'] or C) for b in (K['main'] or C) for m in K['M']]; T+=Q if len(Q)<26000 else R.sample(Q,26000)
         Q=[a+h+b+h for h in K['H'] for a in (K['main'] or C) for b in (K['main'] or C)]; T+=Q if len(Q)<4000 else R.sample(Q,4000)
+        if K['H'] and (s.sc in STACKS or s.sc in KINS): A3=K['main'] if len(K['main'])>9 else C; T+=[''.join((R.choice(A3),R.choice(K['H']),R.choice(A3),R.choice(K['H']),R.choice(A3),R.choice(K['M']+['']))) for _ in range(8000)]      # three letters high
         if K['H']: T+=[s.plain(R) for _ in range(8000)]
         L3=C if s.sc in JOIN else B
         if len(L3)<=32: T+=[a+b+c for a in L3 for b in L3 for c in L3]
@@ -171,7 +221,7 @@ class Solver:
                     if len(r)>1: add('stch','m',{s.cm[0x70f]:r})
             for f in F: add(f,'s',{a:b[0] for a,b in F[f].items()}) if all(len(b)==1 for b in F[f].values()) else add(f,'m',F[f])
             return
-        if s.sc in PLAIN: return
+        if s.sc in PLAIN or s.sc in BARE: return
         C=K['C']; R=s.R; hq=lambda h: tuple(cm[ord(x)] for x in h)
         M_=K['main'] if len(K['main'])>9 else C; some=R.sample(M_,min(14,len(M_))); alone={c:S.v(c) for c in C}
         N0=s.build(); jump={}
@@ -225,12 +275,16 @@ class Solver:
                     if c in q.cmap: q.cmap[c]=s.CM[c]
         for f,k,m in s.seeds: {'s':L.single,'l':L.liga,'m':L.multiple}[k]({a:list(b) for a,b in m.items()} if k=='m' else m,feats=(f,),scripts=sc)
         for r in s.layers:
-            if isinstance(r,tuple): learn2.put(L,r[0],s.late,sc,keep=r[1],flag=r[2] if len(r)>2 else 0)
-            else: learn2.put(L,r,s.late,sc)
+            if isinstance(r,tuple): learn.put(L,r[0],s.late,sc,keep=r[1],flag=r[2] if len(r)>2 else 0)
+            else: learn.put(L,r,s.late,sc)
         if not L.L['GSUB']: L.single({s.o[1]:s.o[1]},feats=(s.late,),scripts=sc)      # so that the script is known
         if not pos and s.sc=='Hebr': L.markbase({s.cm[0x5b7]:('a',(0,0))},{s.cm[0x5d0]:{'a':(0,0)}},feats=('mark',),scripts=sc)      # a font that places marks: the shaper then leaves letters and points apart
         if pos: pos(L,sc)
-        L.finish({g:3 if g in s.marks or g in s.subs else 2 if s.cons and g not in s.cons else 1 for g in s.o[1:]}); s.lay=L; return Ask(Shaper(data(n)),s.o,s.ink)
+        L.finish({g:3 if g in s.marks or g in s.subs else 2 if s.cons and g not in s.cons else 1 for g in s.o[1:]}); s.lay=L
+        try: return Ask(Shaper(data(n)),s.o,s.ink)
+        except OTLOffsetOverflowError:      # too many loose tables for one font: pack them tightly from here on
+            if learn.TIGHT: raise
+            learn.TIGHT=True; learn.LIM=600; s.log(' ',s.name,s.sc,'packs its rules tightly from here on',flush=True); return s.build(pos,upto)
     def score(s,N,ss,keep=300):
         ok=0; bad=[]
         for t in ss:
@@ -240,7 +294,7 @@ class Solver:
     def words(s):
         global WORDS
         try: WORDS
-        except NameError: WORDS=json.load(open('/home/claude/own/words.json'))
+        except NameError: WORDS=json.load(open('/home/claude/w/rules/words.json'))
         return [w for w in WORDS.get(s.sc,[]) if all(ord(c) in s.cm for c in w)]
     def nr(s): return sum(len(r[0]) if isinstance(r,tuple) else len(r) for r in s.layers)
     def look(s,T):
@@ -258,26 +312,39 @@ class Solver:
                     (s.cons if len(cs)==1 and cs[0] in C else other).add(q[0])
             s.cons-=other
         s.low={g for g in s.marks if mid(g)<150}; s.high={g for g in s.marks if mid(g)>=300}
+    def cut(s,t):
+        """the syllables of a text. In the nine big Indian scripts a shaper applies 'pres' to one syllable at a time, so a rule there never sees the next one"""
+        out=[]; L=s.L_ if hasattr(s,'L_') else setattr(s,'L_',({*s.K['C']},{*s.K['V']}|{*s.K['P']},{*s.K['H']})) or s.L_
+        for c in t:
+            if not out or c in L[1] or c in L[0] and not (out[-1][-1] in L[2] or out[-1][-1]==J and out[-1][-2:-1] in L[2]) or CAT.get(ord(c),'Cf')[0] in 'NPSZ': out.append(c)
+            else: out[-1]+=c
+        return out
     def fit(s,T,rounds,W,TE,say=''):
         """layers of rules from nothing, for these texts; stops when a round does not help"""
-        s.layers=[]; best=None; low=s.low|s.subs; plan=[low,s.high] if s.skipping and len(low)>0 else [s.cons] if s.cons else []; tr=[(s.S.k(t),s.S.v(t)) for t in T]
+        if s.late=='pres' and s.sc in INDIC: T=list(dict.fromkeys(q for t in T for q in s.cut(t)))
+        s.front=None; s.pre=forward(s) if s.sc=='Soyo' else []
+        if s.sc in KINS: kin(s)
+        if s.sc in STACKS and (s.sc not in KINS or s.sc=='Newa'):      # a list of whole stacks comes first; it depends on where the shaper puts the letters, so there is one for every set of seeds
+            import table; key=(s.late,repr(s.seeds)); s.fronts=getattr(s,'fronts',{}); s.front=s.fronts[key]=s.fronts.get(key) or table.front(s)
+        s.layers=s.pre+([s.front] if s.front else []); f0=len(s.layers); best=None; low=s.low|s.subs; plan=[low,s.high] if s.skipping and len(low)>0 else [s.cons] if s.cons else []; tr=[(s.S.k(t),s.S.v(t)) for t in T]
         for it in range(rounds+1):
             N=s.build(); a,b1=s.score(N,W); b,b2=s.score(N,TE); p,b3=s.score(N,s.TP); sc=round((a if W else p)+p+.3*b,5); b1=b1+b3
             s.log(' ',s.name,s.sc,say,'round',it,'words %d %.4f'%(len(W),a),'ordinary %.4f'%p,'wild %.4f'%b,'rules',s.nr(),round(time.time()-s.t0,1),flush=True)
             if best is None or sc>best[0]+1e-9: best=(sc,a,b,len(s.layers),N,(b1,b2),p)
-            elif it-best[3]>=2 and not plan: break
+            elif it+f0-best[3]>=2 and not plan: break
             if it==rounds or (not b1 and not b2): break
             P=[]
             for t,(g,v) in zip(T,tr): x=N.g(t); P.append((x,x) if N.v(t)==v else (x,g))
+            if it==0 and s.sc in KINS: P=[(x,y if x is y else learn.hold(x,y)) for x,y in P]
             r=None
             while plan:
                 skip=plan.pop(0)
                 if not skip: continue
                 keep=(s.marks|s.subs)-skip; Q=[]
                 for x,y in P: u=tuple(g for g in x if g not in skip); Q.append((u,u) if x is y else (u,tuple(g for g in y if g not in skip)))
-                r=learn2.learn(Q)
+                r=learn.learn(Q)
                 if r: r=(r,frozenset(keep)) if skip is not s.cons else (r,None,2); break
-            if not r: r=learn2.learn(P)
+            if not r: r=learn.learn(P)
             if not r: break
             s.layers.append(r)
         s.layers=s.layers[:best[3]]; return best
@@ -286,13 +353,17 @@ class Solver:
         jumps=any(f in('rphf','pref') for f,_,_ in full); low={y for f,k,m in full if f in('blwf','pstf') and s.sc in INDIC for y in m.values()}
         F0=R8.sample(T,min(len(T),11000)); t1,p1,w1=s.TP,TE,W; res=[]
         def way(nm,sd,z,split,out,TT,rounds):
-            s.seeds=sd; s.skipping=z; learn2.SPLIT=split; learn2.OUT=out; s.subs=low if z or s.sc in INDIC and 0 else set(); b=s.fit(TT,rounds,W,TE,nm); return b[0],nm,sd,b,s.layers,z,s.subs,split,out
+            s.seeds=sd; s.skipping=z; learn.SPLIT=split; learn.OUT=out; s.subs=low if z or s.sc in INDIC and 0 else set(); b=s.fit(TT,rounds,W,TE,nm); return b[0],nm,sd,b,s.layers,z,s.subs,split,out
         full_TP=s.TP; s.TP=full_TP[:2000]; TE0=TE; TE=TE[:2000]
         # which way of asking suits this script? tried on a part of the texts
         z0=s.sc not in JOIN and s.sc not in PLAIN and bool(s.K['H']); nm=lambda z,q,o,j=True: ', '.join(['all seeds' if j else 'no jumps']+(['passing over marks'] if z else [])+(['cut apart'] if q else [])+(['left as it was'] if not o else []))
-        known=SOLD+f'{s.name}_{s.sc}.pkl'; known=pickle.load(open(known,'rb'))['hist'][0][0] if os.environ.get('WARM') and os.path.exists(known) else None      # an earlier run has found the way: go straight to more texts
+        if s.sc in INDIC:      # do the rules look past a syllable (word beginnings in Bengali)? then they go where the shaper lets them
+            two=[]
+            for l in ('pres','rlig'): s.late=l; q=way(l,full,False,True,True,F0,3); two.append((q[0],l))
+            s.late=max(two)[1]; s.log('  the rules see',{'pres':'one syllable','rlig':'the whole text'}[s.late],two,flush=True)
+        known=SOLD+f'{s.name}_{s.sc}.json'; known=book.load(known)['hist'][0][0] if os.environ.get('WARM') and os.path.exists(known) else None      # an earlier run has found the way: go straight to more texts
         if known and known.split(',')[0] in('all seeds','no jumps'):
-            j='no jumps' not in known; res=[(0,known,full if j else [q for q in full if q[0] not in('rphf','pref')],None,None,'passing over marks' in known,None,'cut apart' in known,'left as it was' not in known)]; T+=[t for t in dict.fromkeys(s.plain(s.R) if k%3 else s.rnd(s.R) for k in range(int(os.environ['WARM']))) if t]
+            j='no jumps' not in known; res=[(0,known,full if j else [q for q in full if q[0] not in('rphf','pref')],None,None,'passing over marks' in known,None,'cut apart' in known or s.sc in KINS,'left as it was' not in known or s.sc in KINS)]; T+=[t for t in dict.fromkeys(s.plain(s.R) if k%3 else s.rnd(s.R) for k in range(int(os.environ['WARM']))) if t]
         else:
           for z in ((False,True) if z0 else (False,)):
             for q in (True,False): res.append(way(nm(z,q,True),full,z,q,True,F0,4))
@@ -317,19 +388,31 @@ def show(s,k=6):
     for t in s.bad[0][:k]+s.bad[1][:k]: s.log('   ',t.encode('unicode_escape').decode(),'want',s.S.v(t),'got',s.N.v(t))
 def again(n,sc):
     """the answer of an earlier run, ready to use"""
-    o=Solver(n,sc); d=pickle.load(open(SOLD+f'{n}_{sc}.pkl','rb')); o.CM,o.seeds,o.layers,o.marks,o.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['late']; o.subs=d.get('subs',set()); o.cons=d.get('cons',set()); o.N=o.build(); return o
+    o=Solver(n,sc); d=book.load(SOLD+f'{n}_{sc}.json'); o.CM,o.seeds,o.layers,o.marks,o.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['late']; o.subs=d.get('subs',set()); o.cons=d.get('cons',set()); o.N=o.build(); return o
+def kin(s):
+    """which glyphs are forms of the same letter: the source's glyph names say it, up to the first dot"""
+    st=lambda g: g.split('.')[0]; learn.KIN.update({g:st(g) for g in s.ink if '.' in g}); learn.BACK.add('tailsoyo'); learn.MUTE.update(st(s.cm[ord(h[0])]) for h in s.K['H'])
+    for c in s.K['C']+s.K['V'] if s.sc=='Soyo' else ():
+        for g in s.S.v(c+s.K['D'][0]):
+            if 'Sub' in g and 'head' not in g: learn.KIN[s.cm[ord(c)]]=st(g)
+def forward(s):
+    """the shaper puts a letter that is written before a stack behind the stack's last letter. Two steps bring it to the front again"""
+    low={y for f,k,m in s.seeds if f=='blwf' for y in m.values()}; base={s.cm[ord(c)] for c in s.K['C']+s.K['V']}|{'uni25CC'}; A=learn.Rules(); B=learn.Rules(); far=4
+    for p in [s.cm[ord(c)] for c in s.K['P']]:
+        for k in range(far): A.append(learn.Rule({g:(p,g) for g in sorted(base)},(),{**{i:frozenset(low) for i in range(1,k+1)},k+1:frozenset({p})})); B.append(learn.Rule({g:(g,) for g in sorted(low if k else base)},(p,),{**{-i:frozenset(low) for i in range(1,k)},**({-k:frozenset(base)} if k else {}),-k-1:frozenset({p})}))
+    return [A,B]
 def rate(s,o,n=6000):
     """how many texts o gets right; the texts are the same for everyone"""
     if not getattr(s,'exam',None): R=random.Random(2024); s.exam=[t for t in (s.plain(R) for _ in range(n)) if t],[t for t in (s.rnd(R) for _ in range(n)) if t],s.words()
     p,r,w=(s.score(o.N,q)[0] for q in s.exam); return round((w if s.exam[2] else p)+p+.3*r,5),round(w,4),round(p,4),round(r,4)
 def save(s):
-    p=SOLD+f'{s.name}_{s.sc}.pkl'; pt=lambda h: (h[1]+h[3] if s.words() else 2*h[3])+.3*h[2]
+    p=SOLD+f'{s.name}_{s.sc}.json'; pt=lambda h: (h[1]+h[3] if s.words() else 2*h[3])+.3*h[2]
     if os.path.exists(p) and os.environ.get('WARM'):      # keep the better of the two runs, measured on the same texts
         try: a=rate(s,s); b=rate(s,again(s.name,s.sc))
         except Exception as e: s.log('the earlier run cannot be compared',repr(e)[:200]); a,b=(1,),(0,)
         s.log('new',a,'earlier',b)
         if b[0]>=a[0]: s.log('kept the earlier run'); return
-    pickle.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons),open(SOLD+f'{s.name}_{s.sc}.pkl','wb'))
+    book.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons),SOLD+f'{s.name}_{s.sc}.json')
 if __name__=='__main__':
     for a in sys.argv[1:]:
         n,sc=a.split(':'); s=Solver(n,sc).gsub(budget=int(os.environ.get('BUDGET','200'))); show(s); save(s)

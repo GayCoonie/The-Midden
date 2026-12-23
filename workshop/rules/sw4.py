@@ -1,6 +1,18 @@
 """SignWriting with rules of our own: a sign, its fill, its turn; the parts of a face on a head"""
 import time,random; from bb import *; from collections import Counter,defaultdict; from ucd import CAT
-t0=time.time(); S,t=source('NotoSansSignWriting'); o=t.getGlyphOrder(); cm=t.getBestCmap(); hm=t['hmtx'].metrics; n=bare(t); DC={t.getGlyphID(x) for x in('uni25CC','dottedCircle.low')}
+t0=time.time(); S,t=source('NotoSansSignWriting'); o=t.getGlyphOrder(); cm=t.getBestCmap(); hm=t['hmtx'].metrics; n=bare(t); DC={t.getGlyphID(x) for x in('uni25CC','dottedCircle.low','dottedCircle.high')}
+# under some parts the plain head or the dotted circle comes out a step lower or higher. We leave it where it is and move the parts by that step: the face looks the same
+I_=t.getGlyphID; STEP={I_(a):(I_(b),u) for a,b,u in(('u1D9FF.low','u1D9FF',100),('u1D9FF.high','u1D9FF',-100),('u1D9FF_F2.high','u1D9FF_F2',-100),('u1D9FF_F2.low','u1D9FF_F2',100),('dottedCircle.low','uni25CC',100),('dottedCircle.high','uni25CC',-100)) if a in o}; S0=S
+class Level:
+    def __call__(s,x,*a,**k):
+        out=[]; up=0
+        for g,c,w,dx,dy in S0(x,*a,**k):
+            if w: up=0
+            if g in STEP: g,up=STEP[g]; out.append((g,c,w,dx,dy))
+            else: out.append((g,c,w,dx,dy+up))
+        return out
+    def ids(s,x,*a,**k): return tuple(q[0] for q in s(x,*a,**k))
+S=Level()
 FI=[None]+list(range(0x1da9b,0x1daa0)); RO=[None]+list(range(0x1daa1,0x1dab0)); signs=[c for c in cm if 0x1d800<=c<=0x1da8b]; parts=[c for c in signs if CAT[c]=='Mn']; heads=[c for c in signs if CAT[c]!='Mn']
 lig={}
 for c in signs:

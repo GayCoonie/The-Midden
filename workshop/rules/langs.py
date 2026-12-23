@@ -17,7 +17,7 @@ def one(a):
         if d: fe.append((f,len(d),d[:2]))
     return n,sc,out,fe
 from multiprocessing import Pool as MP
-P=json.load(open('probe.json'))
+P=json.load(open('/home/claude/w/rules/probe.json'))
 if __name__=='__main__':
     with MP(3) as m:
         for r in m.imap_unordered(one,[(r[0],r[2]) for r in P if r[0]!='NotoSansSignWriting'],1):

@@ -1,5 +1,5 @@
 """variants.py SOURCE:SCRIPT ... - language forms and optional sets. It switches a language or a feature on, looks which glyphs of a text come out as others, and notes the pairs.
-A set is kept if swapping glyph for glyph explains what is seen. Adds 'langs' and 'opt' to sol/SOURCE_SCRIPT.pkl"""
+A set is kept if swapping glyph for glyph explains what is seen. Adds 'langs' and 'opt' to sol/SOURCE_SCRIPT.json"""
 from place import *; from langs import ask
 LT={'ur':'URD ','sd':'SND ','ks':'KSH ','ku':'KUR ','rhg':'ROH ','mr':'MAR ','ne':'NEP ','ksw':'KSW ','sat':'SAT ','sa':'SAN '}
 FE='salt ss01 ss02 ss03 ss04 ss05 ss06 ss07 ss08 ss09 ss10 cv01 cv02 cv03 cv04 cv05 cv06 cv07 cv08 cv09 cv10 dlig pnum case'.split()
@@ -32,4 +32,4 @@ if __name__=='__main__':
     from multiprocessing import Pool as MP
     with MP(2) as m:
         for n,sc,langs,opt,say in m.imap_unordered(go,sys.argv[1:],1):
-            pickle.dump(dict(langs=langs,opt=opt),open(f'var/{n}_{sc}.pkl','wb')); print(n,sc,say,flush=True)
+            book.dump(dict(langs=langs,opt=opt),f'/home/claude/w/rules/var/{n}_{sc}.json'); print(n,sc,say,flush=True)

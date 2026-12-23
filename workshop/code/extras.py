@@ -34,20 +34,7 @@ def copies(st,W,B,oub):
         for k,g in oub(st,s):
             for c in by.get(k,()): B.add('m.'+nm(c),g if len(g.x) else None,0,(c,)); n+=1
     print('   accents copied into the Old volume:',n)
-def early(f,cm,keep):
-    """The merged Noto maps Devanagari letters to one set of glyphs and swaps them for the right set in 'locl'. Shapers look at the first set to decide
-    whether a consonant can hang below another, so ट्र came apart. Here the right set is mapped from the start."""
-    tb=f['GSUB'].table; mp={}
-    for r in tb.ScriptList.ScriptRecord:
-        if r.ScriptTag!='dev2': continue
-        for i in r.Script.DefaultLangSys.FeatureIndex:
-            fr=tb.FeatureList.FeatureRecord[i]
-            if fr.FeatureTag=='locl':
-                for li in fr.Feature.LookupListIndex:
-                    for s in tb.LookupList.Lookup[li].SubTable: mp.update(getattr(getattr(s,'ExtSubTable',s),'mapping',{}))
-    dev=lambda c:0x900<=c<=0x950 or 0x955<=c<=0x963 or 0x970<=c<=0x97f; n=sum(1 for c,g in cm.items() if dev(c) and g in mp)
-    print('   Devanagari letters mapped to their own glyphs:',n); go=lambda d:{c:(mp.get(g,g) if dev(c) else g) for c,g in d.items()}; return go(cm),go(keep)
-SCRIPTS={1:'tglg tagb rjng tavt hmng hmnp toto nagm onao gara tayo'.split(),2:'mahj yezi tutg'.split()}
+SCRIPTS={1:'hmnp toto onao gara tayo'.split(),2:'yezi tutg'.split()}
 def scripts(font,v):
     """name these scripts in GSUB, so that a shaper treats them as scripts of their own instead of plain text"""
     if v not in SCRIPTS or 'GSUB' not in font: return
@@ -134,14 +121,6 @@ def rules(st,v,B,tgt,M,subs):
         gs.append(('ccmp',None,4,[struct.pack('>HHHH',1,h+len(sets),1,h)+sets+cov([j])],True)); rep=gid[B.cm[0x113d1]]; gs.append(('rphf',None,1,[struct.pack('>HHHH',2,8,1,gid['s.repha'])+cov([rep])],True))
     return gs,gp
 
-def controls(st,v,B):
-    """Mongolian spells its letter forms with invisible selectors, so its rules must meet the glyphs they know. The selectors keep the labelled box that
-    they show when somebody looks at them alone. Shapers hide it in running text."""
-    if v!=1: return
-    for n,c in (('n0.fvs1',0x180b),('n0.fvs2',0x180c),('n0.fvs3',0x180d),('n0.fvs4',0x180f),('n0.uniFE00',0xfe00)):      # U+FE00 asks for the dotted letters of Khamti and Aiton
-        o=nm(c)
-        if n in B.met and o in B.raw: B.raw[n]=B.raw[o]; B.met[n]=(0,B.met[o][1]); B.box[n]=B.box[o]; B.cm[c]=n
-    if 'n0.uni202F' in B.met: B.met['n0.uni202F']=B.met[B.cm[0x202f]]; B.cm[0x202f]='n0.uni202F'
 def sequences(font,B,v,found):
     """a cmap table for standardized variation sequences: a base, a selector, and the glyph that the two make together"""
     from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
@@ -184,17 +163,17 @@ def hebrew(font,B):
                 r=R[g.index(b)]; m=ot.MarkRecord(); m.Class=r.Class; m.MarkAnchor=ot.Anchor(); m.MarkAnchor.Format=1; m.MarkAnchor.XCoordinate,m.MarkAnchor.YCoordinate=at(r.MarkAnchor)
                 j=sum(1 for x in g if gid[x]<gid[a]); g.insert(j,a); R.insert(j,m); getattr(t,ar).MarkCount=len(R); done.append((hex(new),i,l.LookupFlag))
     print('   Hebrew points placed like their twins:',done)
-ZNF='/home/claude/own/sol/znamenny.pkl'      # written by rules/zn.py
+ZNF='/home/claude/w/rules/sol/znamenny.json'      # written by rules/zn.py
 def znamenny(font,B,join):
     """marks on neumes: places that zn.py found by looking at texts set with Noto Znamenny, and for the five priznak modifiers, which that font leaves unattached, a place at the side of the neume where Unicode's chart shows them round its dotted circle"""
     import pickle; from fontTools.otlLib.builder import MarkBasePosBuilder,MarkMarkPosBuilder
     from fontTools.otlLib import builder as OB
-    P=pickle.load(open(ZNF,'rb')); made=[]; an=lambda p: OB.buildAnchor(round(p[0]),round(p[1])); f=B.cm.get
+    import book; P=book.load(ZNF); made=[]; an=lambda p: OB.buildAnchor(round(p[0]),round(p[1])); f=B.cm.get
     for k,own,K in (('MarkBasePos',P['own'],P['K']),('MarkMarkPos',P['own2'],P['K2'])):
         b={}
         for i,q in enumerate(K):
             for c,p in q.items():
-                if f(c): b.setdefault(f(c),{})['c%d'%i]=an(p)
+                if f(c): b.setdefault(f(c),{})['c%d'%i]=an((p[0]+(B.shift.get(f(c),0) if k=='MarkBasePos' else 0),p[1]))
         q=(MarkBasePosBuilder if k=='MarkBasePos' else MarkMarkPosBuilder)(font,None); q.marks={f(m):('c%d'%i,an(p)) for m,(i,p) in own.items() if f(m)}; used={c for c,_ in q.marks.values()}; b={n:{c:a for c,a in d.items() if c in used} for n,d in b.items()}; setattr(q,'bases' if k=='MarkBasePos' else 'baseMarks',b)
         if q.marks and b: made.append((k,q.build(),len(q.marks),len(b)))
     q=MarkBasePosBuilder(font,None); neum=[B.cm[c] for c in range(0x1CF50,0x1CFC4) if c in B.cm and B.box.get(B.cm[c])]; q.bases={n:{} for n in neum}

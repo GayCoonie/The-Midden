@@ -76,6 +76,13 @@ class Layout:
             for r in x.BaseArray.BaseRecord: q=ot.Mark2Record(); q.Mark2Anchor=r.BaseAnchor; z.Mark2Record.append(q)
             x=y
         return s.add('GPOS',[x],**k)
+    @logged
+    def room(s,m,**k):
+        """{glyph: (how far it moves, room it takes)} for signs that a shaper squeezes to nothing because they count as marks"""
+        from fontTools.ttLib.tables.otBase import ValueRecord
+        d={}
+        for g,(x,w) in m.items(): v=ValueRecord(); v.XPlacement=x; v.XAdvance=w; d[g]=v
+        return s.add('GPOS',OB.buildSinglePos(d,s.gm),**k)
     def finish(s,classes):
         """classes: {glyph: 1 base, 2 ligature, 3 mark}"""
         for tag in('GSUB','GPOS'):

@@ -1,14 +1,13 @@
 # Licensing
 
-Effective 22 December 2026, widened on 23 December 2026 to the Han A and Han C files, for the rights held by Adam / Coonie (GitHub: GayCoonie).
+Effective with version 1.200, for the rights held by Adam / Coonie (GitHub: GayCoonie). In version 1.100, only the six Han files carried the whole choice.
 
 ## The short version
 
 | What | Licence |
 | --- | --- |
-| The `HanA`, `HanB` and `HanC` files of both families, six files, whole, and the web slices of them in `site` | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, with [a note on some shapes](#shapes-that-came-from-ofl-fonts) |
-| The other 12 font files, and the web slices of them in `site` | `OFL-1.1` as files |
-| The original drawings inside those files | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, once taken out of the file |
+| All font files of both families but the two `Duployan` files: 18 files, whole, and the web slices of them in `site` | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, with [a note on some shapes](#shapes-that-came-from-ofl-fonts) |
+| `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf`, and the web slices of them | `OFL-1.1` |
 | The page, the program and its recipes, the manuals, books, specimen sheets and other original material | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0` |
 | Drawings, fonts and data by other people | Their own terms, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
@@ -32,45 +31,57 @@ The full texts are in [LICENSES](LICENSES): [OFL-1.1](LICENSES/OFL-1.1.txt), [CC
 
 This note matters only for characters whose shapes came from OFL fonts. It does not touch the original ones, or the ones from GlyphWiki and Aegyptus.
 
-In practice a program drew each such sign as a picture made of pixels, found the middle of every stroke in that picture, and wrote down a pen path. The brush of these fonts then painted over the path. GNU Unifont keeps its signs as small pictures of 16 by 16 pixels, so there the program read those pictures directly.
+In practice a program drew each such sign as a picture made of pixels, found the middle of every stroke in that picture, and wrote down a pen path. The brush of these fonts then painted over the path. Signs that are solid shapes, such as many symbols, were read off a picture as an area instead. GNU Unifont keeps its signs as small pictures of 16 by 16 pixels, so there the program read those pictures directly.
 
-In the files that carry the whole choice, the note is about these characters, the same ones in both families:
+The note is about these characters, the same number of them in each file of both families unless it says otherwise:
 
-| File | Characters | Shapes from |
-| --- | ---: | --- |
-| `HanA` | 1 | Noto: the dotted circle U+25CC |
-| `HanB` | 0 | |
-| `HanC` | 11,328 | Kaiyuan Small Seal: the seal characters, 360 of which were pieced together from parts of others |
-| `HanC` | 470 | Noto: Khitan small script |
-| `HanC` | 572 | GNU Unifont: part of the Jurchen characters |
+| Shapes from | `Wodewose` | `Ringmend` | `Old` | `Signs` | `HanC` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Noto | 18,527 | 18,742 | 7,304 | 672 | 470 |
+| Kaiyuan Small Seal |  |  |  |  | 10,968 |
+| New Gardiner |  |  | 3,430 |  |  |
+| GNU Unifont, its stored pixels | 248 | 248 | 74 |  | 572 |
+| Fairfax HD | 548 | 548 |  |  |  |
+| Seals pieced together from parts of Kaiyuan Small Seal |  |  |  |  | 360 |
+| Fonts by SIL | 119 | 119 |  |  |  |
+| Bravura | 43 | 43 |  |  |  |
+| Drawn here, with a part from one of these fonts | 221 | 539 | 30 |  |  |
+| **Together** | **19,706** | **20,239** | **10,838** | **672** | **12,370** |
 
-## Why 12 of the 18 font files are still OFL only
+The two color fonts and the variable font of each family hold some of the same characters as `Regular`, and the note goes for those too.
 
-These files hold more than shapes. Each has numbers or rules in it that were taken out of OFL fonts, so the OFL covers them as files:
+## How the rules and widths were made
 
-- `Regular`, `Old` and `Signs` carry the shaping rules of Noto and SIL fonts. Those are the tables that join Arabic letters, stack Indic consonants and put marks in their places.
-- `Color` and `ColorFlat` give 2,536 symbols and emoji the exact advance widths of the Noto fonts, and 666 of those signs were painted from the stored outlines, not from a picture.
-- `Variable` has letter widths that were calculated from the widths in Noto, for about 1,500 letters in Wodewose and 1,700 in Ringmend.
+A font holds more than shapes. It also has rules, which join Arabic letters and stack Indic consonants, places where accents go, and a width for every letter. Version 1.100 had taken those over from OFL fonts for most scripts. Version 1.200 does not:
+
+- **Rules.** A program gave texts to each source font, looked at which letters came out, and wrote rules that give the same result. It did not open the rule tables of any source font.
+- **Places of accents and vowel signs.** They were measured the same way, from where the marks stood in finished texts, with one place for each kind of mark on each letter.
+- **Widths.** They come from the ink of Wodewose and Ringmend, with one margin for each script. Where strokes have to join, or a part hangs over its neighbor, the program looked at a finished text to see how far. The kerning of the source fonts is gone.
+
+The rules, the programs that found them and what they were tested on are in [workshop/rules](workshop/rules).
+
+SIL, who wrote the OFL, sees this more strictly. [Question 1.25 of its FAQ](https://openfontlicense.org/ofl-faq/) says that a font made by an AI system from the source files of an OFL font should count as a derivative work and stay under the OFL. That is SIL's reading, and the licence text itself says nothing about AI. If you want to be on the safe side, choose the OFL. Every file allows it.
+
+## Why the two Duployan files stay under the OFL alone
+
+Duployan is a shorthand, and every letter changes with the ones around it. Rules of our own got only two thirds of random words right. So these two small files keep the joining rules and widths of Noto Sans Duployan, and with them its licence.
 
 ## Which drawings carry the whole choice
 
 [docs/licence-by-range.csv](docs/licence-by-range.csv) says it for every character of both families. Its last column marks the characters that the note above is about.
 
-| | Wodewose | Ringmend |
+| Licence of the drawing | Wodewose | Ringmend |
 | --- | ---: | ---: |
-| Drawings under the whole choice | 141,277 | 140,744 |
-| Of these, shapes that came from OFL fonts | 12,371 | 12,371 |
-| Drawings under the OFL only | 31,359 | 31,892 |
+| `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0` | 172,493 | 172,493 |
+| `OFL-1.1` | 143 | 143 |
 
-Under the whole choice are the letters drawn by hand and whatever was built only from them, all Hangul, everything that is drawn by a rule, the characters whose pen paths come from GlyphWiki or Aegyptus, two sources that ask for nothing in return, and everything in the Han files. In the other files, a drawing that contains even one part from an OFL font counts as OFL. So does everything where the records leave a doubt.
-
-Glyphs without a code point follow the same rule. An alternate of a Wodewose letter that was drawn here carries the whole choice, and a joined form of Devanagari traced from Noto is under the OFL. The shaping rules of the scripts that came from Noto and SIL fonts were taken over from those fonts. They sit in the `Regular`, `Old` and `Signs` files, and they are under the OFL too. The features and the kerning of the hand-drawn letters, in `workshop/out/W.fea` and `R.fea`, are original.
+The features and the kerning of the hand-drawn letters, in `workshop/out/W.fea` and `R.fea`, are original.
 
 The pen paths on the `archive` branch are workshop material and stay under the licence of the source that they were made from. Some of them, for about 900 signs that were painted whole, still hold the outline points of the source font.
 
-## What the older notices say
+## Version 1.100
 
-The name tables inside the font files, the printed manuals and `fonts/OFL.txt` name the OFL alone. They were made before this choice was added, and the files are kept as they were delivered. What they say stays true. This document gives further permissions on top, for the material described above, and takes nothing away.
+The files of version 1.100 stay as they were. Their name tables, and the manuals that came with them, name the OFL alone. That stays true for the `Regular`, `Old`, `Signs`, `Color`, `ColorFlat` and `Variable` files of that version, because they hold rules and widths of OFL fonts. Take version 1.200 if you want the whole choice. Nothing is withdrawn.
 
 ## Making things with the fonts
 

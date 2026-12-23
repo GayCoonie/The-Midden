@@ -4,7 +4,7 @@ import sys,json,hashlib,struct,pickle
 from collections import defaultdict,Counter
 from fontTools.ttLib import TTFont
 from ucd import *; from store import *; from where import table
-D='/home/claude/w/fonts/'; VN=['','Old','HanA','HanB','HanC','Signs']; res={}
+D='/home/claude/w/fonts/'; VN=['','Old','HanA','HanB','HanC','Signs','Duployan']; res={}
 OKBLANK={c for c in GRAPHIC if CAT[c]=="Zs" and c!=0x1680}|{0x2800,0x13441,0x13442}
 print('Unicode 18 graphic characters',len(GRAPHIC),'| blank by definition',len(OKBLANK))
 for fam in ('Wodewose','Ringmend'):

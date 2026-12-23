@@ -7,10 +7,10 @@ def samples():
 def faces():
     o=[]
     for k,fam in (('W','Wodewose'),('R','Ringmend')):
-        for s,f in (('v','-Variable'),('c','-Color'),('m','-Regular'),('o','Old-Regular'),('a','HanA-Regular'),('b','HanB-Regular'),('k','HanC-Regular'),('s','Signs-Regular')): o.append("@font-face{font-family:%s%s;src:url('file://%s%s%s.ttf')}"%(k,s,F,fam,f))
+        for s,f in (('v','-Variable'),('c','-Color'),('m','-Regular'),('o','Old-Regular'),('a','HanA-Regular'),('b','HanB-Regular'),('k','HanC-Regular'),('s','Signs-Regular'),('d','Duployan-Regular')): o.append("@font-face{font-family:%s%s;src:url('file://%s%s%s.ttf')}"%(k,s,F,fam,f))
         for i in range(6): o.append('@font-palette-values --%s%d{font-family:%sc;base-palette:%d}'%(k.lower(),i,k,i))
     return '\n'.join(o)
-STACK={k:','.join(k+s for s in 'vmoabks') for k in 'WR'}
+STACK={k:','.join(k+s for s in 'vmoabksd') for k in 'WR'}
 CSS='''*{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font:11.4pt/1.46 %(R)s;font-variation-settings:"MEND" 100;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-synthesis:none;font-kerning:normal}
 .pg{position:relative;width:148mm;height:210mm;padding:12mm 12mm 13mm;overflow:hidden;contain:strict;break-after:page;background:var(--bg);color:var(--fg)}

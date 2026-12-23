@@ -2,7 +2,7 @@
 The same repository always gives the same names and contents. Every zip carries the licences, because the fonts have to travel with them."""
 import hashlib,os,shutil,sys,zipfile
 LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/PROVENANCE.md']
-FONTS='''{0}, version 1.100
+FONTS='''{0}, version 1.200
 
 Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scripts, symbols and emoji.
 
@@ -10,7 +10,8 @@ Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scrip
 {0}HanA       Hangul, kana and the common Han characters
 {0}HanB       rare Han, extensions B to F
 {0}HanC       the newest Han, seal script, Tangut, Khitan and Jurchen
-{0}Signs      SignWriting and Duployan shorthand
+{0}Signs      SignWriting
+{0}Duployan   Duployan shorthand, under the OFL alone
 {0}-Variable  letters with a slider
 {0}-Color     six palettes, drawn with gradients
 {0}-ColorFlat the same without gradients, for Macs, iPhones and iPads

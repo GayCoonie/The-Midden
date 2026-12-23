@@ -1,8 +1,8 @@
-   3.0 R volume 6 {'NotoSansDuployan': 143, 'NotoSansSignWriting': 672} 815
-  10.0   part NotoSansDuployan 9676 chars 143 + 6
-  14.4   part NotoSansSignWriting 37882 chars 672 + 1
-  18.3  merged 47563
-  20.3   inked NotoSansDuployan 6803 of 9676
-  32.4   inked NotoSansSignWriting 37876 of 37882
-  40.2  grafting eyes 2263768 857960
-  43.5 saved /home/claude/w/fonts/RingmendSigns-Regular.ttf 24867892 glyphs 47563 chars 823
+   1.5 R volume 6 {'NotoSansSignWriting': 672} 672
+   in no text of seenw.py: NotoSansSignWriting 20 ['F2', 'F3', 'F4', 'F5', 'F6', 'R2', 'R3', 'R4']
+   part NotoSansSignWriting glyphs 37854 of 37882 chars 672 marks 490 sides {'middle': 37343}
+    rules of NotoSansSignWriting Sgnw 6 lookups 23 tables 0.1
+   8.9  all rules {'GSUB': (6, 23), 'GPOS': (2, 2)}
+   8.9  our own rules: lookups {'GSUB': 6, 'GPOS': 2}
+   9.8  grafting eyes 1487216 460828
+  10.2 saved /home/claude/w/fonts/RingmendSigns-Regular.ttf 21188476 glyphs 37867 chars 681

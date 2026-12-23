@@ -5,7 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 FAM={'W':'Wodewose','R':'Ringmend'}; VER='1.200'
 def make(src,st,out):
-    f=TTFont(src); cm=f.getBestCmap(); want=[c for c in cm if 0x1bc00<=c<=0x1bcaf or c in(0x20,0xa0,0x2d,0x200b,0x200c,0x200d,0x25cc,0x2620,0x271d)]
+    f=TTFont(src,recalcTimestamp=False); cm=f.getBestCmap(); want=[c for c in cm if 0x1bc00<=c<=0x1bcaf or c in(0x20,0xa0,0x2d,0x200b,0x200c,0x200d,0x25cc,0x2620,0x271d)]
     o=subset.Options(); o.layout_features=['*']; o.layout_scripts=['*']; o.name_IDs=['*']; o.name_legacy=True; o.name_languages=['*']; o.notdef_outline=True; o.glyph_names=False; o.recalc_bounds=True; o.drop_tables=['DSIG']
     s=subset.Subsetter(o); s.populate(unicodes=want); s.subset(f); n=f['name']; fam=FAM[st]+' Duployan'
     for r in list(n.names):

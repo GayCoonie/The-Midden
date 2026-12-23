@@ -1,5 +1,5 @@
-"""zn.py - Znamenny marks on neumes: every neume with every mark, and every mark on every other mark, is set with the source font; we look where the mark lands and fit one spot per kind of mark. The font's own tables are not read. -> sol/znamenny.pkl"""
-import sys; sys.path[:0]=['/home/claude/own','/home/claude/w/code']
+"""zn.py - Znamenny marks on neumes: every neume with every mark, and every mark on every other mark, is set with the source font; we look where the mark lands and fit one spot per kind of mark. The font's own tables are not read. -> sol/znamenny.json"""
+import sys; sys.path[:0]=['/home/claude/w/rules','/home/claude/w/code']
 from place import *; from bb import *
 p='/home/claude/w/data/NotoZnamennyMusicalNotation-Regular.ttf'; d=open(p,'rb').read(); t=TTFont(p); o=t.getGlyphOrder(); cm=t.getBestCmap(); inv={}
 for c,g in cm.items(): inv.setdefault(g,c)
@@ -34,4 +34,4 @@ own,K=classes(R,{m for _,m in R},neum); own2,K2=classes(Z,{m for _,m in Z},sorte
 def model(b,m): 
     i,pt=own[m]; q=K[i].get(b); return q and (q[0]-pt[0],q[1]-pt[1])
 bad=sum(1 for k,v in R.items() if not model(*k) or not near(model(*k),v,3)); print('kinds',len(K),'marks',len(own),'mark on mark pairs',len(Z),'free',free,'kinds',len(K2),'pairs that miss',bad)
-pickle.dump(dict(own=own,K=K,own2=own2,K2=K2,loose=loose),open(SOLD+'znamenny.pkl','wb'))
+book.dump(dict(own=own,K=K,own2=own2,K2=K2,loose=loose),SOLD+'znamenny.json')

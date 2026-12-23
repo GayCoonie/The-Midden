@@ -1,6 +1,6 @@
 # Third-party notices
 
-Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nobody else's font is relicensed by [LICENSING.md](LICENSING.md). It explains how shapes that came from pictures of these fonts are offered, and on what understanding.
+Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nobody else's font is relicensed by [LICENSING.md](LICENSING.md). It explains how shapes that came from pictures of these fonts are offered, and on what understanding. The two Duployan files also hold the joining rules and widths of Noto Sans Duployan, and stay under its licence.
 
 ## In the fonts
 
@@ -35,7 +35,7 @@ The pictures in `workshop/docs/src/shots` and the specimens were made with the t
 
 `workshop-sources` holds the source fonts and data above as they were downloaded, each with its licence file. Some more fonts from the same projects lie beside them and were not used: Charis by SIL (OFL-1.1, Reserved Font Names "Charis" and "SIL"), Fairfax Serif, Constructium, Kreative Square and Alco Sans by Kreative Software (OFL-1.1), and the rest of George Douros's fonts in the Debian package `fonts-ancient-scripts` 2.60-5. Those fonts are free for any use, and the packaging by Alex Myczko and Andrew Shadura is under the GPL.
 
-`workshop-pen-paths` holds cut-down copies of the Noto, Kanchenjunga and Zaghawa Beria fonts that the shaping rules are read from. They are under the OFL. The rules themselves go on into the `Regular`, `Old` and `Signs` files of both families. The one made from Kanchenjunga is renamed, because that name is reserved.
+`workshop-pen-paths` holds cut-down copies of the Noto, Kanchenjunga and Zaghawa Beria fonts. They are under the OFL. In version 1.100 their shaping rules went on into the `Regular`, `Old` and `Signs` files. Since version 1.200, the programs in `workshop/rules` only set texts with them and look at the result. The one made from Kanchenjunga is renamed, because that name is reserved.
 
 ## Notice for the seal data
 

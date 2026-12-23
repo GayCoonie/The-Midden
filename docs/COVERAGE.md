@@ -320,7 +320,7 @@ Thirteen signs are drawn although Unicode files them under format characters and
 | Kana Extended-A | U+1B100 | 41 | Han A | GlyphWiki |
 | Small Kana Extension | U+1B132 | 10 | Han A | GlyphWiki |
 | Nushu | U+1B170 | 396 | Old | Noto |
-| Duployan | U+1BC00 | 143 | Signs | Noto |
+| Duployan | U+1BC00 | 143 | Duployan | Noto |
 | Symbols for Legacy Computing Supplement | U+1CC00 | 695 | (main) | Fairfax HD 366, drawn by rule 329 |
 | Miscellaneous Symbols Supplement | U+1CEC0 | 53 | (main) | drawn by hand for this font |
 | Znamenny Musical Notation | U+1CF00 | 185 | (main) | Noto |

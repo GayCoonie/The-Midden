@@ -1,54 +1,119 @@
-   2.6 W volume 1 {'core': 4486, 'proc': 1051, 'liv': 12921, 'xpx': 248, 'xScheh': 6, 'xcomp': 75, 'NotoSerifTibetan': 212, 'his': 1, 'NotoSansSyriacWestern': 1, 'NotoNaskhArabic': 1, 'NotoEmoji': 934, 'NotoSansSymbols': 57, 'NotoSansSymbols2': 1808, 'NotoSansMono': 6, 'xgeo': 580, 'NotoSerifKhojki': 2, 'NotoSansDuployan': 1, 'NotoSansTifinagh': 59, 'xgw': 46, 'NotoSerifDivesAkuru': 49, 'NotoSansTamilSupplement': 51, 'xGurung': 58, 'xKirat': 58, 'xBeria': 50, 'NotoZnamennyMusicalNotation': 185, 'NotoMusic': 471, 'xMusic': 43, 'NotoSerifNPHmong': 71, 'NotoSerifToto': 31, 'xOlOnal': 44} 23606
-   4.9   proc 1050 of 1051
-   5.0   xpx 248 of 248
-   5.0   xScheh 6 of 6
-   5.1   xcomp 75 of 75
-   5.1   his 1 of 1
-   5.7   NotoEmoji 934 of 934
-   5.7   NotoSansSymbols 57 of 57
-   6.5   NotoSansSymbols2 1808 of 1808
-   6.5   NotoSansMono 6 of 6
-   6.7   xgeo 580 of 580
-   6.7   NotoSansDuployan 1 of 1
-   6.7   xgw 46 of 46
-   6.8   NotoZnamennyMusicalNotation 185 of 185
-   7.0   NotoMusic 471 of 471
-   7.0   xMusic 43 of 43
-   Devanagari letters mapped to their own glyphs: 112
-  15.0   part liv 24396 chars 12921 + 12
-  16.7   part NotoSerifTibetan 1888 chars 212 + 0
-  17.8   part NotoSerifDivesAkuru 794 chars 49 + 0
-  17.8   part NotoSerifToto 36 chars 31 + 0
-  17.8   part NotoSerifNPHmong 73 chars 71 + 0
-  17.8   part NotoSansTamilSupplement 52 chars 51 + 0
-  17.8   part NotoSerifKhojki 6 chars 2 + 0
-  17.9   part NotoSansTifinagh 146 chars 59 + 0
-  17.9   part NotoSansSyriacWestern 5 chars 1 + 0
-  17.9   part NotoNaskhArabic 6 chars 1 + 0
-  17.9   part xKirat 63 chars 58 + 0
-  18.0   part xGurung 137 chars 58 + 0
-  18.0   part xOlOnal 45 chars 44 + 0
-  18.0   part xBeria 51 chars 50 + 0
-  18.0  compiling features
-  21.8  features done
-  28.8  merged 38136
-  36.0   inked liv 24206 of 24396
-  36.8   inked NotoSerifTibetan 1883 of 1888
-  37.1   inked NotoSerifDivesAkuru 793 of 794
-  37.1   inked NotoSerifToto 35 of 36
-  37.1   inked NotoSerifNPHmong 72 of 73
-  37.1   inked NotoSansTamilSupplement 51 of 52
-  37.1   inked NotoSerifKhojki 4 of 6
-  37.2   inked NotoSansTifinagh 143 of 146
-  37.2   inked NotoSansSyriacWestern 2 of 5
-  37.2   inked NotoNaskhArabic 4 of 6
-  37.2   inked xKirat 62 of 63
-  37.2   inked xGurung 136 of 137
-  37.3   inked xOlOnal 44 of 45
-  37.3   inked xBeria 50 of 51
+   1.6 W volume 1 {'core': 4486, 'proc': 1051, 'liv': 12921, 'xpx': 248, 'xScheh': 6, 'xcomp': 75, 'NotoSerifTibetan': 212, 'his': 1, 'NotoSansSyriacWestern': 1, 'NotoNaskhArabic': 1, 'NotoEmoji': 934, 'NotoSansSymbols': 57, 'NotoSansSymbols2': 1808, 'NotoSansMono': 6, 'xgeo': 580, 'NotoSerifKhojki': 2, 'NotoSansDuployan': 1, 'NotoSansTifinagh': 59, 'xgw': 46, 'NotoSerifDivesAkuru': 49, 'NotoSansTamilSupplement': 51, 'xGurung': 58, 'xKirat': 58, 'xBeria': 50, 'NotoZnamennyMusicalNotation': 185, 'NotoMusic': 471, 'xMusic': 43, 'NotoSerifNPHmong': 71, 'NotoSerifToto': 31, 'xOlOnal': 44} 23606
+   2.7   proc 1050 of 1051
+   2.7   xpx 248 of 248
+   2.7   xScheh 6 of 6
+   2.7   xcomp 75 of 75
+   2.8   his 1 of 1
+   3.0   NotoEmoji 934 of 934
+   3.0   NotoSansSymbols 57 of 57
+   3.3   NotoSansSymbols2 1808 of 1808
+   3.3   NotoSansMono 6 of 6
+   3.3   xgeo 580 of 580
+   3.3   NotoSansDuployan 1 of 1
+   3.4   xgw 46 of 46
+   3.4   NotoZnamennyMusicalNotation 185 of 185
+   3.4   NotoMusic 471 of 471
+   3.5   xMusic 43 of 43
+   in no text of seenw.py: liv 414 ['uni0620', 'uni0622', 'uni0623', 'uni0624', 'uni0625', 'uni0626', 'uni0628', 'uni0629']
+   part liv glyphs 20827 of 24396 chars 12940 marks 2571 sides {'free': 29052, 'out': 2311, 'join': 4437, 'unseen': 418}
+   in no text of seenw.py: NotoSerifTibetan 90 ['uni0F00', 'uni0F71', 'uni0F73', 'uni0F74', 'uni0F75', 'uni0F76', 'uni0F77', 'uni0F78']
+   part NotoSerifTibetan glyphs 1480 of 1888 chars 212 marks 410 sides {'free': 1725, 'out': 383, 'unseen': 90}
+   in no text of seenw.py: NotoSerifDivesAkuru 41 ['u11938', 'u11918_u11938.undera', 'u1191E_u11937.undera', 'u11928_u11933.undera', 'u11921_u11935.undera', 'ddha_medyadivesakuru.undera', 'u1191D_u11937.undera', 'u11924_u11932.undera']
+   part NotoSerifDivesAkuru glyphs 510 of 794 chars 49 marks 79 sides {'free': 611, 'out': 177, 'unseen': 41}
+   part NotoSerifToto glyphs 31 of 36 chars 31 marks 1 sides {'free': 59, 'out': 1}
+   part NotoSerifNPHmong glyphs 71 of 73 chars 71 marks 7 sides {'free': 128}
+   part NotoSansTamilSupplement glyphs 51 of 52 chars 51 marks 0 sides {'free': 96, 'out': 6}
+   part NotoSerifKhojki glyphs 2 of 6 chars 2 marks 1 sides {'free': 2}
+   part NotoSansTifinagh glyphs 100 of 146 chars 59 marks 1 sides {'free': 197, 'out': 1}
+   part NotoSansSyriacWestern glyphs 1 of 5 chars 1 marks 0 sides {'out': 2}
+   part NotoNaskhArabic glyphs 1 of 6 chars 1 marks 0 sides {'free': 2}
+   part xKirat glyphs 59 of 63 chars 58 marks 0 sides {'free': 117, 'out': 1}
+   in no text of seenw.py: xGurung 8 ['Uml.Ugukh', 'Uml.Uugukh', 'Uml.Egukh', 'Uml.Eegukh', 'Uml.Aigukh', 'Uml.Ogukh', 'Uml.Oogukh', 'Uml.Augukh']
+   part xGurung glyphs 61 of 137 chars 58 marks 10 sides {'join': 64, 'out': 2, 'free': 20, 'unseen': 8}
+   part xOlOnal glyphs 44 of 45 chars 44 marks 2 sides {'free': 84}
+   part xBeria glyphs 50 of 51 chars 50 marks 0 sides {'free': 100}
+  10.0  compiling features
+  13.4  features done
+    rules of liv Adlm 7 lookups 7 tables 0.0
+    rules of liv Arab 18 lookups 29 tables 0.6
+    rules of liv Armn 2 lookups 2 tables 0.0
+    rules of liv Bali 74 lookups 249 tables 1.7
+    rules of liv Bamu 1 lookups 1 tables 0.0
+    rules of liv Bass 1 lookups 1 tables 0.0
+    rules of liv Batk 6 lookups 58 tables 0.2
+    rules of liv Beng 16 lookups 110 tables 1.8
+    rules of liv Bugi 1 lookups 1 tables 0.0
+    rules of liv Buhd 1 lookups 1 tables 0.0
+    rules of liv Cakm 10 lookups 90 tables 1.1
+    rules of liv Cans 1 lookups 1 tables 0.0
+    rules of liv Cham 4 lookups 5 tables 0.0
+    rules of liv Cher 1 lookups 1 tables 0.0
+    rules of liv Copt 1 lookups 1 tables 0.0
+    rules of liv Cyrl 1 lookups 1 tables 0.0
+    rules of liv Deva 14 lookups 188 tables 3.4
+    rules of liv Ethi 1 lookups 1 tables 0.0
+    rules of liv Geor 1 lookups 1 tables 0.0
+    rules of liv Gong 7 lookups 165 tables 1.1
+    rules of liv Gonm 12 lookups 97 tables 0.7
+    rules of liv Gran 1 lookups 1 tables 0.0
+    rules of liv Gujr 13 lookups 213 tables 2.6
+    rules of liv Guru 7 lookups 44 tables 0.2
+    rules of liv Hano 1 lookups 1 tables 0.0
+    rules of liv Hebr 1 lookups 1 tables 0.0
+    rules of liv Hmng 1 lookups 1 tables 0.0
+    rules of liv Java 87 lookups 580 tables 6.5
+    rules of liv Kali 2 lookups 2 tables 0.0
+    rules of liv Khmr 6 lookups 79 tables 0.5
+    rules of liv Khoj 6 lookups 35 tables 0.2
+    rules of liv Knda 22 lookups 246 tables 2.0
+    rules of liv Lana 2 lookups 124 tables 0.7
+    rules of liv Laoo 5 lookups 20 tables 0.2
+    rules of liv Lepc 3 lookups 23 tables 0.3
+    rules of liv Limb 1 lookups 1 tables 0.0
+    rules of liv Mend 1 lookups 1 tables 0.0
+    rules of liv Mlym 10 lookups 51 tables 0.5
+    rules of liv Modi 9 lookups 77 tables 1.3
+    rules of liv Mong 16 lookups 639 tables 11.3
+    rules of liv Mtei 3 lookups 7 tables 0.1
+    rules of liv Mymr 12 lookups 352 tables 3.5
+    rules of liv Nagm 1 lookups 1 tables 0.0
+    rules of liv Newa 140 lookups 713 tables 8.3
+    rules of liv Nkoo 5 lookups 5 tables 0.0
+    rules of liv Orya 38 lookups 545 tables 6.8
+    rules of liv Plrd 3 lookups 6 tables 0.1
+    rules of liv Rjng 1 lookups 1 tables 0.0
+    rules of liv Rohg 5 lookups 5 tables 0.0
+    rules of liv Saur 1 lookups 1 tables 0.0
+    rules of liv Shrd 9 lookups 53 tables 2.0
+    rules of liv Sidd 15 lookups 325 tables 2.5
+    rules of liv Sinh 7 lookups 321 tables 6.5
+    rules of liv Sund 2 lookups 3 tables 0.1
+    rules of liv Sylo 1 lookups 1 tables 0.0
+    rules of liv Syrc 12 lookups 36 tables 0.1
+    rules of liv Tagb 1 lookups 1 tables 0.0
+    rules of liv Takr 4 lookups 10 tables 0.1
+    rules of liv Taml 4 lookups 6 tables 0.1
+    rules of liv Tavt 1 lookups 1 tables 0.0
+    rules of liv Telu 16 lookups 236 tables 4.5
+    rules of liv Tglg 1 lookups 1 tables 0.0
+    rules of liv Thaa 1 lookups 1 tables 0.0
+    rules of liv Thai 2 lookups 2 tables 0.0
+    rules of liv Wcho 1 lookups 1 tables 0.0
+    rules of liv Zanb 12 lookups 69 tables 0.4
+    rules of NotoSerifTibetan Tibt 7 lookups 939 tables 17.7
+    rules of NotoSerifDivesAkuru Diak 13 lookups 151 tables 1.5
+    rules of NotoSerifToto Toto 1 lookups 1 tables 0.0
+    rules of NotoSerifNPHmong Hmnp 1 lookups 1 tables 0.0
+    rules of NotoSerifKhojki Khoj 1 lookups 1 tables 0.0
+    rules of NotoSansTifinagh Tfng 2 lookups 3 tables 0.1
+    rules of xKirat Krai 1 lookups 1 tables 0.0
+    rules of xGurung Gukh 1 lookups 1 tables 0.0
+    rules of xOlOnal Onao 1 lookups 1 tables 0.0
+ 105.3  all rules {'GSUB': (793, 7075), 'GPOS': (215, 215)}
+ 105.3  our own rules: lookups {'GSUB': 700, 'GPOS': 203}
    marks that can sit on any letter: 317 taught to act like fatha and kasra: 15
-   Znamenny: [('MarkBasePos', 52, 117), ('MarkMarkPos', 12, 12), ('MarkMarkPos', 25, 24), ('MarkMarkPos', 1, 3), ('priznak', 5, 116)]
-   Hebrew points placed like their twins: [('0x5c8', 91, 0), ('0x5c9', 93, 0)]
-  47.1  grafting eyes 963984 1897284
+   Znamenny: [('MarkBasePos', 52, 117), ('MarkMarkPos', 37, 36), ('priznak', 5, 116)]
+   Hebrew points placed like their twins: [('0x5c8', 78, 0), ('0x5c9', 78, 0)]
+ 221.7  grafting eyes 12624128 2159784
    variation sequences: 33
-  48.8 saved /home/claude/w/fonts/Wodewose-Regular.ttf 21300564 glyphs 38136 chars 23656
+ 222.2 saved /home/claude/w/fonts/Wodewose-Regular.ttf 30313404 glyphs 33716 chars 23656

@@ -9,6 +9,7 @@ from fontTools.otlLib import builder as OB
 from ttf import *; from ucd import *; from skb import *; from store import cmap as subcmap
 from where import table
 from lgcfont import gn
+from fontTools import unicodedata as UD
 import extras
 O='/home/claude/w/out/'; OUT='/home/claude/w/fonts/'; T0=time.time()
 def log(*a): print('%6.1f'%(time.time()-T0),*a,flush=True)
@@ -16,8 +17,10 @@ GIDS=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerif
 PLAINGID=['NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono']   # looked up by code point, no shaping
 HISTORIC={'his','NotoSerifAhom','NotoSerifDogra','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansDuployan','NotoSerifYezidi'}
 HB=lambda c: block(c)
+KEPT={'Dupl'}      # needs the rules of its source font: a small file of its own, under the OFL alone, see duployan.py
 def volume(c,src):
     s=src[0]
+    if UD.script(chr(c)) in KEPT or s=='NotoSansDuployan' and c!=0x271d: return 7      # U+271D is a plain cross that this font happens to have
     if (s in HISTORIC) and block(c) in('Vedic Extensions','Miscellaneous Symbols','Dingbats'): return 1
     if s in('han','sini','xkhi','kana','hangul','jamo','sealx','xjur'):
         b=block(c)
@@ -27,17 +30,17 @@ def volume(c,src):
         if b in('CJK Unified Ideographs Extension %s'%x for x in 'BCDEF'): return 4
         if b.startswith('CJK Unified Ideographs Extension') or b=='CJK Compatibility Ideographs Supplement': return 5
         return 3
-    if (s in HISTORIC and s!='NotoSansDuployan') or s=='xegy': return 2
-    if s in('NotoSansSignWriting','NotoSansDuployan'): return 6
+    if s in HISTORIC or s=='xegy': return 2
+    if s=='NotoSansSignWriting': return 6
     b=block(c)
     if b in('Archaic Cuneiform Numerals','Egyptian Hieroglyph Format Controls','Cuneiform Numbers and Punctuation','Sidetic','Tulu-Tigalari','Ancient Greek Musical Notation','Glagolitic','Kawi') and s!='core' and s!='liv': return 2
     return 1
 FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:' Old',3:' Han A',4:' Han B',5:' Han C',6:' Signs'}
-VER='1.100'
+VER='1.200'
 COPY={'W':'Copyright 2026 The Wodewose Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.','R':'Copyright 2026 The Ringmend Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.'}
 DESC={'W':'A brush blackletter for all of Unicode 18: wide nib, torn edges, scribal habits. Middle English wodewose, wild man of the woods.','R':'A plush brush for all of Unicode 18: every stroke is a ringed raccoon tail, and the eye closes the gaps.'}
 NOTE="Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there."      # Coonie's wording
-WHOLE=(3,4,5)      # the volumes that hold nothing of an OFL font but shapes seen in pictures: they, the variable and the colour fonts carry the whole choice of licences
+WHOLE=(1,2,3,4,5,6)      # the volumes that hold nothing of an OFL font but shapes seen in pictures: they, the variable and the colour fonts carry the whole choice of licences
 def names(st,v,whole=None):
     n={0:COPY[st],8:'Coonie',9:'Coonie, drawn by program with Claude',10:DESC[st],13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. The licence is available with a FAQ at https://openfontlicense.org',14:'https://openfontlicense.org'}
     if v in WHOLE if whole is None else whole:
@@ -94,7 +97,7 @@ def build(st,v):
     for c,s in W.items():
         if volume(c,s)==v: vols[s[0]][c]=s[1]
     log(st,'volume',v,{k:len(x) for k,x in vols.items()},sum(len(x) for x in vols.values()))
-    B=Builder(); ex={}  # names whose outline comes later
+    B=Builder(); B.shift={}; ex={}  # names whose outline comes later
     core=v==1; fam=FAM[st]+VN[v]
     # .notdef: an open box with the face's own hand
     nd=run(st,[pack(1,parse("[c]90,20! 510,20! 510,680! 90,680!; 170,120 430,580; 170,580 430,120"),600)],'H=40','/tmp/nd'+st+str(v))[1]; B.add('.notdef',nd,600)
@@ -131,7 +134,7 @@ def build(st,v):
                 a=g.adv; dx=0
                 if CAT[c] in('Mn','Me') and a>0 and s in PLAINGID: a=0
                 if st=='R' and s in('xpx',) and a>0: a+=26; dx=13
-                if c in own: a,dx=own[c]
+                if c in own: a,dx=own[c]; B.shift[gn(c)]=dx
                 B.add(gn(c),g if len(g.x) else None,a,(c,),dx); n0+=1
             if s=='jamo' and k>=0x1000000: B.add('jm%04X'%(k-0x1000000),g,0,())
         log(' ',s,n0,'of',len(want))
@@ -139,7 +142,7 @@ def build(st,v):
         g=run(st,[pack(1,parse(r),0,fine=1)],'H=40 ROUGH=0.6 SLIT=0' if st=='W' else 'H=60 HMIN=6 GAPMIN=9 NMAX=1 ROUGH=0.6','/tmp/mk'+st+str(v))[1]; B.add(n,g,0)
     # shaped parts
     import own as OWN
-    for c in (0x20,0xa0,0x2d,0x200b,0x200c,0x200d,0x34f,0x2060):      # signs that shaping rules look past
+    for c in (0x20,0xa0,0x200b,0x200c,0x200d,0x34f,0x2060,0xfe00):      # signs that shaping rules look past
         if c not in B.cm and v in(2,6): B.add(gn(c),None,250 if c in(0x20,0xa0) else 0,(c,)) if c!=0x20 or 0x20 not in B.cm else 0
     if 0x25cc not in B.cm and v in(2,6): extras.circle(st,B,oub)
     parts=OWN.add(st,v,B,[(s,vols[s]) for s in GIDS if s in vols and s not in cpstores],oub)
@@ -155,7 +158,7 @@ def build(st,v):
             if x: L.append('feature %s { sub [%s] by [%s]; } %s;'%(t,' '.join(gn(int(n[2:],16)) for n in x),' '.join(x),t))
         addOpenTypeFeaturesFromString(base,'\n'.join(L)); log(' vert',len(vs),'jamo',len(V),len(T))
     if parts:
-        L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B)); pickle.dump({P.name:(P.nm,P.dx,sorted(P.sol)) for P in parts},open(O+f'own_names_{st}{v}.pkl','wb'))
+        L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' all rules',{t:(len(base[t].table.LookupList.Lookup),sum(len(l.SubTable) for l in base[t].table.LookupList.Lookup)) for t in('GSUB','GPOS') if t in base}); os.environ.get('LAYONLY') and sys.exit('laid'); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B)); pickle.dump({P.name:(P.nm,P.dx,sorted(P.sol)) for P in parts},open(O+f'own_names_{st}{v}.pkl','wb'))
     quad=None
     if v==2:      # hieroglyphs that stack and sit side by side
         import quadrat

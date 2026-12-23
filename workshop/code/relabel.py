@@ -1,0 +1,37 @@
+"""relabel.py [REPOSITORY] - rewrites docs/licence-by-range.csv for a release in which only the Duployan files are bound to the OFL, and prints the two tables of LICENSING.md
+A drawing that was under the OFL alone gets the whole choice, and the last column marks it, because its shape was read off a picture of an OFL font."""
+import csv,sys,os
+from collections import Counter,defaultdict
+from itertools import groupby
+from bisect import bisect_left,bisect_right
+from fontTools.ttLib import TTFont
+sys.path.insert(0,'/home/claude/w/code'); from ucd import GRAPHIC
+D=(sys.argv[1] if len(sys.argv)>1 else '.')+'/'; FREE='OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0'; FAMS=('Wodewose','Ringmend'); VOLS=('','Old','Signs','HanA','HanB','HanC'); G=sorted(GRAPHIC)
+cm=lambda n: set(TTFont(D+f'fonts/{n}-Regular.ttf',lazy=True).getBestCmap())
+def main():
+    p=D+'docs/licence-by-range.csv'; rows=list(csv.reader(open(p,encoding='utf8',newline=''))); out=[]; tot=Counter(); note=Counter(); bound={F:cm(F+'Duployan') for F in FAMS}; have={(F,v):cm(F+v) for F in FAMS for v in VOLS}
+    for r in rows[1:]:
+        F,a,b,n,l,s,y=r[:7]; cs=G[bisect_left(G,int(a[2:],16)):bisect_right(G,int(b[2:],16))]; assert len(cs)==int(n),(r,len(cs))
+        for k,g in groupby(cs,key=lambda c:(l=='OFL-1.1' or y=='yes') and c not in bound[F]):
+            g=list(g); lic=FREE if k else l; out.append([F,'U+%04X'%g[0],'U+%04X'%g[-1],str(len(g)),lic,s,'yes' if k else y]); tot[F,lic]+=len(g)
+            if k:
+                for c in g: note[F,next(v for v in VOLS if c in have[F,v]),s]+=1
+    # neighbours that say the same become one row
+    m=[]
+    for r in out:
+        if m and m[-1][0]==r[0] and m[-1][4:]==r[4:] and bisect_left(G,int(m[-1][2][2:],16))+1==bisect_left(G,int(r[1][2:],16)): m[-1][2]=r[2]; m[-1][3]=str(int(m[-1][3])+int(r[3]))
+        else: m.append(r)
+    with open(p,'w',encoding='utf8',newline='') as f: csv.writer(f,lineterminator='\n').writerows([rows[0]]+m)
+    num=lambda x:f'{x:,}' if x else ''; mixed='drawn here, with a part from one of these fonts'
+    kind={'hand-drawn with a part traced from another font':mixed,'composed or drawn for this font':mixed,'built from hand-drawn letters':mixed,'drawn by hand for this font':mixed,'traced from Noto in Wodewose':'Noto','traced from Noto in Ringmend':'Noto','assembled from seal parts':'seals pieced together from parts of Kaiyuan Small Seal','Unifont pixels':'GNU Unifont, its stored pixels','SIL fonts':'fonts by SIL'}
+    N=Counter()
+    for (F,v,s),k in note.items(): N[F,v,kind.get(s,s)]+=k
+    cols=[(F,v) for v in VOLS for F in FAMS if v=='' or F=='Wodewose' and any(k[1]==v for k in N)]
+    assert all(N['Wodewose',v,s]==N['Ringmend',v,s] for _,v,s in list(N) if v)
+    print('| Shapes from | '+' | '.join(f'`{F}`' if v=='' else f'`{v}`' for F,v in cols)+' |\n| --- |'+' ---: |'*len(cols))
+    for s in sorted({k[2] for k in N},key=lambda s:(s==mixed,-sum(N[F,v,s] for F,v in cols))): print(f'| {s[0].upper()+s[1:]} | '+' | '.join(num(N[F,v,s]) for F,v in cols)+' |')
+    print('| **Together** | '+' | '.join('**'+num(sum(k for q,k in N.items() if q[:2]==c))+'**' for c in cols)+' |')
+    print('\n| Licence of the drawing | Wodewose | Ringmend |\n| --- | ---: | ---: |')
+    for l in sorted({k[1] for k in tot},key=lambda l:-tot['Wodewose',l]): print(f"| `{l}` | {num(tot['Wodewose',l])} | {num(tot['Ringmend',l])} |")
+    print(len(rows)-1,'->',len(m))
+main()

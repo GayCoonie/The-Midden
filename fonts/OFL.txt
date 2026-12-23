@@ -1,7 +1,13 @@
 Copyright 2026 The Wodewose Project Authors (Coonie)
 Copyright 2026 The Ringmend Project Authors (Coonie)
 
-Both fonts are derived from other fonts and drawings, whose notices follow.
+WodewoseDuployan-Regular.ttf and RingmendDuployan-Regular.ttf are under the SIL
+Open Font License 1.1 below, and under no other licence. All other font files are
+offered under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at your choice.
+LICENSING.md explains that. If you pick the OFL, these are the notices that go
+with the files.
+
+The shapes of both fonts are derived from other fonts and drawings, whose notices follow.
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/noto-project-template)

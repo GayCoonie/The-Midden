@@ -1,6 +1,6 @@
 """for every script in the six files: how often two characters together give something else than side by side"""
 from bb import *; import json,random,time; from multiprocessing import Pool; from ucd import *
-INV=json.load(open('/home/claude/own/inv.json')); _c={}
+INV=json.load(open('/home/claude/w/rules/inv.json')); _c={}
 def src(n):
     if n not in _c: _c[n]=source(n)
     return _c[n]
@@ -17,6 +17,6 @@ def job(a):
 if __name__=='__main__':
     t0=time.time(); J=[(k.split('|')[0],int(k.split('|')[1]),sc,cs) for k,d in INV.items() for sc,cs in d.items() if not k.startswith('NotoSansDupl') and not k.startswith('NotoSansSignW')]; J.sort(key=lambda j:-len(j[3]))
     with Pool(4) as p: R=p.map(job,J,1)
-    json.dump(R,open('/home/claude/own/probe.json','w')); print('source, volume, script, characters, marks, % pairs that change shape, % moved, % kerned, glyphs seen'); 
+    json.dump(R,open('/home/claude/w/rules/probe.json','w')); print('source, volume, script, characters, marks, % pairs that change shape, % moved, % kerned, glyphs seen'); 
     for r in sorted(R,key=lambda r:(r[5]>0,r[6]>0,r[7]>0,r[5])): print(*r)
     print(round(time.time()-t0,1))

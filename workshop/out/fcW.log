@@ -1,4 +1,3 @@
-Wodewose characters 172974 in 661 s; blank or without a path 25 [(('core', 'blank'), 21), (('proc', 'blank'), 2), (('', 'blank'), 2)]
-lost over 60: 1400 over 120: 19 [('han', 1340), ('liv', 19), ('xkhi', 14), ('his', 9), ('xegy', 9), ('xjur', 3), ('sealx', 2), ('kana', 2), ('NotoMusic', 1), ('sini', 1)]
-stray over 4: 2 [('liv', 2)]
-FCDONE
+Wodewose characters 172980 in 399 s; blank or without a path 30 [(('core', 'blank'), 24), (('proc', 'blank'), 4), (('', 'blank'), 2)]
+lost over 60: 1388 over 120: 19 [('han', 1340), ('xkhi', 14), ('his', 9), ('xegy', 8), ('liv', 7), ('xjur', 3), ('sealx', 2), ('kana', 2), ('NotoMusic', 1), ('NotoSerifOldUyghur', 1), ('sini', 1)]
+stray over 4: 4 [('liv', 3), ('NotoMusic', 1)]

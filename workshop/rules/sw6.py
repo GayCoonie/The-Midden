@@ -8,12 +8,13 @@ for a in fl:
         r=S(form(r0)+fa+form(b))
         if len(r)!=3: odd+=1; continue
         d=(r[2][3]-P[r0,b][0],r[2][4]-P[r0,b][1])
-        if d!=(0,0): sh[b][a]=(d,(r[2][3]-r[1][3],r[2][4]-r[1][4]))
+        if max(map(abs,d))>4: sh[b][a]=(d,(r[2][3]-r[1][3],r[2][4]-r[1][4]))
 print('odd',odd,'pairs with a shift',sum(map(len,sh.values())),'parts pushed',len(sh),'by',len({a for v in sh.values() for a in v}),'same kind',Counter((kind[a],kind[b]) for b,v in sh.items() for a in v),Counter(d for v in sh.values() for d,_ in v.values()).most_common(12),round(time.time()-t2,1))
 patt=Counter(tuple(sorted(v.items())) for v in sh.values()); print('kinds of pushed part',len(patt)); rel=Counter(q for v in sh.values() for _,q in v.values()); print('places next to each other',rel.most_common(8))
 # a plain head turns into another form under some brows with an eye
 swap=defaultdict(set); plainh=cm[0x1d9ff]
 for a in fl:
+    if a in turn: continue
     for b in fl:
         r=S(chr(0x1d9ff)+form(a)+form(b))
         if o[r[0][0]]!=plainh: swap[o[r[0][0]],a].add(b)
@@ -25,11 +26,11 @@ for k in set(kind.values()):
     g=next(g for g in fl if kind[g]==k); r=S(form(g)); ring[k]=(r[1][3]-base[g][0],r[1][4]-base[g][1])      # a part without a head, on its dotted circle
 allf=sorted(face); K=lambda g:kind.get(g,0); BP=lambda g: base.get(g,(-1000,0))
 M=Layout(n); sc=('DFLT','sgnw'); M.L['GSUB']=L.L['GSUB']; M.F['GSUB']=L.F['GSUB']
-for f2 in {k for k,_ in swap}:
+for f2 in {k for k,_ in swap}|set(turn.values()):
     sg=M.single({plainh:f2}); by=defaultdict(set)
     for (k,a),v in swap.items():
         if k==f2: by[frozenset(v)].add(a)
-    M.chain([([],[[plainh]],[sorted(v),sorted(q)],{0:sg}) for q,v in by.items()],feats=('ccmp',),scripts=sc)
+    M.chain([([],[[plainh]],[sorted(g for g in turn if turn[g]==f2)],{0:sg})]*(f2 in turn.values())+[([],[[plainh]],[sorted(v),sorted(q)],{0:sg}) for q,v in by.items()],feats=('ccmp',),scripts=sc)
 # the pen stands after the head (its full width), so an anchor on the head is measured from the head's own start
 W=lambda h:hm[h][0]
 M.markbase({g:(f'k{K(g)}',(-BP(g)[0]-1000,-BP(g)[1])) for g in allf},{**{h:{f'k{k}':(W(h)-1000+d[0],d[1]) for k,d in w[h].items()} for h in hh},'uni25CC':{f'k{k}':(hm['uni25CC'][0]-1000+d[0],d[1]) for k,d in ring.items()}},feats=('mark',),scripts=sc)

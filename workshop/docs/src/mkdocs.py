@@ -4,12 +4,18 @@ from collections import Counter,OrderedDict,defaultdict
 from fontTools.ttLib import TTFont
 from ucd import *
 F='/home/claude/w/fonts/'; O='/home/claude/w/docs/'; S=json.load(open('/home/claude/w/out/sources.json')); n=lambda k:format(S[k],','); SIGNS=sum(v=='sign' for v in json.load(open('/home/claude/w/out/geo_kind.json')).values())
-FILES=['-Regular','Old-Regular','HanA-Regular','HanB-Regular','HanC-Regular','Signs-Regular','-Variable','-Color','-ColorFlat']; VN={'-Regular':'(main)','Old-Regular':'Old','HanA-Regular':'Han A','HanB-Regular':'Han B','HanC-Regular':'Han C','Signs-Regular':'Signs'}
+FILES=['-Regular','Old-Regular','HanA-Regular','HanB-Regular','HanC-Regular','Signs-Regular','Duployan-Regular','-Variable','-Color','-ColorFlat']; VN={'-Regular':'(main)','Old-Regular':'Old','HanA-Regular':'Han A','HanB-Regular':'Han B','HanC-Regular':'Han C','Signs-Regular':'Signs','Duployan-Regular':'Duployan'}
 def w(name,t): open(O+name,'w',encoding='utf8').write(t.strip()+'\n'); print(name,len(t))
 COPY='''Copyright 2026 The Wodewose Project Authors (Coonie)
 Copyright 2026 The Ringmend Project Authors (Coonie)
 
-Both fonts are derived from other fonts and drawings, whose notices follow.
+WodewoseDuployan-Regular.ttf and RingmendDuployan-Regular.ttf are under the SIL
+Open Font License 1.1 below, and under no other licence. All other font files are
+offered under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at your choice.
+LICENSING.md explains that. If you pick the OFL, these are the notices that go
+with the files.
+
+The shapes of both fonts are derived from other fonts and drawings, whose notices follow.
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/noto-project-template)
@@ -29,6 +35,14 @@ Aegyptus 6.17: Copyright 2007-2015 George Douros, free for any use (licences/Aeg
 w('OFL.txt',COPY+open(O+'src/oflbody.txt',encoding='utf8').read())
 def seqs(p): return {(b,vs) for t in TTFont(F+p,lazy=True)['cmap'].tables if t.format==14 for vs,l in t.uvsDict.items() for b,g in l}
 mathv=len({b for b,_ in seqs('Wodewose-Regular.ttf') if 0x2200<=b<0x2b00}); cjk=len(seqs('WodewoseHanA-Regular.ttf')); print('sequences: math',mathv,'cjk',cjk)
+import glob
+LN={'URD':'Urdu','SND':'Sindhi','KSH':'Kashmiri','KUR':'Kurdish','ROH':'Rohingya','MAR':'Marathi','NEP':'Nepali','KSW':"S'gaw Karen",'SAN':'Sanskrit'}; la=[]; se=[]
+from fontTools.unicodedata import script_name
+for p in glob.glob('/home/claude/w/rules/var/*.json'):
+    sc=os.path.basename(p)[:-5].rsplit('_',1)[1]; J=json.load(open(p,encoding='utf8'))['data']; size=lambda m:len(m['$d']) if '$d' in m else len(m)
+    if J['langs']: la.append('| %s | %s |'%(script_name(sc),', '.join(sorted(LN[k.strip()] for k in J['langs']))))
+    if J['opt']: se.append('| %s | %s |'%(script_name(sc),', '.join('`%s` (%d)'%(k,size(m)) for k,m in sorted(J['opt'].items()))))
+LANGS,SETS='\n'.join(sorted(la)),'\n'.join(sorted(se))
 w('FEATURES.md','''# Feature reference
 
 Every tag in both families, what it does and which files carry it. The manuals show them with samples.
@@ -58,7 +72,21 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | vert | in vertical text | Turned punctuation | Han A |
 | vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
 
-The main, Old and Signs volumes also carry the shaping features of the Noto, SIL and other fonts behind their scripts, such as init, medi, fina, half, pres, abvm and blwm. Those work by themselves.
+The main, Old and Signs volumes also carry rules that shape their scripts: they join Arabic letters, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules are this project's own, and CHECKS.md says how well they do. The Duployan volume keeps the rules of Noto Sans Duployan.
+
+## In some scripts
+
+Some languages write a letter in their own way. An app that knows the language of the text picks that form by itself.
+
+| Script | Languages with forms of their own |
+| --- | --- |
+%s
+
+Other forms are optional. They have the same tags as in the fonts that the shapes came from. The number says how many glyphs have such a form.
+
+| Script | Tags |
+| --- | --- |
+%s
 
 ## Only in Wodewose
 
@@ -141,9 +169,9 @@ A variation sequence is a character with an invisible selector after it, which a
 | A Mongolian letter and U+180B, U+180C, U+180D or U+180F | Another form of the letter. U+180E, the vowel separator, cuts off a final a or e | Main |
 | A Phags-pa or Manichaean letter and U+FE00 | Its other form | Old |
 | A Han character and U+FE00, U+FE01 or U+FE02 | The shape of one of its compatibility twins, for the %d pairs where both sit in the same file | Han A |
-'''%(mathv,cjk))
+'''%(LANGS,SETS,mathv,cjk))
 rows=[]; vol={}
-for s in FILES[:6]:
+for s in FILES[:7]:
     for c in TTFont(F+'Wodewose'+s+'.ttf',lazy=True).getBestCmap(): vol.setdefault(c,VN[s])
 import csv
 src={}
@@ -186,7 +214,7 @@ The counts are for Wodewose. In Ringmend, 215 of the characters that this table 
 | Source | Characters | What was taken | Version | Licence |
 | --- | ---: | --- | --- | --- |
 | [GlyphWiki](https://glyphwiki.org) | %s | Stroke data for Han, Tangut, kana, some Jurchen and a few symbols | Dump of 21 December 2026 | Free for any use, no warranty |
-| [Noto fonts](https://github.com/notofonts/notofonts.github.io) | %s | Centre lines of the outlines, and the shaping rules | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
+| [Noto fonts](https://github.com/notofonts/notofonts.github.io) | %s | Centre lines of the outlines. For Duployan alone, the shaping rules and widths too | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
 | [Noto Sans Gurung Khema](https://github.com/notofonts/gurung-khema) and [Noto Serif Ol Onal](https://github.com/notofonts/ol-onal) | in Noto's count | Built here from the project sources, because no release exists yet | Commits f41f88e and f869167 | SIL OFL 1.1 |
 | [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | %s | Centre lines of its traced seals | Commit 9743369, 22 September 2026 | SIL OFL 1.1 |
 | [New Gardiner](https://github.com/nederhof/newgardiner) | %s | Centre lines of Egyptian Hieroglyphs Extended-A | Commit ada0a76, 24 November 2026 | SIL OFL 1.1 |
@@ -203,7 +231,11 @@ The licence texts are in the `licences` folder. The Aegyptus fonts changed their
 
 For Noto, Kaiyuan Small Seal, New Gardiner, Fairfax HD, Aegyptus, the SIL fonts and Bravura, a program drew every sign as a picture made of pixels and found the middle lines of the strokes there. GNU Unifont stores its signs as pictures of 16 pixels, and those were read directly. GlyphWiki gives strokes, so nothing had to be found.
 
-About 900 signs with thin or tiny details came out wrong that way. Those were painted whole: the brush got the stored outline of the source font as an area to fill, and drew its own edge around it. They are in the `Regular`, `Old`, `Color` and `ColorFlat` files. None are in the Han files.
+About 900 signs with thin or tiny details came out wrong that way. Those were painted whole: the brush got the sign as an area to fill, and drew its own edge around it. Since version 1.200 that area is read off a picture too, with one pixel to the unit and a thousand units to the em. In version 1.100 it was the stored outline of the source font.
+
+## How the rules and widths were made
+
+Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own, in every file but the two Duployan ones. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
 
 ## Made here
 
@@ -235,8 +267,7 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 ## The licence of the result
 
 - Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
-- The two Han B files hold nothing but GlyphWiki's Han, so that choice covers them as whole files.
-- It covers the Han A and Han C files as whole files too. Some of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
-- The other 12 font files are under the SIL Open Font License 1.1 as files. `Regular`, `Old` and `Signs` contain shaping rules from fonts under that licence, and `Color`, `ColorFlat` and `Variable` contain widths from them.
+- That choice covers all font files but the two Duployan ones as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
+- `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf` are under the SIL Open Font License 1.1 alone, because they contain the shaping rules and widths of Noto Sans Duployan.
 - LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.
 '''%(format(sum(S.values()),','),n('GlyphWiki'),n('Noto'),n('Kaiyuan Small Seal'),n('New Gardiner'),n('Unifont pixels'),n('Fairfax HD'),n('Aegyptus'),n('SIL fonts'),n('Bravura'),format(S['drawn by hand for this font']-SIGNS,','),SIGNS,n('built from hand-drawn letters'),n('original Hangul design'),n('drawn by rule'),n('assembled from seal parts'),n('composed or drawn for this font')))

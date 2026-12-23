@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont
 from fontTools.ttLib import TTFont
 from ucd import *
 fam=sys.argv[1]; D='/home/claude/w/fonts/'; OUTD=f'/home/claude/w/docs/charts/{fam}/'; os.makedirs(OUTD,exist_ok=True)
-VN=['','Old','HanA','HanB','HanC','Signs']; where={}; FC=[]
+VN=['','Old','HanA','HanB','HanC','Signs','Duployan']; where={}; FC=[]
 for i,v in enumerate(VN):
     p=D+f'{fam}{v}-Regular.ttf'; f=TTFont(p,lazy=True); go={g:k for k,g in enumerate(f.getGlyphOrder())}
     for c,g in f.getBestCmap().items(): where.setdefault(c,(i,go[g]))

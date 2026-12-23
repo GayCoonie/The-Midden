@@ -9,7 +9,7 @@ These are the steps in order, for a person or an agent who wants to change somet
 - `woff2_compress`, from the package `woff2`
 - Chromium for Playwright, only for the books, the specimens and the page tests. The tests can use its Firefox and WebKit as well
 
-I used fontTools 4.67.0, uharfbuzz 0.57.0, gcc 13.3.0 and Chromium 159.
+I used fontTools 4.69.1, uharfbuzz 0.57.0, babel 2.19.0, gcc 13.3.0 and Chromium 159. The pen paths, and version 1.100, were made with fontTools 4.67.0.
 
 **The scripts expect to live in `/home/claude/w`.** Work there, or replace that path in `code/*.py`, `code/*.sh` and `docs/src/*.py`.
 
@@ -19,6 +19,7 @@ I used fontTools 4.67.0, uharfbuzz 0.57.0, gcc 13.3.0 and Chromium 159.
 | data | the Unicode 18 data files |
 | src | the source fonts and drawings |
 | out | pen paths (`sk_*.skb`), inked outlines (`W_*.oub`, `R_*.oub`), feature code and logs |
+| rules | the shaping rules, and the programs that found them |
 | fonts | the finished font files |
 | page | the playground |
 | docs | the books, and `docs/src` with the scripts that print them |
@@ -37,7 +38,7 @@ Two big archives are on the branch `archive`, cut into parts because GitHub take
 
 | Archive | Unpack it when |
 | --- | --- |
-| workshop-pen-paths.tar.xz | always, unless you start at step 3. It has the pen paths and `out/sub`, the cut-down source fonts that the shaping rules are read from |
+| workshop-pen-paths.tar.xz | always, unless you start at step 3. It has the pen paths and `out/sub`, the cut-down source fonts that the shaping rules were tested against |
 | workshop-sources.tar.xz | you want to start from the very beginning, at step 3. It has the Unicode data and the open fonts and drawings, each with its licence |
 
 ```
@@ -108,12 +109,13 @@ These scripts did their work once and are kept only for the record. You do not n
 ## 4. Ink
 
 ```
+python3 pixelfill.py            # reads the signs that are painted whole off a picture
 python3 reink.py                # inks every pen path that is new or has changed, in both styles
 python3 procink.py              # box drawing, braille and other characters drawn by rule
 python3 egbase.py               # a stronger line for the core hieroglyphs; run it again whenever "his" was inked again
 ```
 
-The first time, `reink.py` inks everything, which takes 25 minutes on two cores. After that it only inks the paths that changed. It does not notice a change in `params.sh` or `brush.c`, so remove `out/inked` after one, or `out/inked/STORE.md5` if it concerns a single store. `python3 inkverify.py` inks it all once more and tells you whether any outline does not belong to its path.
+`pixelfill.py` has to run once, also when you start from the pen paths of the `archive` branch, because about 900 signs there still are outlines of the source fonts. The first time, `reink.py` inks everything, which takes 25 minutes on two cores. After that it only inks the paths that changed. It does not notice a change in `params.sh` or `brush.c`, so remove `out/inked` after one, or `out/inked/STORE.md5` if it concerns a single store. `python3 inkverify.py` inks it all once more and tells you whether any outline does not belong to its path.
 
 `params.sh` has one line of settings for each kind of script and each brush. The ones you are most likely to want:
 
@@ -130,14 +132,19 @@ The first time, `reink.py` inks everything, which takes 25 minutes on two cores.
 
 ```
 python3 where.py                # which store holds which character
+python3 ../rules/words.py       # real words from CLDR, for the tests and for the next step
+python3 ../rules/seenw.py       # looks at finished texts for strokes that join and parts that hang over
 python3 feat.py                 # writes out/W.fea and out/R.fea, with kerning measured from the ink
 python3 assemble.py W 1         # style W or R, volume 1 to 6: main, Old, Han A, Han B, Han C, Signs
+python3 duployan.py ../src/v1100/WodewoseSigns-Regular.ttf W ../fonts/WodewoseDuployan-Regular.ttf
 python3 vf.py W                 # the variable font
 python3 color.py W              # the color font, with gradients
 python3 color.py W flat         # the flat color font, for Safari, iPhones and Macs
 ```
 
-`bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`. `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. Both run inside `assemble.py`.
+Duployan is cut out of the `Signs` files of version 1.100. Take those from the [release v1.100](https://github.com/GayCoonie/The-Midden/releases/tag/v1.100) and put them into `src/v1100`.
+
+`bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`. `own.py` puts the shaping rules from `rules` into the fonts and makes the letter widths, `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. All three run inside `assemble.py`. The [README in `workshop/rules`](../workshop/rules/README.md) explains how the rules were found.
 
 ## 6. Build the page
 
@@ -161,6 +168,8 @@ python3 chartbook.py Wodewose && python3 chartbook.py Ringmend
 pdftoppm -r 137 -png "../Wodewose specimen sheets.pdf" Wodewose-sheet      # the sheets as pictures; the same for Ringmend
 ```
 
+`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. For version 1.200 I kept that page from the older PDF.
+
 ## 8. Check
 
 CHECKS.md says what each check looks at and what it found last time.
@@ -170,7 +179,8 @@ cd ../../code
 python3 audit.py                                   # every character present and inked
 python3 fontcheck.py Wodewose && python3 fontcheck.py Ringmend      # finished fonts against the pen paths
 python3 flatcheck.py W && python3 flatcheck.py R                    # the pieces of every color glyph against the plain glyph
-python3 shapecheck.py && python3 shapecheck2.py W R                 # words against the source fonts
+python3 ../rules/final.py W 1 && python3 ../rules/final.py W 2 && python3 ../rules/final.py W 6      # texts against the source fonts; the same for R
+python3 ../rules/audit_main.py W 1                                  # leftover widths and points of the source fonts; the same for 2, 6 and R
 python3 corecheck.py && python3 unicheck.py && python3 eastcheck.py && python3 hancheck.py     # drawings against other people's drawings
 python3 pagetest.py file:///home/claude/w/page/index.html /tmp/shot       # ENGINE=webkit or ENGINE=firefox in front tries another browser
 python3 kindtest.py && python3 savetest.py                          # gradient or flat color, and saved pictures, in three browsers

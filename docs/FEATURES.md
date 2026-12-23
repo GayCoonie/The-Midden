@@ -27,7 +27,54 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | vert | in vertical text | Turned punctuation | Han A |
 | vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
 
-The main, Old and Signs volumes also carry the shaping features of the Noto, SIL and other fonts behind their scripts, such as init, medi, fina, half, pres, abvm and blwm. Those work by themselves.
+The main, Old and Signs volumes also carry rules that shape their scripts: they join Arabic letters, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules are this project's own, and CHECKS.md says how well they do. The Duployan volume keeps the rules of Noto Sans Duployan.
+
+## In some scripts
+
+Some languages write a letter in their own way. An app that knows the language of the text picks that form by itself.
+
+| Script | Languages with forms of their own |
+| --- | --- |
+| Arabic | Kashmiri, Kurdish, Rohingya, Sindhi, Urdu |
+| Devanagari | Marathi, Nepali |
+| Myanmar | S'gaw Karen |
+| Zanabazar Square | Sanskrit |
+
+Other forms are optional. They have the same tags as in the fonts that the shapes came from. The number says how many glyphs have such a form.
+
+| Script | Tags |
+| --- | --- |
+| Adlam | `case` (3) |
+| Ahom | `salt` (4) |
+| Arabic | `pnum` (16) |
+| Bhaiksuki | `ss01` (2) |
+| Canadian Aboriginal | `salt` (16) |
+| Chakma | `ss01` (11), `ss02` (1), `ss03` (3), `ss04` (2), `ss05` (1) |
+| Cham | `ss01` (1) |
+| Cherokee | `ss01` (172) |
+| Chorasmian | `cv01` (10), `cv02` (1) |
+| Dives Akuru | `ss01` (1), `ss02` (1) |
+| Dogra | `ss01` (4), `ss02` (33), `ss03` (6) |
+| Elymaic | `salt` (15), `ss01` (5), `ss02` (8), `ss03` (2), `ss04` (1) |
+| Georgian | `case` (46) |
+| Grantha | `ss01` (19), `ss02` (5), `ss03` (19), `ss04` (2), `ss05` (2), `ss06` (1), `ss08` (1), `ss09` (1), `ss10` (4) |
+| Gunjala Gondi | `ss01` (30), `ss02` (1) |
+| Hanifi Rohingya | `ss01` (1), `ss02` (1) |
+| Kaithi | `ss01` (26), `ss03` (5) |
+| Kawi | `ss01` (1), `ss02` (1) |
+| Khojki | `salt` (2) |
+| Kirat Rai | `cv05` (1) |
+| Lao | `ss01` (1) |
+| Masaram Gondi | `ss01` (3), `ss02` (4) |
+| Nandinagari | `ss01` (44), `ss02` (19), `ss03` (59), `ss04` (6) |
+| Old Sogdian | `salt` (11) |
+| Old Uyghur | `salt` (1) |
+| Siddham | `ss01` (5), `ss02` (2), `ss03` (5), `ss05` (6), `ss06` (2) |
+| Sogdian | `cv01` (9), `cv02` (1), `cv03` (1), `cv04` (1), `cv05` (1), `cv06` (1), `cv07` (1), `cv08` (1), `cv09` (1), `cv10` (1), `salt` (21) |
+| Syriac | `salt` (4), `ss01` (2), `ss02` (2) |
+| Thai | `ss01` (2) |
+| Tirhuta | `ss01` (1), `ss02` (5), `ss03` (3) |
+| Zanabazar Square | `ss01` (17) |
 
 ## Only in Wodewose
 

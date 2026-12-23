@@ -5,7 +5,7 @@ These scripts ask a source font what it does with a text and write rules of our 
 - `bb.py`: asks a font, and builds GSUB, GPOS and GDEF from plain Python data.
 - `learn.py`: compares two results and finds the missing context rules.
 - `learn2.py`: the same, but it tries small contexts first and keeps a rule only where every text agrees.
-- `sw4.py` to `sw6.py`: SignWriting. All 20,000 random texts of valid signs match. Of 20,000 faces with a brow, an eye and up to three other parts, 99.1% match in shape and place. The rest are mostly one head form that we don't have a rule for. Several brows or eyes on one head can land wrong.
+- `sw4.py` to `sw6.py`: SignWriting. All 20,000 random texts of valid signs match. So do all 20,000 faces with a brow, an eye and up to three other parts, in shape and place. Heads that carry several brows or eyes can come out wrong (99.4% right with three random parts, 98.1% with four).
 - `ar1.py` to `ar6.py`: Arabic. 12,006 of 12,087 words gave the same shapes. A single mark or dot lands where it should; stacked marks and kerning are still missing.
 - `dv1.py` to `dv3.py`: Devanagari. With `learn2.py`, 99.6% of 6,120 words gave the same shapes, and 99.05% of random clusters that the learner never saw. Mark placement is not started.
 - `du2.py` to `du9.py`: Duployan. A letter picks its form by the form before it and the kinds of the next two letters. `du9.py` tries that as a table in Python: 95.8% of letters and 87.8% of 6,000 random words that it never saw came out right. It is not compiled into a font yet (`du4.py` tried, and its table grew too big). Joins between letters are not solved.

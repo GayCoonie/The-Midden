@@ -1,11 +1,11 @@
-   1.8 W volume 2 {'his': 6898, 'xcomp': 14, 'NotoSerifTodhri': 52, 'xgw': 49, 'xpx': 74, 'NotoSerifYezidi': 47, 'NotoSerifOldUyghur': 26, 'NotoSerifAhom': 65, 'NotoSerifDogra': 60, 'NotoSerifMakasar': 25, 'proc': 311, 'xegy': 3995, 'NotoMusic': 70, 'NotoSerifOttomanSiyaq': 61} 11747
+   1.6 W volume 2 {'his': 6898, 'xcomp': 14, 'NotoSerifTodhri': 52, 'xgw': 49, 'xpx': 74, 'NotoSerifYezidi': 47, 'NotoSerifOldUyghur': 26, 'NotoSerifAhom': 65, 'NotoSerifDogra': 60, 'NotoSerifMakasar': 25, 'proc': 311, 'xegy': 3995, 'NotoMusic': 70, 'NotoSerifOttomanSiyaq': 61} 11747
    accents copied into the Old volume: 328
-   2.1   xcomp 14 of 14
-   2.1   xgw 49 of 49
-   2.1   xpx 74 of 74
-   2.1   proc 311 of 311
-   2.9   xegy 3995 of 3995
-   3.0   NotoMusic 70 of 70
+   1.9   xcomp 14 of 14
+   1.9   xgw 49 of 49
+   1.9   xpx 74 of 74
+   1.9   proc 311 of 311
+   2.6   xegy 3995 of 3995
+   2.6   NotoMusic 70 of 70
    in no text of seenw.py: his 125 ['uni10C80', 'uni10C81', 'uni10C82', 'uni10C83', 'uni10C84', 'uni10C85', 'uni10C86', 'uni10C87']
    part his glyphs 10371 of 11435 chars 6900 marks 710 sides {'free': 17391, 'join': 1130, 'out': 559, 'unseen': 125}
    part NotoSerifAhom glyphs 77 of 79 chars 65 marks 16 sides {'free': 114, 'out': 8}
@@ -27,10 +27,10 @@
     rules of his Kthi 36 lookups 196 tables 0.8
     rules of his Mahj 1 lookups 1 tables 0.0
     rules of his Mand 4 lookups 9 tables 0.0
-    rules of his Mani 4 lookups 5 tables 0.0
+    rules of his Mani 4 lookups 5 tables 0.1
     rules of his Marc 4 lookups 7 tables 0.1
     rules of his Merc 2 lookups 2 tables 0.0
-    rules of his Nand 14 lookups 47 tables 0.4
+    rules of his Nand 14 lookups 47 tables 0.6
     rules of his Perm 1 lookups 1 tables 0.0
     rules of his Phag 5 lookups 6 tables 0.0
     rules of his Phli 1 lookups 1 tables 0.0
@@ -38,18 +38,18 @@
     rules of his Prti 1 lookups 1 tables 0.0
     rules of his Samr 2 lookups 2 tables 0.0
     rules of his Sind 2 lookups 4 tables 0.0
-    rules of his Sogd 19 lookups 395 tables 1.5
+    rules of his Sogd 19 lookups 395 tables 1.7
     rules of his Sogo 1 lookups 1 tables 0.0
-    rules of his Soyo 55 lookups 268 tables 1.0
+    rules of his Soyo 55 lookups 268 tables 1.1
     rules of his Tirh 11 lookups 157 tables 1.0
     rules of NotoSerifAhom Ahom 2 lookups 2 tables 0.0
     rules of NotoSerifDogra Dogr 5 lookups 6 tables 0.0
     rules of NotoSerifYezidi Yezi 1 lookups 1 tables 0.0
     rules of NotoSerifOldUyghur Ougr 5 lookups 18 tables 0.0
     rules of NotoSerifMakasar Maka 1 lookups 1 tables 0.0
-  14.1  all rules {'GSUB': (308, 1935), 'GPOS': (57, 57)}
-  14.1  our own rules: lookups {'GSUB': 308, 'GPOS': 57}
+  14.1  all rules {'GSUB': (308, 1935), 'GPOS': (61, 61)}
+  14.1  our own rules: lookups {'GSUB': 308, 'GPOS': 61}
    groups: signs 5067 flat 229 small copies 35927 glyphs now 51639
    marks that can sit on any letter: 376 taught to act like fatha and kasra: 0
-  22.7  grafting eyes 2336988 785816
-  23.2 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13626948 glyphs 51676 chars 12103
+  23.3  grafting eyes 2336988 785600
+  23.6 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13626732 glyphs 51676 chars 12103

@@ -39,7 +39,7 @@ def classes(R,marks,bases,tol=1.5,no=()):
     return own,K
 def fit(s,n=20000,natural=False,settle=False):
     """natural: real words settle where a mark goes, then random texts, and only then the texts that try every mark on every form"""
-    S=s.S; T=s.texts(n); R=random.Random(77)
+    S=s.S; W=s.words(); T=s.texts(n)+(random.Random(4).sample(W,20000) if len(W)>20000 else W); R=random.Random(77)
     if s.sc in STACKS: import table; T+=[t for t in table.stacks(s,12000) if t]
     known={g for L in s.layers for q in (L[0] if isinstance(L,tuple) else L) for g in q.glyphs()}&s.ink; miss=known-{q[0] for t in T for q in S.raw(t)}
     for _ in range(4):      # forms that the rules know and no text has shown yet
@@ -123,13 +123,13 @@ def fit(s,n=20000,natural=False,settle=False):
     s.place=dict(own=own,K=K,own2=own2,K2=K2,sides=sides); s.moved=moved
     s.info2=f'marks {len(s.marks)} letters {len(bases)} kinds {len(K)}, places that vary {odd} of {len(first)}; mark on mark {len(Z)} pairs, kinds {len(K2)}; letters off the line {len(moved)}; {len(fresh)} letters met no mark'
 def put(s,L,sc,shift={}):
-    P=s.place; sx=lambda b:shift.get(b,0); f=('mark',) if s.late!='pres' and s.sc not in INDIC else ('abvm','mark')
+    P=s.place; sx=lambda b:shift.get(b,0); f=('mark',) if s.late!='pres' and s.sc not in INDIC else ('abvm','mark') if not P.get('abvm') else ('abvm',)      # under 'mark' a shaper lets an invisible joiner part a letter from its mark, under 'abvm' alone it does not; joiner.py finds out what the source does
     if P.get('wide'): L.room(P['wide'],feats=f,scripts=sc)
     if P['own']: 
         B=defaultdict(dict)
         for i,k in enumerate(P['K']):
             for b,p in k.items(): B[b][f'{i:03d}']=(p[0]+sx(b),p[1])
-        L.markbase({m:(f'{i:03d}',p) for m,(i,p) in P['own'].items()},dict(B),feats=f,scripts=sc)
+        for w in [f]+[('abvm',)]*bool(P.get('abvm') and f==('mark',)): L.markbase({m:(f'{i:03d}',p) for m,(i,p) in P['own'].items()},dict(B),feats=w,scripts=sc)      # elsewhere 'mark' has to stay, or the shaper starts to guess
     if P['own2']: heap(P['own2'],P['K2'],(set(P['own2'])|{b for k in P['K2'] for b in k}) if P.get('filter') else None,L,scripts=sc)
     piles(P,L,scripts=sc)
 def heap(own,K,only,L,**k):
@@ -165,7 +165,7 @@ def guests(s):
         if n>=max(1,.5*len(B)): out.append(c)
     return tuple(out)
 def run(n,sc,out=print,extra=None):
-    s=load(n,sc); s.EX=guests(s) if extra is None else extra; s.extra=tuple(sorted({*s.extra,*s.EX})); R=random.Random(123); TE=[t for t in (s.rnd(R) for _ in range(10000)) if t]; W=s.words(); res=[]
+    s=load(n,sc); s.EX=guests(s) if extra is None else extra; s.extra=tuple(sorted({*s.extra,*s.EX})); R=random.Random(123); TE=[t for t in (s.rnd(R) for _ in range(10000)) if t]; W=s.words(); W=R.sample(W,20000) if len(W)>20000 else W; res=[]
     for nat,settle in ((False,False),(True,False),(True,True)):
         if nat and max(r[0] for r in res)>=.995*(1+bool(W)): break
         fit(s,natural=nat,settle=settle)

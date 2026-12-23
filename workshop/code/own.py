@@ -162,7 +162,7 @@ def lay(font,B,parts):
             if d.get('calls'): replay(L,d['calls'],f,tag,{nm[g]:P.dx.get(g,0) for g in P.seen})
             if len(L.L['GSUB'])==n0: g=next(iter(nm.values())); L.single({g:g},feats=(d['late'],),scripts=tag)
             if d.get('place'):
-                pl=d['place']; q=dict(filter=pl.get('filter')); q['own']={f(m):v for m,v in pl['own'].items() if f(m)}; q['own2']={f(m):v for m,v in pl['own2'].items() if f(m)}; q['K']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K']]; q['K2']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K2']]; q['sides']=[({f(m):v for m,v in o.items() if f(m)},[{f(b):p for b,p in k.items() if f(b)} for k in K],[f(m) for m in only if f(m)]) for o,K,only in pl.get('sides',())]
+                pl=d['place']; q=dict(filter=pl.get('filter'),abvm=pl.get('abvm')); q['own']={f(m):v for m,v in pl['own'].items() if f(m)}; q['own2']={f(m):v for m,v in pl['own2'].items() if f(m)}; q['K']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K']]; q['K2']=[{f(b):p for b,p in k.items() if f(b)} for k in pl['K2']]; q['sides']=[({f(m):v for m,v in o.items() if f(m)},[{f(b):p for b,p in k.items() if f(b)} for k in K],[f(m) for m in only if f(m)]) for o,K,only in pl.get('sides',())]
                 for m in [*d['var']['langs'].values(),*d['var']['opt'].values()]:      # a letter in another form carries its marks where the usual form does
                     for x,y in m.items():
                         if f(x) and f(y):

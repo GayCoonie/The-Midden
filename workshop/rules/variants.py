@@ -11,6 +11,7 @@ def pairs(s,T,base,ch):
         n+=1
         if len(a)!=len(b): odd+=1; continue
         for x,y in zip(a,b): P[x][y]+=1
+    pairs.seen=P
     if not n: return None
     m={a:c.most_common(1)[0][0] for a,c in P.items()}; m={a:b for a,b in m.items() if a!=b and a in s.ink and b in s.ink}; good=0
     for t in T:
@@ -22,7 +23,8 @@ def go(a):
     for l,tag in LT.items():
         r=pairs(s,T,base,(l,))
         if r and r[1]<.9:      # letters and figures that change by themselves; what else happens round them follows from the source's own gaps
-            few=[t for t in T if len(t.strip(J))==1]; r=pairs(s,few,base,(l,)); 
+            few=[t for t in T if len(t.strip(J))==1]; all_=pairs.seen; r=pairs(s,few,base,(l,)); had={g for q in base.values() for g in q}
+            if r: r[0].update({x:y for x,c in all_.items() for y in c if len(c)==1 and x!=y and y not in had and x in s.ink and y in s.ink})      # half and joined forms that this language always changes
         if r: say.append((l,len(r[0]),round(r[1],3),r[2])); r[0] and langs.__setitem__(tag,r[0])
     for f in FE:
         r=pairs(s,T,base,('und',{f:1}))

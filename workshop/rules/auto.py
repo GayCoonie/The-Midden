@@ -104,6 +104,7 @@ class Solver:
         for c in s.cs:      # a letter goes straight to the glyph it shows alone, if its first glyph is never seen
             r=s.S.v(chr(c)); 
             if len(r)==1 and r[0]!=s.cm[c] and r[0] not in taken: s.CM[c]=r[0]; taken.add(r[0])
+        s.CM.update({c:g for c,g in getattr(S,'first',{}).items() if c in s.cs})
         C=s.K['main'] if len(s.K['main'])>9 else s.K['C']
         if sc not in JOIN and sc not in PLAIN and len(C)>4:
             R=random.Random(5); XY=[(R.choice(C),R.choice(C)) for _ in range(40)]; H=[]; ALL=[(a,b) for a in C for b in C]; ALL=ALL if len(ALL)<1500 else R.sample(ALL,1500)
@@ -164,6 +165,19 @@ class Solver:
             if s.K['H'] and R.random()<.3: x+=R.choice(s.K['H'])+R.choice(C)
             for q,p in ((med,.3),(vow,.7),(ton,.3),(rest,.15)):
                 if q and R.random()<p: x+=R.choice(q)
+        return x
+    def everyday(s,R):
+        """a syllable of signs that the script's real words use often, in every combination: ra before it or not, one letter or two, a vowel sign, an end sign"""
+        if not hasattr(s,'daily'):
+            n=Counter(c for w in s.words() for c in w); top=max(n.values(),default=0); use=[c for c in n if n[c]>=max(3,top/1500) and ord(c) in s.cs]; nm=lambda c: NAME.get(ord(c),''); H=[c for c in use if c in s.K['H']]
+            C=[c for c in use if c in s.K['C']]; V=[c for c in use if CAT[ord(c)][0]=='M' and 'VOWEL SIGN' in nm(c)]; E=[c for c in use if CAT[ord(c)][0]=='M' and re.search('ANUSVARA|CANDRABINDU|BINDI|TIPPI|VISARGA|SIGN ANUSVARAYA',nm(c))]; s.daily=C,H,V,E,[c for c in C if nm(c).endswith(' LETTER RA')]
+        C,H,V,E,ra=s.daily
+        if not C: return ''
+        x=R.choice(C)
+        if H and R.random()<.6: x+=R.choice(H)+R.choice(C)
+        if H and ra and R.random()<.35: x=ra[0]+H[0]+x
+        if V and R.random()<.8: x+=R.choice(V)
+        if E and R.random()<.45: x+=R.choice(E)
         return x
     def cluster(s,R):
         """a syllable or two"""
@@ -264,9 +278,20 @@ class Solver:
         s.info=f'pairs: one glyph {len(lig)}, lower form {nb}, half form {nh}'
         if s.sc in INDIC: 
             add('akhn','l',lig)
-            if nh>=nb: add('half','l',top(half)); add('blwf','l',top(blw)) if nb>.05*(nb+nh) else 0
+            if nh>=nb:
+                few={k:v for k,v in top(blw).items() if nb<=.05*(nb+nh) and blw[k][v]>9 and blw[k][v]>.8*sum(blw[k].values())}      # a lower form that only the letters without a joined pair show, like the ra under Devanagari tta: it must be there before the shaper looks for the place of a short i
+                add('rkrf','l',few); add('half','l',top(half)); add('blwf','l',top(blw)) if nb>.05*(nb+nh) else 0
             else: add('blwf','l',top(blw))
-        else: add('akhn','l',lig); add('blwf','l',top(blw)); add('half','l',{k:v for k,v in top(half).items()}) if nh>nb else 0
+        else:
+            add('akhn','l',lig); add('blwf','l',top(blw))
+            if nh>nb:      # where does a vowel sign go that is written before its letter: behind such a form, or before it? Behind it, if the shaper still sees the sign that joins the letters. Then the form has to come later
+                e=Counter()
+                for a,b in ((R.choice(C),R.choice(C)) for _ in range(300)):
+                    for m in K['M']:
+                        q=S.v(a+K['H'][0]+b+m); w=S.v(a+K['H'][0]+b)
+                        if len(q)==3==len(w)+1 and q[1] not in w: e['late']+=q[0]==w[0] and q[2]==w[1]
+                        if len(q)==3==len(w)+1 and q[0] not in w: e['early']+=q[1:]==w
+                s.info+=f' vowel sign behind a half form {e["late"]}, before it {e["early"]}'; add(s.late if e['late']>e['early'] else 'half','l',top(half))
     def build(s,pos=None,upto=None):
         n=bare(s.t); L=Layout(n); sc=s.tag
         for q in n['cmap'].tables:
@@ -294,7 +319,9 @@ class Solver:
     def words(s):
         global WORDS
         try: WORDS
-        except NameError: WORDS=json.load(open('/home/claude/w/rules/words.json'))
+        except NameError:
+            WORDS=json.load(open('/home/claude/w/rules/words.json'))
+            for k,v in (json.load(open(os.environ['MORE'])) if os.environ.get('MORE') else {}).items(): WORDS[k]=sorted({*WORDS.get(k,()),*v})      # words of spelling dictionaries, see dicts.py
         return [w for w in WORDS.get(s.sc,[]) if all(ord(c) in s.cm for c in w)]
     def nr(s): return sum(len(r[0]) if isinstance(r,tuple) else len(r) for r in s.layers)
     def look(s,T):
@@ -324,7 +351,7 @@ class Solver:
         if s.late=='pres' and s.sc in INDIC: T=list(dict.fromkeys(q for t in T for q in s.cut(t)))
         s.front=None; s.pre=forward(s) if s.sc=='Soyo' else []
         if s.sc in KINS: kin(s)
-        if s.sc in STACKS and (s.sc not in KINS or s.sc=='Newa'):      # a list of whole stacks comes first; it depends on where the shaper puts the letters, so there is one for every set of seeds
+        if s.sc in STACKS and (s.sc not in KINS or s.sc=='Newa') and not os.environ.get('NOLIST'):      # a list of whole stacks comes first; it depends on where the shaper puts the letters, so there is one for every set of seeds
             import table; key=(s.late,repr(s.seeds)); s.fronts=getattr(s,'fronts',{}); s.front=s.fronts[key]=s.fronts.get(key) or table.front(s)
         s.layers=s.pre+([s.front] if s.front else []); f0=len(s.layers); best=None; low=s.low|s.subs; plan=[low,s.high] if s.skipping and len(low)>0 else [s.cons] if s.cons else []; tr=[(s.S.k(t),s.S.v(t)) for t in T]
         for it in range(rounds+1):
@@ -349,7 +376,11 @@ class Solver:
             s.layers.append(r)
         s.layers=s.layers[:best[3]]; return best
     def gsub(s,rounds=6,ntest=8000,budget=200):
-        T=s.texts(15000); s.look(T); RT=random.Random(77); TE=[t for t in (s.rnd(RT) for _ in range(ntest)) if t]; s.TP=[s.plain(RT) for _ in range(ntest)]; W=s.words(); T+=W[1::2]; W=W[::2]; s.hist=[]; s.seed(); full=s.seeds; R8=random.Random(8)
+        import hands
+        if (s.name,s.sc) not in hands.SETS: return s.learned(rounds,ntest,budget)
+        S=s.S; h=hands.Hand(S,s.name,s.sc); s.S=hands.Undone(S,h); s.learned(rounds,ntest,budget); s.S=S; s.layers=s.layers+[h.close()]; s.hand=1; s.N=s.build(); s.bad=[],[]; return s
+    def learned(s,rounds,ntest,budget):
+        T=s.texts(15000); s.look(T); RT=random.Random(77); TE=[t for t in (s.rnd(RT) for _ in range(ntest)) if t]; s.TP=[s.plain(RT) for _ in range(ntest)]; W=s.words(); W=random.Random(3).sample(W,16000) if len(W)>16000 else W; T+=W[1::2]; W=W[::2]; T+=list({t for t in (s.everyday(s.R) for _ in range(20000)) if t}) if s.K['H'] and W else []; s.hist=[]; s.seed(); full=s.seeds; R8=random.Random(8)
         jumps=any(f in('rphf','pref') for f,_,_ in full); low={y for f,k,m in full if f in('blwf','pstf') and s.sc in INDIC for y in m.values()}
         F0=R8.sample(T,min(len(T),11000)); t1,p1,w1=s.TP,TE,W; res=[]
         def way(nm,sd,z,split,out,TT,rounds):
@@ -412,7 +443,7 @@ def save(s):
         except Exception as e: s.log('the earlier run cannot be compared',repr(e)[:200]); a,b=(1,),(0,)
         s.log('new',a,'earlier',b)
         if b[0]>=a[0]: s.log('kept the earlier run'); return
-    book.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons),SOLD+f'{s.name}_{s.sc}.json')
+    book.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons,hand=getattr(s,'hand',0)),SOLD+f'{s.name}_{s.sc}.json')
 if __name__=='__main__':
     for a in sys.argv[1:]:
         n,sc=a.split(':'); s=Solver(n,sc).gsub(budget=int(os.environ.get('BUDGET','200'))); show(s); save(s)

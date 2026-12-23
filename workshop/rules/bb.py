@@ -15,7 +15,16 @@ class Shaper:
         b.guess_segment_properties(); hb.shape(s.f,b,feat or {}); return [(i.codepoint,i.cluster,round(p.x_advance*s.k),round(p.x_offset*s.k),round(p.y_offset*s.k)) for i,p in zip(b.glyph_infos,b.glyph_positions)]
     def ids(s,t,feat=None,**k): return tuple(g[0] for g in s(t,feat,**k))
 def source(name):
-    p=O+f'sub/{name}.ttf'; d=open(p,'rb').read(); t=TTFont(p); return Shaper(d,t.getGlyphOrder()),t
+    p=O+f'sub/{name}.ttf'; d=open(p,'rb').read(); t=TTFont(p); s=Shaper(d,t.getGlyphOrder())
+    if name=='liv':      # this font keeps two sets of Devanagari letters and changes from one to the other so late that a shaper misjudges some of them, and ट्र comes apart. In this copy every letter starts as the glyph that it is when it stands alone
+        cm=t.getBestCmap(); new={}
+        for c in[*range(0x900,0x951),*range(0x955,0x964),*range(0x970,0x980)]:
+            r=[g for g in s.ids(chr(c)) if g!=t.getGlyphID(cm[0x25cc])] if c in cm else ()
+            if len(r)==1 and r[0]!=t.getGlyphID(cm[c]): new[c]=s.o[r[0]]
+        for q in t['cmap'].tables:
+            if q.isUnicode() and q.format!=14: q.cmap.update({c:g for c,g in new.items() if c in q.cmap})
+        s=Shaper(data(t),s.o); s.first=new      # the fonts of our own have to start with the same glyphs
+    return s,t
 def bare(t):
     """the font without any layout table"""
     b=io.BytesIO(); t.save(b); b.seek(0); n=TTFont(b)

@@ -1,7 +1,7 @@
 """release.py OUT - packs the downloads of a release from the repository it is run in: one zip for each family and its first font on its own, the page for offline use, the page in one file, and their checksums.
 The same repository always gives the same names and contents. Every zip carries the licences, because the fonts have to travel with them."""
 import hashlib,os,shutil,sys,zipfile
-LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/PROVENANCE.md']
+LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/PROVENANCE.md','docs/KNOWN-BUGS.md']
 FONTS='''{0}, version 1.200
 
 Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scripts, symbols and emoji.
@@ -16,7 +16,7 @@ Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scrip
 {0}-Color     six palettes, drawn with gradients
 {0}-ColorFlat the same without gradients, for Macs, iPhones and iPads
 
-The manual shows everything the font can do.
+The manual shows everything the font can do. docs/KNOWN-BUGS.md lists what is still wrong.
 You owe nobody a credit for what you make with it. LICENSING.md has the terms for passing on the font files.
 
 Play with it: https://gaycoonie.github.io/The-Midden/
@@ -25,6 +25,7 @@ Everything else: https://github.com/GayCoonie/The-Midden
 PAGE='''The Midden, for use without a connection
 
 Open index.html in a browser. The fonts folder has to stay beside it.
+docs/KNOWN-BUGS.md lists what is still wrong in the fonts.
 
 Online: https://gaycoonie.github.io/The-Midden/
 Everything else: https://github.com/GayCoonie/The-Midden

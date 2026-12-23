@@ -56,6 +56,8 @@ The whole branch `main` is about 1 GB. `git clone --depth 1 --single-branch http
 
 - 894 characters follow the 16-pixel drawings of GNU Unifont, because no other free drawing of them turned up. 360 seals are pieced together from other seals.
 - This is version 1.200. The letters look the same as in 1.100. New are the rules that join and stack them, the places of accents, and the widths of letters outside Latin, Greek and Cyrillic, because the old ones came from OFL fonts. In a few scripts some rare combinations now look different. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
+- [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong. The main ones are joined letters in Sinhala, some vowel signs in Tibetan, and signs in Telugu. We are working on them.
+- The Duployan shorthand is the one script that is under the OFL alone. Its two files still hold rules from Noto Sans Duployan.
 - Nobody who reads these scripts has proofread them yet. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.
 - To build the fonts again, see [BUILD.md](docs/BUILD.md).
 

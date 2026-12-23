@@ -14,10 +14,12 @@ def unpack(d):
 def gn(c):
     ch=chr(c) if isinstance(c,int) else c; c=ord(ch)
     return ch if ch.isascii() and ch.isalpha() else ('space' if c==32 else ('uni%04X'%c if c<0x10000 else 'u%05X'%c))
+MONO={'W':506,'R':622}      # the width of a letter whose name says it is monospace
+TUCK=80
 def load_ext(F):
     """skeletons from open fonts for the rare letters nobody has drawn yet, brought to this face's proportions"""
     from fontTools.ttLib import TTFont
-    kx,ky,sb=(.68,.935,6) if F.st=='W' else (.82,.97,22); n=0
+    kx,ky,side=(.68,.935,60) if F.st=='W' else (.82,.97,84); n=0
     for name in ('lgcx','lgcy','lgcz'):
         try: t=TTFont(O+f'sub/{name}.ttf',lazy=True)
         except Exception: continue
@@ -37,10 +39,16 @@ def load_ext(F):
                 else: f=lambda x,y:((x-cx)*kx*1.05+F.mc,y*ky); cls='mid'
                 g2=Gl(0,T(ss,f),.62 if F.st=='W' else .55,src='skelmark'); g2.anc={'mark':(0,F.xh if cls=='dtop' else 0),'cls':cls} if cls[0]=='d' else {'mark':(F.mc,F.xh if cls=='top' else (0 if cls=='bot' else F.xh/2)),'cls':cls,'mtop':(F.mc,F.xh+F.mh),'mbot':(F.mc,-F.mh)}
             else:
-                g2=Gl(int(adv*kx+2*sb),T(ss,lambda x,y:(x*kx+sb,y*ky)),1.0,src='skel')
+                X=[x for q in ss for x,_,_ in q.p]      # as wide as what is drawn, plus the same margin on both sides; the width in the source font plays no part
+                if not X: continue
+                l,r=min(X),max(X); m=[x for q in ss for x,y,_ in q.p if -40<=y*ky<=F.xh+40]
+                if CAT[c]=='Ll' and m and 'MONOSPACE' not in NAME[c]: l,r=min(l+TUCK/kx,min(m)),max(r-TUCK/kx,max(m))      # the loop or tail of a small letter may reach over its neighbour, as in f and j
+                w=(r-l)*kx; a=int(w+2*side)
+                if 'MONOSPACE' in NAME[c]: a=int(max(MONO[F.st],w+side))       # these letters exist to be equally wide
+                dx=(a-w)/2-l*kx; g2=Gl(a,T(ss,lambda x,y:(x*kx+dx,y*ky)),1.0,src='skel')
             F.cache[c]=g2; n+=1
     # Fairfax HD letters: one fixed width per letter there, proportional here
-    sk=read_skb(O+'sk_xfLet.skb'); kx=.74 if F.st=='W' else .95; ky=1.0 if F.st=='W' else 1.02; sb=54 if F.st=='W' else 84
+    sk=read_skb(O+'sk_xfLet.skb'); kx=.74 if F.st=='W' else .95; ky=1.0 if F.st=='W' else 1.02; sb=side
     for c,d in sk.items():
         if F.glyph(c) is not None and F.cache[c].src!='skel': continue
         adv,ss=unpack(d); X=[x for q in ss for x,_,_ in q.p]; Y=[y for q in ss for _,y,_ in q.p]

@@ -26,7 +26,7 @@ def core(st,B,D,M,keep=None):
 if __name__=='__main__':
     st=sys.argv[1]; D=pickle.load(open(O+f'{st}_lgc.pkl','rb')); M=pickle.load(open(O+f'lgc_{st}.pkl','rb')); B=Builder(); B.add('.notdef',None,600); core(st,B,D,M)
     for n,r in MARKREC[st].items(): B.add(n,run(st,[pack(1,parse(r),0,fine=1)],'H=40 ROUGH=0.6 SLIT=0' if st=='W' else 'H=60 HMIN=6 GAPMIN=9 NMAX=1 ROUGH=0.6','/tmp/vk'+st)[1],0)
-    fam=FAM[st]+' Variable'; f=B.font(fam,names=names(st,1),xh=500 if st=='W' else 520); addOpenTypeFeaturesFromString(f,open(O+f'{st}.fea').read())
+    fam=FAM[st]+' Variable'; f=B.font(fam,names=names(st,1,whole=True),xh=500 if st=='W' else 520); addOpenTypeFeaturesFromString(f,open(O+f'{st}.fea').read())
     tag,label,inst=AX[st]; nt=f['name']; nid=max([x.nameID for x in nt.names if x.nameID>=256] or [255])
     fv=newTable('fvar'); a=Axis(); a.axisTag=tag; a.minValue,a.defaultValue,a.maxValue=0,0,100; nid+=1; nt.setName(label,nid,3,1,0x409); a.axisNameID=nid; fv.axes=[a]; fv.instances=[]
     for n,v in inst:

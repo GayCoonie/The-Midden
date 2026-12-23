@@ -37,7 +37,14 @@ FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:' Old',3:' Han A',4:' Han B',5:'
 VER='1.100'
 COPY={'W':'Copyright 2026 The Wodewose Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.','R':'Copyright 2026 The Ringmend Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.'}
 DESC={'W':'A brush blackletter for all of Unicode 18: wide nib, torn edges, scribal habits. Middle English wodewose, wild man of the woods.','R':'A plush brush for all of Unicode 18: every stroke is a ringed raccoon tail, and the eye closes the gaps.'}
-def names(st,v): return {0:COPY[st],8:'Coonie',9:'Coonie, drawn by program with Claude',10:DESC[st],13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. The licence is available with a FAQ at https://openfontlicense.org',14:'https://openfontlicense.org'}
+NOTE="Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there."      # Coonie's wording
+WHOLE=(3,4,5)      # the volumes that hold nothing of an OFL font but shapes seen in pictures: they, the variable and the colour fonts carry the whole choice of licences
+def names(st,v,whole=None):
+    n={0:COPY[st],8:'Coonie',9:'Coonie, drawn by program with Claude',10:DESC[st],13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. The licence is available with a FAQ at https://openfontlicense.org',14:'https://openfontlicense.org'}
+    if v in WHOLE if whole is None else whole:
+        n[0]=f'Copyright 2026 The {FAM[st]} Project Authors (Coonie). PROVENANCE.md names the sources of the shapes.'
+        n[13]='Licensed under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at your choice. '+('' if v==4 and not whole else NOTE); n[13]=n[13].strip(); n[14]='https://github.com/GayCoonie/The-Midden/blob/main/LICENSING.md'
+    return n
 def oub(st,name): return read_oub(O+f'{st}_{name}.oub')
 MARKREC={'R':{'eyes.mk':"[p]o -86,92,84 86,92,84; [x]o -86,92,59 86,92,59; [p]o -70,82,35 102,82,35; [x]o -60,96,11 112,96,11",'ears.mk':"[f p]~-250,-34! -286,110 -230,212 -128,140 -84,6!; [f p]~250,-34! 286,110 230,212 128,140 84,6!; [x]~-214,50,20 -222,120,24 -166,92,17; [x]~214,50,20 222,120,24 166,92,17",'dead.mk':"[p w.42]-146,34 -38,142; [p w.42]-146,142 -38,34; [p w.42]38,34 146,142; [p w.42]38,142 146,34"},
  'W':{'eyes.mk':"[f p]-196,116! -112,30! -24,74! -66,140!; [f p]196,116! 112,30! 24,74! 66,140!; [x]o -106,88,27 106,88,27; [p]o -102,84,11 110,84,11"}}

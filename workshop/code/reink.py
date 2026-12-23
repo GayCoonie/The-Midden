@@ -41,7 +41,7 @@ if __name__=='__main__':
         if not ch and set(old)==set(now[s]): continue
         J+=[(st,s,ch) for st in 'WR']; print(s,CLASS[s],'changed',len(ch),'of',len(now[s]),flush=True)
     J.sort(key=lambda j:-len(j[2])*{'HAN':1,'SEA':1}.get(CLASS[j[1]],1.6)); done={}
-    with Pool(2) as p:
+    with Pool(4) as p:
         for st,s,c,n,t in p.imap_unordered(job,J,chunksize=1):
             print(f'{st} {s}: {c} inked, {n} in the file, {t} s',flush=True); done.setdefault(s,set()).add(st)
             if done[s]=={'W','R'}: pickle.dump(now[s],open(M+s+'.md5','wb'))

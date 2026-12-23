@@ -11,6 +11,7 @@ from ttf import *; from ucd import *; from skb import *; from lgcfont import gn;
 from assemble import FAM,names,O,OUT,MARKREC,SETNAME
 from store import cmap
 from graft import graft,multiple,markbase
+from spacing import widths
 def hx(s,a=1.0): s=s.lstrip('#'); return tuple(int(s[i:i+2],16)/255 for i in(0,2,4))+(a,)
 RP=[('Trash panda',['F4E9D8','2A2230','5A4A66','4A3D55','7E6A8C','17121D','3A2F45','FFFFFF','120D17']),('Candy undeath',['FFE3F6','FF4FA3','C9184A','9B5DE5','5A189A','00C2A8','00696B','FFFFFF','2B0A3D']),('Dumpster slime',['E9FFB0','5BBA2F','1E6B2E','A3E635','4D7C0F','0F7A4A','06281A','FFFFFF','06281A']),('Moon party',['B8F2FF','3A0CA3','10002B','4361EE','240046','F72585','7209B7','FFFFFF','10002B']),('Pride',['FFFFFF','E40303','FF8C00','E0B400','008026','24408E','732982','FFFFFF','1A1A1A']),('Campfire',['FFE8C2','D00000','6A040F','F48C06','9D0208','FFBA08','DC2F02','FFFFFF','370617'])]
 WP=[('Iron gall',['D9BE94','2B1A10','6B4326','B3261E','FFFFFF','1B100A']),('Rubric',['F2C6B0','7E1511','D23B2A','1F3A93','FFFFFF','3A0907']),('Moss',['CFE3B4','16301C','4F7A3A','C2571A','F4FFE0','0E1F12']),('Gilt',['7A4A00','FFE08A','B8860B','B3261E','FFF6D6','3B2300']),('Moonwood',['1E3A5F','F1F5FF','8FB3E8','FF5D8F','FFF9C4','0B1626']),('Bog body',['C9B79C','8A5A34','2E1A12','6E9A0E','EDE3C8','1C100B'])]
@@ -102,11 +103,12 @@ if __name__=='__main__':
         if len(q.x): art[n]=q
     cm=cmap('NotoEmoji'); inv={g:c for c,g in cm.items()}
     import where as _wh; WT,_=_wh.table()
+    pics={}      # code point -> (store, outline); they go in once all of them are known, because a set of tiles shares one width
     for store,key in (('emojiax',lambda k:inv.get(k)),('xcompax',lambda k:k),('xgwax',lambda k:k)):
         for k,g in read_oub(O+f'{st}_{store}.oub'):
             c=key(k)
-            if c is None or c in B.cm or WT.get(c,('',))[0]=='xgeo' or not len(g.x) or CAT[c] in('Mn','Me','Cn') or gn(c) in B.raw: continue
-            B.add(gn(c),g,g.adv,(c,)); art[gn(c)]=g
+            if c is None or c in pics or c in B.cm or WT.get(c,('',))[0]=='xgeo' or not len(g.x) or CAT[c] in('Mn','Me','Cn') or gn(c) in B.raw: continue
+            pics[c]=({'emojiax':'NotoEmoji','xcompax':'xcomp','xgwax':'xgw'}[store],g)
     # every other character with the Emoji property, re-inked with its ring-closing deltas
     import struct
     from store import skb
@@ -116,10 +118,14 @@ if __name__=='__main__':
         if l and l.split(';')[1].strip() in('Emoji','Extended_Pictographic'): r=l.split(';')[0].strip().split('..'); em|=set(range(int(r[0],16),int(r[-1],16)+1))
     em|=set(range(0x2600,0x27c0))|set(range(0x1f000,0x1f100))|set(range(0x1f300,0x1fb00)); rec=[]
     for c in sorted(em):
-        if c in WT and c not in B.cm and gn(c) not in B.raw and WT[c][0] not in('core','proc'): d=skb(WT[c][0])[WT[c][1]]; rec.append(struct.pack('<I',c)+d[4:])
+        if c in WT and c not in pics and c not in B.cm and gn(c) not in B.raw and WT[c][0] not in('core','proc'): d=skb(WT[c][0])[WT[c][1]]; rec.append(struct.pack('<I',c)+d[4:])
     PRM=dict(l.strip().split('=',1) for l in open('params.sh') if '=' in l and l[0]!='#'); write_skb('/tmp/em%s.skb'%st,rec); import subprocess; subprocess.run(['./brush',st,'/tmp/em%s.skb'%st,'/tmp/em%s.oub'%st]+PRM['SYM'+st].strip('"').split(),check=True)
     for c,g in read_oub('/tmp/em%s.oub'%st):
-        if len(g.x): B.add(gn(c),g,g.adv,(c,)); art[gn(c)]=g
+        if len(g.x): pics[c]=(WT[c][0],g)
+    own=widths(st,[(c,s,g) for c,(s,g) in pics.items()])
+    for c,(s,g) in pics.items():
+        if c in own: g.adv,dx=own[c]; g.x=(g.x+dx).astype(np.int16)
+        B.add(gn(c),g,g.adv,(c,)); art[gn(c)]=g
     print(st,'more pictographs',len(rec))
     B.add('uni200D',None,0,(0x200d,)); B.add('uniFE0F',None,0,(0xfe0f,))
     for n,r in MARKREC[st].items():
@@ -158,7 +164,7 @@ if __name__=='__main__':
             else: B.add(n+'.0',take(o,big),o.adv); L.append(lay(grad(1,2),n+'.0')); F.append((n+'.0',1))
             if sm: B.add(n+'.1',take(o,sm),o.adv); L.append(lay(solid(3),n+'.1')); F.append((n+'.1',3))
         V1[n]={'Format':1,'Layers':L}; V0[n]=F; full+=1
-    fam=FAM[st]+(' Color Flat' if FLAT else ' Color'); f=B.font(fam,names=names(st,1),xh=500 if st=='W' else 520); addOpenTypeFeaturesFromString(f,open(O+f'{st}.fea').read()); nt=f['name']
+    fam=FAM[st]+(' Color Flat' if FLAT else ' Color'); f=B.font(fam,names=names(st,1,whole=True),xh=500 if st=='W' else 520); addOpenTypeFeaturesFromString(f,open(O+f'{st}.fea').read()); nt=f['name']
     gid={g:i for i,g in enumerate(B.order)}; gd=f['GDEF'].table.GlyphClassDef.classDefs; tgt=[n for n in base if B.box.get(n) and gd.get(n)!=3 and n!='.notdef' and not n.endswith('.mk')]; tgt.sort(key=gid.get); nid=max(x.nameID for x in nt.names); gs=[];gp=[]
     sp=[(int(round((B.box[n][0]+B.box[n][2])/2/12)*12),int(round(B.box[n][3]/12)*12)+14) for n in tgt]; tg=[gid[n] for n in tgt]
     for mk,(tag,label) in SETNAME[st].items():

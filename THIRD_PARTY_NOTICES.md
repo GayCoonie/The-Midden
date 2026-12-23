@@ -1,6 +1,6 @@
 # Third-party notices
 
-Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nothing here is relicensed by [LICENSING.md](LICENSING.md).
+Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nobody else's font is relicensed by [LICENSING.md](LICENSING.md). It explains how shapes that came from pictures of these fonts are offered, and on what understanding.
 
 ## In the fonts
 

@@ -22,6 +22,12 @@ The counts are for Wodewose. In Ringmend, 215 of the characters that this table 
 
 The licence texts are in the `licences` folder. The Aegyptus fonts changed their licence after the version used here. The Debian package records the terms that version was published under, and its copyright file is in the folder too.
 
+## How the shapes were read
+
+For Noto, Kaiyuan Small Seal, New Gardiner, Fairfax HD, Aegyptus, the SIL fonts and Bravura, a program drew every sign as a picture made of pixels and found the middle lines of the strokes there. GNU Unifont stores its signs as pictures of 16 pixels, and those were read directly. GlyphWiki gives strokes, so nothing had to be found.
+
+About 900 signs with thin or tiny details came out wrong that way. Those were painted whole: the brush got the stored outline of the source font as an area to fill, and drew its own edge around it. They are in the `Regular`, `Old`, `Color` and `ColorFlat` files. None are in the Han files.
+
 ## Made here
 
 | What | Characters |
@@ -53,5 +59,6 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 
 - Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
 - The two Han B files hold nothing but GlyphWiki's Han, so that choice covers them as whole files.
-- The other 16 font files are under the SIL Open Font License 1.1 as files, because they contain outlines traced from fonts under that licence.
+- It covers the Han A and Han C files as whole files too. Some of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
+- The other 12 font files are under the SIL Open Font License 1.1 as files. `Regular`, `Old` and `Signs` contain shaping rules from fonts under that licence, and `Color`, `ColorFlat` and `Variable` contain widths from them.
 - LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.

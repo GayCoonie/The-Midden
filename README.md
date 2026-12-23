@@ -1,6 +1,6 @@
 # The Midden, with Wodewose and Ringmend
 
-**Licensing:** Everything original here is **OFL-1.1 OR CC-BY-4.0 OR (Expat/MIT OR Apache-2.0)**, at your choice. Many glyphs began as other people's open drawings, and those keep their own terms. So two of the 18 font files carry the whole choice, and the other 16 are under the [OFL](LICENSES/OFL-1.1.txt) as files. [LICENSING.md](LICENSING.md) says what falls where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names everyone.
+**Licensing:** Everything original here is **OFL-1.1 OR CC-BY-4.0 OR (Expat/MIT OR Apache-2.0)**, at your choice. The six Han font files carry the whole choice too. The other 12 are under the [OFL](LICENSES/OFL-1.1.txt) as files, because they hold rules or measurements from other people's OFL fonts. [LICENSING.md](LICENSING.md) says what falls where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names everyone.
 
 Two typefaces, each with all 172,636 graphic characters of Unicode 18, and a page for playing with them.
 
@@ -63,6 +63,10 @@ The whole branch `main` is about 900 MB. `git clone --depth 1 --single-branch ht
 Original drawings, letters, code, page, books and pictures: `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, Copyright (c) 2026 Adam / Coonie, to the extent rights are held. No font name is reserved. When you use the fonts to make something, you owe nobody a credit.
 
 The drawings underneath come from GlyphWiki, the Noto fonts, Kaiyuan Small Seal, New Gardiner, Aegyptus by George Douros, GNU Unifont, Fairfax HD by Kreative Korp, SIL and Bravura by Steinberg. [PROVENANCE.md](docs/PROVENANCE.md) says who drew what.
+
+> Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there.
+
+That note is about the characters marked in [licence-by-range.csv](docs/licence-by-range.csv). [LICENSING.md](LICENSING.md#shapes-that-came-from-ofl-fonts) says more.
 
 ## AI authorship and rights
 

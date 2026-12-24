@@ -252,7 +252,7 @@ All 20 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), whic
 
 ## Rebuilding
 
-For version 1.300 I built all 20 files a second time with the program and rules that are in this repository, and they came out the same, byte for byte. So did the web slices. Then I started once more in an empty folder, with my own working folder out of reach: only `workshop` from this repository and the packs with the pen paths from the branch `archive`. Every character was inked anew, and all 102 stores of ink were the same as before. That run found a gap in BUILD.md, which did not say that the letters drawn by hand have to be made again after unpacking the archive. With that step added, all 20 fonts and all 58 web files were the same again.
+For version 1.300 I built all 20 files a second time with the program and rules that are in this repository, and they came out the same, byte for byte. So did the web slices. Then I started once more in an empty folder, with my own working folder out of reach: only `workshop` from this repository and the packs with the pen paths from the branch `archive`. Every character was inked anew, and all 102 stores of ink were the same as before. That run found two faults. BUILD.md did not say that the letters drawn by hand have to be made again after unpacking the archive, and `webfonts.py` stopped when the folder for temporary files was on another disk. With both mended, all 20 fonts and all 58 web files were the same again.
 
 For version 1.100 I unpacked the archives from the Workshop folder in a place where my own working folder was out of reach, and built the fonts again in two ways.
 

@@ -1,5 +1,5 @@
 """webfonts.py - cuts both families into WOFF2 slices a page can load as it needs them, and writes the stylesheet that ties each family back together."""
-import os,re,sys,subprocess,json,time
+import os,re,sys,subprocess,json,time,shutil
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from ucd import *
@@ -10,7 +10,7 @@ JOIN={0x200c,0x200d,0x25cc,0x34f,0x202f,0xfe00}      # and so do the joiners and
 def cm(p): return set(TTFont(D+p,lazy=True).getBestCmap())
 def cut(src,cps,dst):
     face=hb.Face(hb.Blob.from_file_path(D+src)); i=hb.SubsetInput(); i.keep_everything(); u=i.unicode_set; u.clear(); u.update(cps); i.glyph_set.clear(); i.flags=hb.SubsetFlags.NOTDEF_OUTLINE; f=hb.subset(face,i); open(TMP+dst+'.ttf','wb').write(f.blob.data)
-    subprocess.run(['woff2_compress',TMP+dst+'.ttf'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); os.replace(TMP+dst+'.woff2',OUT+dst+'.woff2'); a=os.path.getsize(TMP+dst+'.ttf'); os.remove(TMP+dst+'.ttf'); return a,os.path.getsize(OUT+dst+'.woff2')
+    subprocess.run(['woff2_compress',TMP+dst+'.ttf'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); shutil.move(TMP+dst+'.woff2',OUT+dst+'.woff2'); a=os.path.getsize(TMP+dst+'.ttf'); os.remove(TMP+dst+'.ttf'); return a,os.path.getsize(OUT+dst+'.woff2')
 def rng(cps):
     cps=sorted(cps); R=[]
     for c in cps:

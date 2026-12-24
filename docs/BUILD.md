@@ -2,6 +2,8 @@
 
 These are the steps in order, for a person or an agent who wants to change something. The branch `archive` has the pen paths of all 172,636 characters, so for most changes you can start at step 4.
 
+Steps 1 to 8 tell how the fonts were built up to version 1.320, with one brush and one tail over the same paths. Version 1.500 has [three hands](#three-hands) and [private-use characters](#private-use-characters) on top of that. Read those two sections first if you want to build it.
+
 ## What you need
 
 - Linux with gcc, Python 3.13 and about 10 GB of disk
@@ -20,10 +22,38 @@ I used fontTools 4.69.1, uharfbuzz 0.57.0, babel 2.19.0, gcc 13.3.0 and Chromium
 | src | the source fonts and drawings |
 | out | pen paths (`sk_*.skb`), inked outlines (`W_*.oub`, `R_*.oub`), feature code and logs |
 | rules | the shaping rules, and the programs that found them |
-| duployan | everything for the two Duployan files |
+| duployan | everything for the three Duployan files |
+| hands | what Wodewose and Wuduwasa have of their own |
+| pua | the private-use characters, and the programs that give a hand its habits |
 | fonts | the finished font files |
 | page | the playground |
 | docs | the books, and `docs/src` with the scripts that print them |
+
+## Three hands
+
+Each font has a workspace of its own, and all of them start from the same pen paths. Do step 1 and step 2, then run the first half of step 4 up to `upright.py`, so that `/home/claude/w/out` has every path. After that:
+
+```
+cd /home/claude/w/pua/newlines && python3 apply.py                       # letters that readers had misread, written anew
+cd /home/claude/w/hands
+bash make.sh blackletter /home/claude/goth
+bash make.sh insular /home/claude/ins
+bash make.sh ringmend /home/claude/ringw
+cp /home/claude/w/out/sk_*.skb /home/claude/ringw/out/                    # and out/sub, for each of the three
+cd /home/claude/w/pua
+python3 habit.py goth /home/claude/goth
+python3 habit.py insular /home/claude/ins
+```
+
+Then, in the folder `code` of each workspace: `reink.py`, for Wodewose and Wuduwasa `turnpen.py FOLDER liv his` from `workshop/pua` and `reink.py` once more, `procink.py`, `egbase.py`, `where.py`, `../rules/words.py`, `../rules/seenw.py`, `lgcfont.py`, `feat.py`, `assemble.py` with 1 to 6, `vf.py`, `color.py` and `color.py W flat`, as in steps 4 and 5. Wodewose and Wuduwasa both use the style `W`, Ringmend uses `R`. A family takes about an hour on four cores, most of it for the Chinese characters.
+
+I built the workspaces step by step over a day and kept what had not changed, so this list was put together afterwards. Nobody has followed it from an empty folder yet.
+
+## Private-use characters
+
+They come after all of that, because they borrow letters from the finished font. The [README in `workshop/pua`](../workshop/pua/README.md) names the programs, and `workshop/pua/build` has the commands. `private.py` puts them into `Regular`, `hanadd.py` adds everyday signs to the Han files, `sch.py`, `mfont.py` and `codefont.py` make `Scholar`, `Music` and the two code files, and `collect.py` puts the finished family into the folder `family` of its workspace, with one version number.
+
+The page, the books and the checks of steps 6 to 8 want all 42 files and `Music.json` together in `/home/claude/w/fonts`.
 
 ## 1. Unpack
 
@@ -148,13 +178,13 @@ python3 color.py W              # the color font, with gradients
 python3 color.py W flat         # the flat color font, for Safari, iPhones and Macs
 ```
 
-The two Duployan files are made with David Corbett's font program, which needs FontForge. The [README in `workshop/duployan`](../workshop/duployan/README.md) says how to get it. After volume 1, because the hyphen and the space come from there:
+The three Duployan files are made with David Corbett's font program, which needs FontForge. The [README in `workshop/duployan`](../workshop/duployan/README.md) says how to get it. After volume 1, because the hyphen and the space come from there:
 
 ```
 FF=/folder/with/fontforge.so PY=python3.12 bash ../duployan/run.sh
 ```
 
-If you change nothing about these two files, you can skip that and keep the ones that you have. Only `audit.py` and `fontcheck.py` want the pen paths that this step leaves.
+If you change nothing about these files, you can skip that and keep the ones that you have. Only `audit.py` and `fontcheck.py` want the pen paths that this step leaves.
 
 `bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`, and it only builds the Duployan files when `FF` is set. `own.py` puts the shaping rules from `rules` into the fonts and makes the letter widths, `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. All three run inside `assemble.py`. The [README in `workshop/rules`](../workshop/rules/README.md) explains how the rules were found.
 
@@ -162,7 +192,7 @@ If you change nothing about these two files, you can skip that and keep the ones
 
 ```
 python3 pagedata.py             # names, blocks, sources and sample texts
-python3 webfonts.py Wodewose && python3 webfonts.py Ringmend
+python3 webfonts.py Wodewose && python3 webfonts.py Wuduwasa && python3 webfonts.py Ringmend
 python3 build_page.py           # page/index.html
 python3 pocket.py               # page/pocket.html, everything in one file
 python3 build_artifact.py       # the copy for claude.ai, in up/artifact
@@ -173,14 +203,14 @@ Edit the page in `page/src`, not in `page/index.html`. `webfonts.py` only cuts t
 ## 7. Print the books
 
 ```
-python3 charts.py Wodewose && python3 charts.py Ringmend
+python3 charts.py Wodewose && python3 charts.py Wuduwasa && python3 charts.py Ringmend
 cd ../docs/src
 python3 manuals.py && python3 specimens.py && python3 making.py && python3 mkdocs.py
-python3 chartbook.py Wodewose && python3 chartbook.py Ringmend
-pdftoppm -r 137 -png "../Wodewose specimen sheets.pdf" Wodewose-sheet      # the sheets as pictures; the same for Ringmend
+python3 chartbook.py Wodewose && python3 chartbook.py Wuduwasa && python3 chartbook.py Ringmend
+pdftoppm -r 137 -png "../Wodewose specimen sheets.pdf" Wodewose-sheet      # the sheets as pictures; the same for the other two
 ```
 
-`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. Since version 1.200 I have kept that page from the older PDF.
+`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. Since version 1.200 I have kept that page from the older PDF. For version 1.500 the whole book stays as it was. It tells how the fonts were made up to version 1.320.
 
 ## 8. Check
 
@@ -191,7 +221,7 @@ cd ../../code
 python3 audit.py                                   # every character present and inked
 python3 signcheck.py                               # signs that sit on a letter, Korean fillers, old Korean and vertical text
 python3 fontcheck.py Wodewose && python3 fontcheck.py Ringmend      # finished fonts against the pen paths
-python3 flatcheck.py W && python3 flatcheck.py R                    # the pieces of every color glyph against the plain glyph
+python3 flatcheck.py Wodewose && python3 flatcheck.py Wuduwasa && python3 flatcheck.py Ringmend      # the pieces of every color glyph against the plain glyph
 python3 ../rules/final.py W 1 && python3 ../rules/final.py W 2 && python3 ../rules/final.py W 6      # texts against the source fonts; the same for R
 python3 ../rules/audit_main.py W 1                                  # leftover widths and points of the source fonts; the same for 2, 6 and R
 python3 corecheck.py && python3 unicheck.py && python3 eastcheck.py && python3 hancheck.py     # drawings against other people's drawings
@@ -203,7 +233,7 @@ python3 kindtest.py && python3 savetest.py                          # gradient o
 
 ## 9. Put it online
 
-Copy the new files into this repository: `page/index.html`, `page/pocket.html`, the two stylesheets and `page/fonts` into `site`, the fonts into `fonts`, the books into `docs` and `specimens`. When something in `site` changes on `main`, the workflow in `.github/workflows/pages.yml` puts the page online again.
+Copy the new files into this repository: `page/index.html`, `page/pocket.html`, the three stylesheets and `page/fonts` into `site`, the fonts into `fonts`, the books into `docs` and `specimens`. When something in `site` changes on `main`, the workflow in `.github/workflows/pages.yml` puts the page online again.
 
 Last of all, write the checksums of these files again, from the top of the repository:
 

@@ -1,8 +1,8 @@
 # Coverage
 
-Both families cover all 172,636 graphic characters of Unicode 18.0. Graphic means the general categories L, M, N, P, S and Zs: letters, marks, numbers, punctuation, symbols and spaces.
+All three families cover the 172,636 graphic characters of Unicode 18.0, and [15,186 characters that are not in Unicode](#outside-unicode). Graphic means the general categories L, M, N, P, S and Zs: letters, marks, numbers, punctuation, symbols and spaces.
 
-The table counts them block by block, 345 blocks in all. The volume is the file that holds the characters, and it is the same for both families. The last column says where the pen path came from. Where it names several sources, the numbers are characters.
+The table counts them block by block, 345 blocks in all. The volume is the file that holds the characters, and it is the same for all three families. The last column says where the pen path came from. Where it names several sources, the numbers are characters.
 
 For single characters, see `coverage-by-character.csv`, which has a row for each one with its name, category, block and source, and with what its finished drawing was compared.
 
@@ -29,6 +29,152 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 23 characters are blank because Unicode defines them that way: 16 spaces, the blank braille pattern, the two blank hieroglyph signs U+13441 and U+13442, and the four Korean fillers U+115F, U+1160, U+3164 and U+FFA0, which hold the place of a letter that is not there. The ogham space is not among them, because in stone it is a stretch of stem line, and so it is here.
 
 Thirteen signs are drawn although Unicode files them under format characters and so leaves them out of the count: the Arabic signs that run under or around a number (U+0600 to U+0605, U+06DD, U+0890, U+0891 and U+08E2), the Syriac abbreviation mark U+070F and the Kaithi number signs U+110BD and U+110CD.
+
+## Outside Unicode
+
+Unicode leaves some numbers free for private use, and font makers have agreed on sets that go there. `Regular` has 15,170 characters of such sets, at the numbers where other fonts keep them, and 16 ornaments of its own. Some numbers are taken by several sets. The sets that lost that contest have files of their own.
+
+| Set | Starts at | Characters | File |
+| --- | --- | ---: | --- |
+| Tengwar | U+E000 | 116 | Regular |
+| Medieval Letters (MUFI) | U+E03F | 255 | Regular |
+| Cirth | U+E080 | 108 | Regular |
+| Kinya | U+E150 | 85 | Regular |
+| Ilianore | U+E1B0 | 32 | Regular |
+| Syai | U+E1D0 | 46 | Regular |
+| Verdurian | U+E200 | 105 | Regular |
+| aUI | U+E270 | 32 | Regular |
+| Xaini | U+E2D0 | 44 | Regular |
+| Mizarian | U+E300 | 51 | Regular |
+| Zirinka | U+E340 | 28 | Regular |
+| Sarkai | U+E360 | 21 | Regular |
+| Thelwik | U+E380 | 36 | Regular |
+| Olaetyan | U+E3B0 | 77 | Regular |
+| Biblos Compatibility | U+E404 | 23 | Regular |
+| Phonetic Extensions Appendix | U+E430 | 208 | Regular |
+| MUFI Compatibility-A | U+E500 | 29 | Regular |
+| Alphanumeric Supplement | U+E520 | 93 | Regular |
+| Telarasso | U+E580 | 20 | Regular |
+| Gargoyle | U+E5C0 | 32 | Regular |
+| Ophidian | U+E5E0 | 28 | Regular |
+| Seussian Latin Extensions | U+E630 | 20 | Regular |
+| Sylabitsa | U+E650 | 47 | Regular |
+| Ewellic | U+E684 | 68 | Regular |
+| Amlin | U+E6D0 | 25 | Regular |
+| Unifon Extended | U+E6F0 | 76 | Regular |
+| Unifon | U+E740 | 44 | Regular |
+| Solresol | U+E770 | 16 | Regular |
+| Visible Speech | U+E780 | 128 | Regular |
+| Monofon | U+E800 | 47 | Regular |
+| D’ni | U+E830 | 74 | Regular |
+| Aurebesh | U+E890 | 66 | Regular |
+| Tonal | U+E8E9 | 14 | Regular |
+| Glaitha-A | U+E900 | 122 | Regular |
+| Glaitha-B | U+E980 | 128 | Regular |
+| Latin Extended Appendix-A | U+EA01 | 207 | Regular |
+| MUFI Compatibility-B | U+EAD0 | 11 | Regular |
+| Orokin | U+EB00 | 47 | Regular |
+| Standard Galactic | U+EB40 | 29 | Regular |
+| Punctuation Appendix | U+EB60 | 64 | Regular |
+| MUFI Compatibility-C | U+EBA0 | 15 | Regular |
+| Runic Appendix | U+EBE0 | 8 | Regular |
+| Martin Hexadecimal Numerals | U+EBF0 | 16 | Regular |
+| Cylenian | U+EC00 | 43 | Regular |
+| Syrrin | U+EC30 | 51 | Regular |
+| Graflect | U+EC71 | 127 | Regular |
+| Whitaker Hexadecimal Numerals | U+ECF0 | 16 | Regular |
+| Deini | U+ED00 | 58 | Regular |
+| Niji | U+ED40 | 29 | Regular |
+| Iranic | U+ED80 | 35 | Regular |
+| Tassarunese | U+EDB0 | 33 | Regular |
+| Zese | U+EDE0 | 13 | Regular |
+| Grawlixes | U+EDF0 | 4 | Regular |
+| Alphabetic Presentation Forms Appendix-A | U+EE00 | 178 | Regular |
+| MUFI-CYFI Compatibility | U+EEC2 | 153 | Regular |
+| Latin Extended Appendix-B | U+F050 | 174 | Regular |
+| MUFI-SIL Compatibility | U+F101 | 129 | Regular |
+| CYFI Compatibility | U+F330 | 140 | Regular |
+| Cyrillic Extended Appendix | U+F3D0 | 47 | Regular |
+| Ath | U+F4C0 | 38 | Regular |
+| MUFI Compatibility-D | U+F4F7 | 9 | Regular |
+| Kodo Symbols | U+F500 | 80 | Regular |
+| Mathematical Symbols Appendix | U+F550 | 48 | Regular |
+| Geomantic Figures | U+F580 | 16 | Regular |
+| Various Symbols | U+F590 | 100 | Regular |
+| Geometric Shapes and Technical Symbols Appendix | U+F600 | 170 | Regular |
+| Kreative Compatibility | U+F70F | 125 | Regular |
+| Apple Compatibility | U+F800 | 60 | Regular |
+| Technical Symbols Appendix | U+F886 | 19 | Regular |
+| Aiha | U+F8A0 | 48 | Regular |
+| Klingon | U+F8D0 | 41 | Regular |
+| Standardized Variants | U+F0000 | 261 | Regular |
+| Private Use Variation Selectors | U+F0200 | 16 | Regular |
+| Control Pictures Appendix-A | U+F0300 | 391 | Regular |
+| Number Forms Appendix | U+F0600 | 549 | Regular |
+| Enclosed Alphanumerics Appendix | U+F0900 | 138 | Regular |
+| Partially Enclosed Alphanumerics | U+F0D00 | 256 | Regular |
+| Pikto | U+F0E70 | 899 | Regular |
+| Derani | U+F16B0 | 37 | Regular |
+| Braille Supplement | U+F16E0 | 20 | Regular |
+| Sitelen Pona | U+F1900 | 183 | Regular |
+| Shidinn | U+F1B00 | 291 | Regular |
+| Titi Pula | U+F1C40 | 44 | Regular |
+| Sitelen Pona Radicals | U+F1C80 | 29 | Regular |
+| Yapiri | U+F1CA0 | 45 | Regular |
+| Sadalian | U+F2000 | 1,650 | Regular |
+| Quikscript | U+F2680 | 46 | Regular |
+| HACM | U+F2700 | 207 | Regular |
+| Liparxe | U+F2800 | 48 | Regular |
+| Shaleian | U+F2830 | 48 | Regular |
+| Zbalermorna | U+F28A0 | 50 | Regular |
+| Combining Strokes | U+FA750 | 16 | Regular |
+| Domino Tiles Appendix | U+FC100 | 102 | Regular |
+| Polyhedral Dice | U+FC170 | 59 | Regular |
+| Hanafuda | U+FC1B0 | 64 | Regular |
+| Kabufuda | U+FC1F0 | 13 | Regular |
+| Playing Cards Appendix | U+FC200 | 214 | Regular |
+| Chess Symbols Appendix | U+FC2E0 | 147 | Regular |
+| Miscellaneous Game Symbols | U+FC400 | 194 | Regular |
+| Vexillological Symbols | U+FC840 | 84 | Regular |
+| Laundry Symbols | U+FC8A0 | 83 | Regular |
+| Safety Symbols | U+FC900 | 418 | Regular |
+| Maritime Signal Flags | U+FCB00 | 118 | Regular |
+| Weather Symbols | U+FD200 | 211 | Regular |
+| Block Elements Appendix | U+FDB00 | 111 | Regular |
+| Regional Flags | U+FDE00 | 384 | Regular |
+| GMail Emoji Compatibility | U+FE360 | 41 | Regular |
+| Pictographs Appendix | U+FF000 | 226 | Regular |
+| Divine Symbols | U+FF300 | 52 | Regular |
+| Tahano Veno | U+FF380 | 61 | Regular |
+| Aliphbepf | U+FF3C1 | 52 | Regular |
+| Voynich | U+FF400 | 283 | Regular |
+| Mathematical Alphanumeric Appendix | U+FFFA0 | 8 | Regular |
+| Control Pictures Appendix-B | U+100001 | 353 | Regular |
+| Custom Emoji | U+100200 | 415 | Regular |
+| Alphabetic Presentation Forms Appendix-B | U+100D00 | 557 | Regular |
+| Arabic Presentation Forms Appendix | U+101000 | 665 | Regular |
+| Glyph Variants | U+101300 | 88 | Regular |
+| Mirrored Glyphs | U+101400 | 218 | Regular |
+| The fonts' own ornaments | U+10FF80 | 16 | Regular |
+| Medieval Unicode Font Initiative and Greek editors | U+E004 | 946 | Scholar |
+| Standard Music Font Layout | U+E000 | 2,936 | Music |
+| Pomicons | U+E000 | 11 | Code and CodeMono |
+| Powerline | U+E0A0 | 40 | Code and CodeMono |
+| Font Awesome Extension | U+E200 | 170 | Code and CodeMono |
+| Weather Icons | U+E300 | 228 | Code and CodeMono |
+| Seti UI and others | U+E5FA | 191 | Code and CodeMono |
+| Devicons | U+E700 | 496 | Code and CodeMono |
+| Codicons | U+EA60 | 438 | Code and CodeMono |
+| Font Awesome | U+ED00 | 1,475 | Code and CodeMono |
+| Progress bars | U+EE00 | 12 | Code and CodeMono |
+| Font Logos | U+F300 | 130 | Code and CodeMono |
+| Octicons | U+F400 | 308 | Code and CodeMono |
+| Branch drawing | U+F5D0 | 62 | Code and CodeMono |
+| Material Design Icons | U+F0001 | 6,880 | Code and CodeMono |
+
+`private-use-characters.csv` has a row for each one with its name, set, file and source.
+
+The names and places follow the chart of [Catrinity](https://catrinity-font.de) 2.26, the [Under-ConScript Unicode Registry](https://www.kreativekorp.com/ucsur/), Fairfax HD, the Medieval Unicode Font Initiative, [SMuFL 1.4](https://www.w3.org/2021/03/smufl14/) and [Nerd Fonts](https://www.nerdfonts.com) 3.
 
 ## By block
 

@@ -1,8 +1,47 @@
 # What was checked, and what was not
 
-No person who writes these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.320 changes how signs sit on letters in six files, `Regular`, `HanA` and `HanC` of each family. [What was done about that](#signs-that-sit-on-a-letter) was checked on 24 December 2026, and for the first time blind readers looked at samples of the fonts. The other 14 files are the ones of version 1.310. That version changed only the two Duployan files, which were checked on the same day. Version 1.300 had mended shaping rules and new places for many marks, checked on 23 and 24 December. The drawings are the same as in version 1.200, but for the Sinhala letters and the letters of Duployan, which I traced once more, and for the [few signs](#signs-that-sit-on-a-letter) that version 1.320 draws anew. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
+No person who writes these scripts has proofread the fonts, and nobody who uses the invented ones has. Programs checked what programs can check, blind readers read samples, and I compared the drawings with other people's by eye, as far as there are any.
+
+This is about version 1.500 of Wodewose and Ringmend and version 1.000 of Wuduwasa. [What is new in them](#new-in-this-version) was checked on 24 December 2026. The shaping rules are the ones of version 1.320, and most drawings still follow the same pen paths, so the sections further down tell of checks that are older. Where a number belongs to only one version, the text says so.
+
+## New in this version
+
+### The two hands
+
+Until version 1.320, only the Latin letters of Wodewose were blackletter, and the other scripts were plain lines inked with the same nib. Now a program gives every script the habits of the hand first, and another one does the same for Wuduwasa. So all pen paths of these two fonts changed a little, and no comparison with other fonts can say any more whether a letter is right. A reader can.
+
+**Blind readers.** I set real passages in 37 scripts, in the language that uses them, as pictures. Instances of Claude Sonnet that were not told what they would see copied out what they read, and said whether it looked like legible handwriting. Two scripts that few people know went to Claude Opus.
+
+- In the first round, 47 of 51 passages in Wodewose and 44 of 51 in Wuduwasa were read without a wrong letter.
+- What they had misread or stumbled over was drawn again: among others the Khmer letters រ and វ, the marks of N'Ko, joins in Mongolian, dots and beads that sit on a stroke, and full stops that were too small.
+- In the second round, new readers saw 36 passages in the 18 languages with changes. 28 came back without a wrong letter, and all were called legible. In the widely used scripts it was 28 of 30. The two others were ត read as ដ in Khmer (Wuduwasa) and ę read as e in Polish (Wodewose).
+- Rare scripts: Ol Chiki had no mistake, Mongolian 1.4% wrong letters (ᠥ for ᠦ), N'Ko 1.9% in Wodewose and 5.8% in Wuduwasa.
+
+A computer that reads is no replacement for a person who grew up with a script. Scripts that no reader has seen are Yi, Bamum, Newa, Miao, Balinese, Vai, Lisu, the ancient ones and the invented ones.
+
+**Joined scripts.** `cracks.py` looks for small gaps in words that should be joined. In passages of about 20 words it found one to four such words in Arabic, Persian, Hindi, Marathi, Sanskrit and Bengali, and in Mongolian 4 of 12 words in Wodewose and 6 of 12 in Wuduwasa. The words stay readable. Urdu, Syriac, Thaana, N'Ko, Gurmukhi, Tibetan and Adlam had none.
+
+### Characters that are not in Unicode
+
+- `docs/private-use-characters.csv` was compared with the character tables of the fonts. All 29,509 entries match: 15,186 in `Regular`, 946 in `Scholar`, 2,936 in `Music` and 10,441 in `Code` and `CodeMono`, the same in every family.
+- 24 of 970 signs planned for `Scholar` have no picture that I could look at, so they are left out.
+- `pua/chartcheck` laid the characters that follow the chart of Catrinity beside the chart, and I looked at those that differed most. I also looked at every sheet of private-use characters and icons in Wodewose, and at most sheets of the other two, which follow the same paths. Icons that were drawn from a name alone can look different from what you know from Nerd Fonts.
+- `Music` has the measurements that programs for notation ask for, in its `.json` file. No such program has tried it.
+- The code files were set in LibreOffice. A sister font with the same layout was tried in Chromium and in a terminal.
+
+### Files
+
+- All 42 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), which Chrome and Firefox run on a font before they use it.
+- `python3 code/rastercheck.py` has FreeType 2.13.2 draw every glyph of all 42 files at 16, 100, 300 and 600 pixels, with the variable fonts at both ends of their slider. No glyph with an outline came out empty. 345 of 4,994,655 pictures failed, all at 300 or 600 pixels, because this version of FreeType refuses a glyph when a row of pixels crosses too many edges. That concerns the long Arabic phrase U+FDFD, the dashes U+2E3A and U+2E3B, letters in squares, and some hieroglyphs and cuneiform signs. FreeType 2.14.3 drew all 170 of the failing ones that it could be asked for by number.
+- `python3 code/flatcheck.py` draws every color glyph piece by piece and holds the sum against the plain glyph. All 7,652 of Wodewose and 7,594 of Wuduwasa add up, and 7,715 of 7,719 in Ringmend. The other four are off by six pixels at most when the em is 160 pixels high.
+- `python3 code/signcheck.py` has 51 questions about signs that sit on a letter, Korean fillers, old Korean and vertical text. All are right in all three.
+- `python3 rules/final.py` compared texts with the source fonts again, for `Regular` and `Old` of all three families and for `Signs` of Wodewose and Wuduwasa. The results are the ones in the [table further down](#shaping), for Wuduwasa as well. `Signs` of Ringmend is the file of version 1.320 under a new number.
+- The Duployan files passed [Corbett's tests](#duployan) again, in all three families.
+- `python3 rules/audit_main.py` was not run again. It looks for widths and points that a source font and ours share, and nothing about how widths and points come about has changed since version 1.320.
 
 ## Every drawing, a second time
+
+This section tells of version 1.100. The pen paths of that time are still under every letter that is not drawn by hand, but Wodewose and Wuduwasa write them with [habits of their own](#the-two-hands) now.
 
 The first complete build, version 1.000, had a drawing for every character, but some of the drawings were wrong. So I went through all of them again before calling the fonts finished. About 35,400 characters in each font have a new pen path since then. In two thirds of them no stroke moved by more than a twenty-fifth of the em.
 
@@ -36,18 +75,20 @@ What came out:
 
 ## Coverage
 
-`python3 code/audit.py` opens the fourteen volume files, Duployan included, and asks for each of the 172,636 graphic characters of Unicode 18.0.
+`python3 code/audit.py` opens the seven files of each family that hold the characters of Unicode, Duployan included, and asks for each of the 172,636 graphic characters of Unicode 18.0.
 
-| | Wodewose | Ringmend |
-| --- | ---: | ---: |
-| Characters with a glyph | 172,636 | 172,636 |
-| Missing | 0 | 0 |
-| Falling back to the empty box | 0 | 0 |
-| Blank although Unicode does not define them as blank | 0 | 0 |
+| | Wodewose | Wuduwasa | Ringmend |
+| --- | ---: | ---: | ---: |
+| Characters with a glyph | 172,636 | 172,636 | 172,636 |
+| Missing | 0 | 0 | 0 |
+| Falling back to the empty box | 0 | 0 | 0 |
+| Blank although Unicode does not define them as blank | 0 | 0 | 0 |
 
 The script also looks for one drawing standing in for several characters. It finds 1,048 groups. They are characters that look the same by design, such as the Hangzhou numeral one and the first Kangxi radical, or an Arabic letter coded once for Arabic and once for Persian.
 
 ## From the pen path to the finished font
+
+The numbers here are from versions 1.200 to 1.320. For the present version, `fontcheck.py` ran again over all three. Strokes that lack more than 60 units somewhere: 1,852 characters in Wodewose, 1,812 of them Han, Tangut and other East Asian signs, 158 in Ringmend and 24 in Wuduwasa. More than 120 units: 43, 45 and 20. I looked at 50 of the worst. In 16 East Asian signs of Wodewose the tip of a falling stroke fades out, and in Wodewose and Wuduwasa the shafts of ↗ and ↙ are as thin as a hair. The rest have all their strokes. There the program had stumbled over a letter whose parts have moved, or over the stripes in a solid shape.
 
 - `python3 code/inkverify.py` inks all pen paths again in both styles and compares the result with the outlines that the fonts are made from. That caught 38 chant signs in Ringmend with old ink. Now all 460,574 outlines are the same, byte for byte.
 - `python3 code/fontcheck.py` lays every encoded character of the finished fonts over its pen path and looks for strokes without ink. I looked at the worst cases and found no lost stroke. In Wodewose, falling strokes can run along the edge of the nib and fade out early. In 1,388 characters, nearly all of them Han, more than 60 units of a tip are missing that way, and in 19 more than 120. The em has 1,000 units. In Ringmend it is 133 and 27, most of them solid signs, whose edge is now read off a picture. The version 1.200 run also showed that block pieces and tall brackets no longer fitted together, because each had got a cell of its own width. They have shared cells again since.
@@ -55,7 +96,7 @@ The script also looks for one drawing standing in for several characters. It fin
 
 ## Signs that sit on a letter
 
-Until version 1.310 no check looked at signs that several scripts share, such as an arrow over a letter. Most of them stood beside the letter instead of on it. A test of a sister font found four faults of this kind, and all four were in these fonts, too. So I went through the other shared signs as well. This is what version 1.320 mends in both families:
+Until version 1.310 no check looked at signs that several scripts share, such as an arrow over a letter. Most of them stood beside the letter instead of on it. A test of a sister font found four faults of this kind, and all four were in these fonts, too. So I went through the other shared signs as well. This is what version 1.320 mended in both families of that time, and Wuduwasa has it too:
 
 - **Voicing marks of kana.** U+3099 and U+309A sit on any kana now, as Ainu needs them in か゚ and セ゚, and also in vertical text.
 - **Tone marks.** The four Chinese ones, U+302A to U+302D, stand at the corners of their character, and the two Korean ones, U+302E and U+302F, to the left of their syllable.
@@ -68,10 +109,10 @@ Until version 1.310 no check looked at signs that several scripts share, such as
 
 How that was checked:
 
-- `python3 code/signcheck.py` sets samples of all this with the finished fonts and measures where the ink lies. All 32 points are right.
+- `python3 code/signcheck.py` sets samples of all this with the finished fonts and measures where the ink lies. All 32 points were right then, and the 51 of today are.
 - I set 1,354,460 texts with the six changed files before and after, among them the real words and random strings of every script in them. 7,568 came out differently, and every one of those has a mended sign in it.
 - I set each combining sign after a few letters of its own script, or after x and o if it belongs to none. 92 signs in Wodewose and 103 in Ringmend stand beside such a letter. Most of them are Arabic, Vedic, Znamenny or music signs, which nobody writes on x and o. The rest belong to scripts such as Odia, Bassa Vah and Burmese, where the tests under [Shaping](#shaping) compare their places with the source font.
-- **Blind readers.** Three instances of Claude Sonnet, which were not told what they would see, read pictures of real passages: an Ainu yukar, the preface of the Hunminjeongeum, a fable in Bopomofo, Japanese in vertical lines, and English with formulas, steps in circles and a line of music. They were asked what the passage says, where they stumbled, and whether a hand could have written it that way. They read every passage in both fonts and called all of it legible. Only the `v` of Wodewose looked wrong to them. The first round found four faults, which are mended: the dot of an old Korean vowel ran into the letter below, tone dots stood halfway between two syllables, the halves of a tie left a gap, and the notes of Ringmend were faint. After that, one reader still took the dotted vowel for ㅗ in two or three words of the Hunminjeongeum, although the two look different side by side. What they said about Latin letters is in [KNOWN-BUGS.md](KNOWN-BUGS.md#shapes-that-need-another-look).
+- **Blind readers.** Three instances of Claude Sonnet, which were not told what they would see, read pictures of real passages: an Ainu yukar, the preface of the Hunminjeongeum, a fable in Bopomofo, Japanese in vertical lines, and English with formulas, steps in circles and a line of music. They were asked what the passage says, where they stumbled, and whether a hand could have written it that way. They read every passage in both fonts and called all of it legible. Only the `v` of Wodewose looked wrong to them, and it has been drawn anew since. The first round found four faults, which are mended: the dot of an old Korean vowel ran into the letter below, tone dots stood halfway between two syllables, the halves of a tie left a gap, and the notes of Ringmend were faint. After that, one reader still took the dotted vowel for ㅗ in two or three words of the Hunminjeongeum, although the two look different side by side.
 
 A computer that reads is no replacement for a person who grew up with a script, but it notices what a comparison of outlines can't.
 
@@ -155,7 +196,7 @@ The shaping rules are this project's own since version 1.200, except for [Duploy
 
 The figures are percentages. 40 more scripts give the same result in 99.95% of all texts or more, shapes and places alike: Armenian, Avestan, Bamum, Brahmi, Buginese, Buhid, Canadian Aboriginal, Cherokee, Chorasmian, Elymaic, Ethiopic, Georgian, Glagolitic, Gunjala Gondi, Gurung Khema, Hanunoo, Hebrew, Inscriptional Pahlavi, Inscriptional Parthian, Kayah Li, Kirat Rai, Mahajani, Makasar, Mandaic, Manichaean, Meetei Mayek, Mende Kikakui, Meroitic Cursive, Nko, Nyiakeng Puachue Hmong, Ol Onal, Old Permic, Pahawh Hmong, Rejang, Saurashtra, Syloti Nagri, Tagbanwa, Tai Viet, Thaana, Wancho.
 
-Each figure is the lower one of the two families. The last column looks at the words, syllables and made-up words whose shapes match, and says in how many of them every mark also stands where the source font puts it.
+Each figure is the lower one of Wodewose and Ringmend in version 1.300. Wuduwasa reaches the same. The last column looks at the words, syllables and made-up words whose shapes match, and says in how many of them every mark also stands where the source font puts it.
 
 The rules had seen the real words before, and in the scripts that stack letters also most short syllables. The other columns are texts that the rules had not seen.
 
@@ -252,9 +293,9 @@ The same work also helped random words without any such sign. Of 911,763 new one
 In Duployan shorthand every letter changes with its neighbours. Our own rules of version 1.300 got 97.6% of random words right. Since version 1.310, [David Corbett's font program](https://github.com/dscorbett/duployan-font) writes the rules, around our ink, and it was tested in two steps.
 
 - **Does his program run properly here?** I had to change it a little for the Python that I have. His repository has 3,174 tests, which say for a text which letter forms should come out and where. The font that the changed program makes passes every one of them, to the unit.
-- **Do our two fonts set text like his?** `python3 duployan/check.py W FONT 4000 TESTS` compares them with the font that his program draws with its own pen. Of his tests, 1,617 have no figures or letters of other scripts, so our fonts can take them. To those I added 4,000 random words, 4,000 lines of two to four words, and 4,000 random words with accents and with the signs for thick letters, overlaps and steps. Both fonts give the same forms in all 13,617 texts, and every letter stands in its place. The one exception is a breve in Wodewose, which sits 0.08 em higher because the ink below it is thicker.
+- **Do our fonts set text like his?** `python3 duployan/check.py W FONT 4000 TESTS` compares them with the font that his program draws with its own pen. Of his tests, 1,617 have no figures or letters of other scripts, so our fonts can take them. For version 1.310, I added to those 4,000 random words, 4,000 lines of two to four words, and 4,000 random words with accents and with the signs for thick letters, overlaps and steps. Both fonts give the same forms in all 13,617 texts, and every letter stands in its place. The one exception is a breve in Wodewose, which sits 0.08 em higher because the ink below it is thicker. For the present version I ran all of that again. Wodewose and Wuduwasa set the 1,617 tests exactly like his font, and in the random texts a few marks in Wodewose and Wuduwasa sit at another height, for the same reason. Ringmend sets all 13,617 texts like his.
 
-The room around a word is measured on our ink. In the middle of the range it is 0.085 em on both sides of a word in Wodewose, and 0.082 and 0.083 em in Ringmend. His own font has 0.085.
+The room around a word is measured on our ink. In the middle of the range it is 0.084 or 0.085 em on both sides of a word in Wodewose and Wuduwasa, and 0.082 and 0.083 em in Ringmend. His own font has 0.085.
 
 These rules do a lot of work. Chromium 159 needs 40 milliseconds to set 20 words, 0.14 seconds for 100, and 1.3 seconds for 1,000. The rules of version 1.300 took 0.05 seconds for 1,000. I also set lines of up to 1,000 words and compared them with the same words one by one, because his manual warns that long lines can fall apart. With HarfBuzz 15.0 they did not.
 
@@ -270,16 +311,9 @@ No outside font exists to compare the rules that I wrote by hand with. Those are
 - **Widths.** In `Regular`, 413 of 20,242 glyphs in Wodewose and 409 in Ringmend happen to be exactly as wide as in the source, and in `Old` 176 and 167 of 10,106. Being one to six units wider or narrower is just as common, so these are chance hits. In `Signs` nearly all glyphs match, 37,022 and 37,044 of 37,344, because a sign stands in a square cell of 1,000 units in both fonts.
 - **Points.** 188 solid signs in `Regular` were painted whole. Their corners lie about three units from the source's in Wodewose and five in Ringmend, because both follow the same shape. One or two in a hundred fall on the same point, as before.
 
-## File health
-
-All 20 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), which Chrome and Firefox run on a font before they use it.
-
-`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 728,095 of them, with the variable fonts at both ends of their slider. For version 1.320 it drew the six changed files again.
-
-- FreeType 2.14.3 drew all of them at 16, 100, 300 and 600 pixels.
-- FreeType 2.13.2, which comes with Ubuntu 24.04, refuses a glyph when a single row of pixels crosses too many edges. That happens to U+FDFD, the long Arabic phrase, from about 184 pixels up, and to 17 letters in squares in Ringmend Variable from 250.
-
 ## Rebuilding
+
+Version 1.500 was not built a second time from an empty folder. The programs that made it are in `workshop`, and [BUILD.md](BUILD.md) says in which order they ran.
 
 For version 1.320 I started from the older pen paths of the stores that changed, in a separate layer over my working folder, and ran only the programs in this repository. That made every changed pen path and all ink again. The six fonts came out the same, byte for byte, except that the first run had listed the single Korean letters in another order. I kept the files of the second run, and they set 208,404 texts exactly like those of the first. Volumes 2, 4 and 6 were built again with the new program, too, and are the same as before.
 
@@ -294,11 +328,11 @@ For version 1.100 I unpacked the archives from the Workshop folder in a place wh
 
 ## The playground
 
-`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.320, which has new font slices for the changed files, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
+`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.500 it did that with both the page and the pocket file, in Chromium at the size of a computer and of a phone. Every step worked and the browser had nothing to complain about.
 
 The page loads each font in slices, and a sign can only sit on a letter from the same slice. A test page with the mended signs showed that this went wrong for arrows and rings on Latin letters and for tone dots beside Korean syllables, although the installed fonts had them right. The slices with those signs now carry the letters, too.
 
-Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then, and the program of the page has not changed.
+Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then.
 
 WebKit is the engine inside Safari, but I only had its Linux build, which sets text without Apple's help. It showed the first palette and no other. It also ignores how high a font wants an accent to sit, so the eyes ended up at the foot of each letter. The accents of Noto Sans go wrong there in the same way, so the fault is not in these fonts.
 
@@ -306,10 +340,14 @@ WebKit is the engine inside Safari, but I only had its Linux build, which sets t
 
 ## LibreOffice
 
-I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300, and with the new Duployan files of version 1.310. I have not repeated that for version 1.320. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
+I installed all 42 files on Linux and set a page with each family in LibreOffice 24.2. Every file showed up under its own name. Optional forms came on through the font name (`Wodewose:ss01&ss05`, `Wuduwasa:ss01&ss05`, `Ringmend:ss01&ss03`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Thai, Lao, Mongolian, Korean, old Korean, Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right. So did Tengwar, Klingon, Sitelen Pona, laundry signs, the icons of the code files and a few notes. The color fonts printed in their first palette.
+
+When LibreOffice opens a web page, it forgets the font of a passage that has nothing but private-use characters. In its own documents it does not.
 
 ## Not checked
 
 - Word, Google Docs, Affinity, InDesign and other apps
 - Windows, macOS, iOS and Android, and with them Safari itself
 - Printing on paper
+- Programs that set music
+- Editors and terminals with the code files of these three families

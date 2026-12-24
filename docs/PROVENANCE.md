@@ -1,8 +1,8 @@
 # Provenance
 
-Both fonts are inked by a program that paints over pen paths. A pen path is a line down the middle of each stroke, with a width at every point. This file says where the 172,636 pen paths came from, under which licence, and what I looked at and left out.
+The three fonts are inked by a program that paints over pen paths. A pen path is a line down the middle of each stroke, with a width at every point. This file says where the pen paths of the 172,636 characters of Unicode came from, under which licence, and what I looked at and left out.
 
-The counts are for Wodewose. In Ringmend, 215 of the characters that this table counts as made here are traced from Noto instead: the Greek letters, those Cyrillic letters that don't look like a Latin one, and the Fraktur alphabets. Letters built from them are partly Noto's too. The file `licence-by-range.csv` has the truth for each family, character by character.
+The counts are for Wodewose and Wuduwasa. In Ringmend, 215 of the characters that this table counts as made here are traced from Noto instead: the Greek letters, those Cyrillic letters that don't look like a Latin one, and the Fraktur alphabets. Letters built from them are partly Noto's too. The file `licence-by-range.csv` has the truth for each family, character by character.
 
 ## Used
 
@@ -23,6 +23,29 @@ The counts are for Wodewose. In Ringmend, 215 of the characters that this table 
 
 The licence texts are in the `licences` folder. The Aegyptus fonts changed their licence after the version used here. The Debian package records the terms that version was published under, and its copyright file is in the folder too.
 
+## Outside Unicode
+
+The private-use characters have pen paths that were drawn for the brush fonts of Coonie's workshop together. `private-use-characters.csv` says it for every one of them.
+
+| Source | Characters | What was taken | Licence |
+| --- | ---: | --- | --- |
+| [Catrinity](https://catrinity-font.de) 2.26 by Alexander Lange | 9,660 places in `Regular` | The names and places in its chart, a PDF. The pages were looked at as pictures, and 6,848 shapes were drawn after them or compared with them. The others are our own letters. The font file was never opened | SIL OFL 1.1 |
+| [Fairfax HD](https://github.com/kreativekorp/open-relay) by Kreative Software | 5,219 in `Regular` | Lines, read from printed pictures of its signs for 49 invented scripts and other small sets, and its list of names | SIL OFL 1.1 |
+| Proposals to the [Under-ConScript Unicode Registry](https://www.kreativekorp.com/ucsur/) by jan Lepeka and Rebecca Bettencourt | 251 in `Regular` | Sitelen Pona and Titi Pula, drawn with pictures of the pages at hand, and their names | |
+| [Junicode](https://github.com/psb1558/Junicode-font) by Peter S. Baker | 61 in `Scholar`, 45 of them also in `Regular` | Drawn with pictures of the table in its manual at hand. The other signs of `Scholar` are our own letters with accents, hooks and strokes | SIL OFL 1.1 |
+| [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg | 2,335 in `Music` | Lines, read from printed pictures of its signs. The measurements in the `.json` file come from our finished drawings. The other 601 signs are our own letters and figures or were drawn from their names | SIL OFL 1.1 |
+| [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc. | 445 logos, on 685 icons in `Code` and `CodeMono` | Brand logos, written again after printed pictures of its brand icons | CC BY 4.0 |
+| [Font Logos](https://github.com/lukas-w/font-logos) | 130 logos, on 149 icons in `Code` and `CodeMono` | The same | The Unlicense |
+| [Nerd Fonts](https://www.nerdfonts.com) 3 | 10,379 places in `Code` and `CodeMono` | The names and places of the icons. The other 9,545 icons were drawn from their names, about 550 of them logos drawn from memory. No icon font was opened | |
+
+All logos and brand names belong to their owners. They are there to name a product or a company, and using them does not mean that the owner supports these fonts.
+
+## The three hands
+
+- **Ringmend** paints every pen path with a raccoon's tail.
+- **Wodewose** is a blackletter. Its Latin letters are recipes drawn for it. Since version 1.500, a program also gives the paths of every other script the habits of that hand before the pen inks them: curves break into straight strokes, and stems get feet and heads.
+- **Wuduwasa** has Latin letters of its own, drawn with pictures of English manuscripts at hand: the first page of Beowulf, MS Bodley 708 and Lambeth Palace MS 200. No picture is in the fonts, and nothing was traced. Another program gives the other scripts the habits of that hand.
+
 ## How the shapes were read
 
 For Noto, Corbett's Duployan letters, Kaiyuan Small Seal, New Gardiner, Fairfax HD, Aegyptus, the SIL fonts and Bravura, a program drew every sign as a picture made of pixels and found the middle lines of the strokes there. GNU Unifont stores its signs as pictures of 16 pixels, and those were read directly. GlyphWiki gives strokes, so nothing had to be found.
@@ -31,7 +54,7 @@ About 900 signs with thin or tiny details came out wrong that way. Those were pa
 
 ## How the rules and widths were made
 
-Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
+Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of each font. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
 
 Duployan shorthand is the exception. In version 1.300 its two files had rules that were found the same way, and 1 of 40 random words came out wrong. Since version 1.310 the program that David Corbett wrote for his own Duployan fonts makes the rules for ours. It is under the Apache License 2.0, and it measures our ink, not his. `workshop/duployan` has his files, ours, and a README.
 
@@ -60,12 +83,12 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 - The Baravu Tulu font, because its repository has no licence.
 - The JSesh and Unicodia hieroglyphs, because their licences do not fit the OFL.
 - The Tifinagh in the merged Noto font. It has a Tuareg variant in which two pairs of letters look the same, so these fonts follow Noto Sans Tifinagh.
-- Fieldhand, the brush font in progress in Coonie's Font Workshop. It gave this project the idea of a brush engine, but no file, outline or line of code.
+- The font file of Fieldhand, the brush font in progress in Coonie's Font Workshop. It gave this project the idea of a brush engine. Since version 1.500 the two projects share the pen paths of the private-use characters and tell each other about mistakes, but each font has its own letters and its own ink.
 
 ## The licence of the result
 
 - Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
-- That choice covers all 20 font files as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
-- The two Duployan files hold work by David Corbett, which stays under the Apache License 2.0. Whichever licence you choose, his notice has to stay with those files.
+- That choice covers all 42 font files as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
+- The three Duployan files hold work by David Corbett, which stays under the Apache License 2.0. Whichever licence you choose, his notice has to stay with those files. In the same way, the credit line for Font Awesome Free has to stay with the files called `Code` and `CodeMono`.
 - In version 1.200, `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf` are under the SIL Open Font License 1.1 alone, because there they contain the shaping rules and widths of Noto Sans Duployan.
 - LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.

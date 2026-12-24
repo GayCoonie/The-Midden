@@ -1,19 +1,19 @@
 """relabel.py [REPOSITORY] - rewrites docs/licence-by-range.csv for a release in which no file is bound to the OFL, and prints the two tables of LICENSING.md
-A drawing that was under the OFL alone gets the whole choice, and the last column marks it, because its shape was read off a picture of an OFL font."""
+A drawing that was under the OFL alone gets the whole choice, and the last column marks it, because its shape was read off a picture of an OFL font. The letters of Duployan are drawn after David Corbett's program, which is under the Apache License."""
 import csv,sys,os
 from collections import Counter,defaultdict
 from itertools import groupby
 from bisect import bisect_left,bisect_right
 from fontTools.ttLib import TTFont
 sys.path.insert(0,'/home/claude/w/code'); from ucd import GRAPHIC
-D=(sys.argv[1] if len(sys.argv)>1 else '.')+'/'; FREE='OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0'; FAMS=('Wodewose','Ringmend'); VOLS=('','Old','Signs','HanA','HanB','HanC','Duployan'); G=sorted(GRAPHIC)
+D=(sys.argv[1] if len(sys.argv)>1 else '.')+'/'; FREE='OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0'; HIS=(f'({FREE}) AND Apache-2.0',"David Corbett's Duployan program",''); DUPL=range(0x1BC00,0x1BCA0); FAMS=('Wodewose','Ringmend'); VOLS=('','Old','Signs','HanA','HanB','HanC','Duployan'); G=sorted(GRAPHIC)
 cm=lambda n: set(TTFont(D+f'fonts/{n}-Regular.ttf',lazy=True).getBestCmap())
 def main():
     p=D+'docs/licence-by-range.csv'; rows=list(csv.reader(open(p,encoding='utf8',newline=''))); out=[]; tot=Counter(); note=Counter(); have={(F,v):cm(F+v) for F in FAMS for v in VOLS}
     for r in rows[1:]:
         F,a,b,n,l,s,y=r[:7]; cs=G[bisect_left(G,int(a[2:],16)):bisect_right(G,int(b[2:],16))]; assert len(cs)==int(n),(r,len(cs))
-        for k,g in groupby(cs,key=lambda c:l=='OFL-1.1' or y=='yes'):
-            g=list(g); lic=FREE if k else l; out.append([F,'U+%04X'%g[0],'U+%04X'%g[-1],str(len(g)),lic,s,'yes' if k else y]); tot[F,lic]+=len(g)
+        for d,g in groupby(cs,key=lambda c:c in DUPL):
+            g=list(g); k=not d and (l=='OFL-1.1' or y=='yes'); lic,s_,y_=HIS if d else (FREE if k else l,s,'yes' if k else y); out.append([F,'U+%04X'%g[0],'U+%04X'%g[-1],str(len(g)),lic,s_,y_]); tot[F,lic]+=len(g)
             if k:
                 for c in g: note[F,next(v for v in VOLS if c in have[F,v]),s]+=1
     # neighbours that say the same become one row

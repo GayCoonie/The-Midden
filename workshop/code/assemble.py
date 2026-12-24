@@ -17,10 +17,10 @@ GIDS=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerif
 PLAINGID=['NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono']   # looked up by code point, no shaping
 HISTORIC={'his','NotoSerifAhom','NotoSerifDogra','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansDuployan','NotoSerifYezidi'}
 HB=lambda c: block(c)
-KEPT={'Dupl'}      # a shorthand with 30,000 glyphs of its own gets a file of its own, see duployan.py
+KEPT={'Dupl'}      # a shorthand with 30,000 glyphs of its own gets a file of its own, see ../duployan
 def volume(c,src):
     s=src[0]
-    if UD.script(chr(c)) in KEPT or s=='NotoSansDuployan' and c!=0x271d: return 7      # U+271D is a plain cross that this font happens to have
+    if UD.script(chr(c)) in KEPT or s=='Shorthand': return 7
     if (s in HISTORIC) and block(c) in('Vedic Extensions','Miscellaneous Symbols','Dingbats'): return 1
     if s in('han','sini','xkhi','kana','hangul','jamo','sealx','xjur'):
         b=block(c)

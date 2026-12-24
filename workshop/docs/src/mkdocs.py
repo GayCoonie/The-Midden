@@ -13,6 +13,19 @@ The font files are offered under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at
 your choice. LICENSING.md explains that. If you pick the OFL, these are the
 notices that go with the files.
 
+WodewoseDuployan-Regular.ttf and RingmendDuployan-Regular.ttf were made with
+David Corbett's Duployan font program. His part stays under the Apache License 2.0,
+whichever licence you choose, so keep this notice with those two files, and with
+the web fonts cut from them:
+
+  Copyright 2018-2019, 2022-2026 David Corbett
+  Copyright 2019-2022 Google LLC
+  https://github.com/dscorbett/duployan-font
+  Licensed under the Apache License, Version 2.0.
+  The text is in the file Apache-2.0.txt and at
+  http://www.apache.org/licenses/LICENSE-2.0
+  Changed for these fonts: the strokes are inked with other brushes.
+
 The shapes of both fonts are derived from other fonts and drawings, whose notices follow.
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
@@ -70,7 +83,7 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | vert | in vertical text | Turned punctuation | Han A |
 | vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
 
-The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules are this project's own, and CHECKS.md says how well they do.
+The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules for Duployan were written by David Corbett's font program, all others are this project's own, and CHECKS.md says how well they do.
 
 ## In some scripts
 
@@ -213,6 +226,7 @@ The counts are for Wodewose. In Ringmend, 215 of the characters that this table 
 | --- | ---: | --- | --- | --- |
 | [GlyphWiki](https://glyphwiki.org) | %s | Stroke data for Han, Tangut, kana, some Jurchen and a few symbols | Dump of 21 December 2026 | Free for any use, no warranty |
 | [Noto fonts](https://github.com/notofonts/notofonts.github.io) | %s | Centre lines of the outlines | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
+| [David Corbett's Duployan font program](https://github.com/dscorbett/duployan-font) | %s | The letter forms of Duployan shorthand, as centre lines, and the rules that join them | Commit 6f74e75, 13 November 2026 | Apache License 2.0 |
 | [Noto Sans Gurung Khema](https://github.com/notofonts/gurung-khema) and [Noto Serif Ol Onal](https://github.com/notofonts/ol-onal) | in Noto's count | Built here from the project sources, because no release exists yet | Commits f41f88e and f869167 | SIL OFL 1.1 |
 | [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | %s | Centre lines of its traced seals | Commit 9743369, 22 September 2026 | SIL OFL 1.1 |
 | [New Gardiner](https://github.com/nederhof/newgardiner) | %s | Centre lines of Egyptian Hieroglyphs Extended-A | Commit ada0a76, 24 November 2026 | SIL OFL 1.1 |
@@ -227,13 +241,15 @@ The licence texts are in the `licences` folder. The Aegyptus fonts changed their
 
 ## How the shapes were read
 
-For Noto, Kaiyuan Small Seal, New Gardiner, Fairfax HD, Aegyptus, the SIL fonts and Bravura, a program drew every sign as a picture made of pixels and found the middle lines of the strokes there. GNU Unifont stores its signs as pictures of 16 pixels, and those were read directly. GlyphWiki gives strokes, so nothing had to be found.
+For Noto, Corbett's Duployan letters, Kaiyuan Small Seal, New Gardiner, Fairfax HD, Aegyptus, the SIL fonts and Bravura, a program drew every sign as a picture made of pixels and found the middle lines of the strokes there. GNU Unifont stores its signs as pictures of 16 pixels, and those were read directly. GlyphWiki gives strokes, so nothing had to be found.
 
 About 900 signs with thin or tiny details came out wrong that way. Those were painted whole: the brush got the sign as an area to fill, and drew its own edge around it. Since version 1.200 that area is read off a picture too, with one pixel to the unit and a thousand units to the em. In version 1.100 it was the stored outline of the source font.
 
 ## How the rules and widths were made
 
-Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. The two Duployan files followed in version 1.300. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
+Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
+
+Duployan shorthand is the exception. In version 1.300 its two files had rules that were found the same way, and 1 of 40 random words came out wrong. Since version 1.310 the program that David Corbett wrote for his own Duployan fonts makes the rules for ours. It is under the Apache License 2.0, and it measures our ink, not his. `workshop/duployan` has his files, ours, and a README.
 
 ## Made here
 
@@ -266,6 +282,7 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 
 - Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
 - That choice covers all 20 font files as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
+- The two Duployan files hold work by David Corbett, which stays under the Apache License 2.0. Whichever licence you choose, his notice has to stay with those files.
 - In version 1.200, `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf` are under the SIL Open Font License 1.1 alone, because there they contain the shaping rules and widths of Noto Sans Duployan.
 - LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.
-'''%(format(sum(S.values()),','),n('GlyphWiki'),n('Noto'),n('Kaiyuan Small Seal'),n('New Gardiner'),n('Unifont pixels'),n('Fairfax HD'),n('Aegyptus'),n('SIL fonts'),n('Bravura'),format(S['drawn by hand for this font']-SIGNS,','),SIGNS,n('built from hand-drawn letters'),n('original Hangul design'),n('drawn by rule'),n('assembled from seal parts'),n('composed or drawn for this font')))
+'''%(format(sum(S.values()),','),n('GlyphWiki'),n('Noto'),n("David Corbett's Duployan program"),n('Kaiyuan Small Seal'),n('New Gardiner'),n('Unifont pixels'),n('Fairfax HD'),n('Aegyptus'),n('SIL fonts'),n('Bravura'),format(S['drawn by hand for this font']-SIGNS,','),SIGNS,n('built from hand-drawn letters'),n('original Hangul design'),n('drawn by rule'),n('assembled from seal parts'),n('composed or drawn for this font')))

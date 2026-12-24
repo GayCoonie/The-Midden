@@ -1,73 +1,73 @@
 [
  {
   "file": "wode-core.woff2",
-  "bytes": 2034500,
+  "bytes": 2034600,
   "chars": 4502,
   "from": "Wodewose-Variable.ttf"
  },
  {
   "file": "wode-color.woff2",
-  "bytes": 4901348,
+  "bytes": 4901232,
   "chars": 7268,
   "from": "Wodewose-Color.ttf"
  },
  {
   "file": "wode-flat.woff2",
-  "bytes": 6496468,
+  "bytes": 6496656,
   "chars": 7268,
   "from": "Wodewose-ColorFlat.ttf"
  },
  {
   "file": "wode-scripts.woff2",
-  "bytes": 7257152,
+  "bytes": 7711480,
   "chars": 12555,
   "from": "Wodewose-Regular.ttf"
  },
  {
   "file": "wode-symbols.woff2",
-  "bytes": 2800828,
+  "bytes": 4219836,
   "chars": 6845,
   "from": "Wodewose-Regular.ttf"
  },
  {
   "file": "wode-old.woff2",
-  "bytes": 6560800,
+  "bytes": 6614696,
   "chars": 12068,
   "from": "WodewoseOld-Regular.ttf"
  },
  {
   "file": "wode-signs.woff2",
-  "bytes": 8208528,
+  "bytes": 8208724,
   "chars": 677,
   "from": "WodewoseSigns-Regular.ttf"
  },
  {
   "file": "wode-duployan.woff2",
-  "bytes": 914356,
-  "chars": 149,
+  "bytes": 1122880,
+  "chars": 167,
   "from": "WodewoseDuployan-Regular.ttf"
  },
  {
   "file": "wode-hana1.woff2",
-  "bytes": 4095116,
+  "bytes": 4095096,
   "chars": 9582,
   "from": "WodewoseHanA-Regular.ttf"
  },
  {
   "file": "wode-hana2.woff2",
-  "bytes": 3450900,
+  "bytes": 3450860,
   "chars": 6998,
   "from": "WodewoseHanA-Regular.ttf"
  },
  {
   "file": "wode-hana3.woff2",
-  "bytes": 3762940,
+  "bytes": 3762840,
   "chars": 6996,
   "from": "WodewoseHanA-Regular.ttf"
  },
  {
   "file": "wode-hana4.woff2",
-  "bytes": 3418864,
+  "bytes": 3418932,
   "chars": 6592,
   "from": "WodewoseHanA-Regular.ttf"
  },
@@ -79,79 +79,79 @@
  },
  {
   "file": "wode-hanb1.woff2",
-  "bytes": 3620312,
+  "bytes": 3620268,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb2.woff2",
-  "bytes": 3824660,
+  "bytes": 3824784,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb3.woff2",
-  "bytes": 3903644,
+  "bytes": 3903588,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb4.woff2",
-  "bytes": 4120756,
+  "bytes": 4120604,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb5.woff2",
-  "bytes": 4203244,
+  "bytes": 4203204,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb6.woff2",
-  "bytes": 4349252,
+  "bytes": 4349320,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb7.woff2",
-  "bytes": 3934504,
+  "bytes": 3934516,
   "chars": 7544,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanb8.woff2",
-  "bytes": 3882360,
+  "bytes": 3882336,
   "chars": 7542,
   "from": "WodewoseHanB-Regular.ttf"
  },
  {
   "file": "wode-hanc1.woff2",
-  "bytes": 3335108,
+  "bytes": 3335136,
   "chars": 6885,
   "from": "WodewoseHanC-Regular.ttf"
  },
  {
   "file": "wode-hanc2.woff2",
-  "bytes": 3120528,
+  "bytes": 3120492,
   "chars": 6885,
   "from": "WodewoseHanC-Regular.ttf"
  },
  {
   "file": "wode-hanc3.woff2",
-  "bytes": 3581688,
+  "bytes": 3581692,
   "chars": 6885,
   "from": "WodewoseHanC-Regular.ttf"
  },
  {
   "file": "wode-hanc4.woff2",
-  "bytes": 3662096,
+  "bytes": 3662136,
   "chars": 6885,
   "from": "WodewoseHanC-Regular.ttf"
  },
  {
   "file": "wode-hanc5.woff2",
-  "bytes": 3603804,
+  "bytes": 3603680,
   "chars": 6883,
   "from": "WodewoseHanC-Regular.ttf"
  }

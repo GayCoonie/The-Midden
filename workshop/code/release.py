@@ -2,7 +2,7 @@
 The same repository always gives the same names and contents. Every zip carries the licences, because the fonts have to travel with them."""
 import hashlib,os,shutil,sys,zipfile
 LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/PROVENANCE.md','docs/KNOWN-BUGS.md']
-FONTS='''{0}, version 1.300
+FONTS='''{0}, version 1.310
 
 Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scripts, symbols and emoji.
 
@@ -18,6 +18,7 @@ Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scrip
 
 The manual shows everything the font can do. docs/KNOWN-BUGS.md lists what is still wrong.
 You owe nobody a credit for what you make with it. LICENSING.md has the terms for passing on the font files.
+{0}Duployan was made with David Corbett's font program. His notice is in OFL.txt.
 
 Play with it: https://gaycoonie.github.io/The-Midden/
 Everything else: https://github.com/GayCoonie/The-Midden
@@ -43,7 +44,7 @@ def pack(out,top,files,readme):
             for f in walk(p): add(f.replace(os.sep,'/'),open(f,'rb').read())
 def family(out,fam):
     shutil.copyfile(f'fonts/{fam}-Regular.ttf',f'{out}/{fam}-Regular.ttf')
-    pack(f'{out}/{fam}.zip',fam,[(f'fonts/{f}',f) for f in sorted(os.listdir('fonts')) if f.startswith(fam) or f=='OFL.txt']+[(f'docs/{fam} manual.pdf',f'{fam} manual.pdf')],FONTS.format(fam))
+    pack(f'{out}/{fam}.zip',fam,[(f'fonts/{f}',f) for f in sorted(os.listdir('fonts')) if f.startswith(fam) or f in('OFL.txt','Apache-2.0.txt')]+[(f'docs/{fam} manual.pdf',f'{fam} manual.pdf')],FONTS.format(fam))
 def page(out):
     pack(f'{out}/The-Midden-offline.zip','The-Midden',[(f,f[len('site/'):].replace(os.sep,'/')) for f in walk('site') if not f.endswith('pocket.html')],PAGE)
     shutil.copyfile('site/pocket.html',f'{out}/The-Midden-pocket.html')

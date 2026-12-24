@@ -1,13 +1,13 @@
 # Third-party notices
 
-Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nobody else's font is relicensed by [LICENSING.md](LICENSING.md). It explains how shapes that came from pictures of these fonts are offered, and on what understanding. In version 1.200, the two Duployan files also held the joining rules and widths of Noto Sans Duployan, and those files stay under its licence.
+Wodewose and Ringmend stand on drawings that other people gave away. This file lists them with their terms. The full texts are in [docs/licences](docs/licences), and [docs/PROVENANCE.md](docs/PROVENANCE.md) says what was taken from whom, in which version. Nobody else's font is relicensed by [LICENSING.md](LICENSING.md). It explains how shapes that came from pictures of these fonts are offered, and on what understanding. The two Duployan files hold work by David Corbett that stays under the Apache License 2.0, see below. In version 1.200 those files held the joining rules and widths of Noto Sans Duployan, and the files of that version stay under its licence.
 
 ## In the fonts
 
 | Source | Rights holder | Licence |
 | --- | --- | --- |
 | [GlyphWiki](https://glyphwiki.org) | Copyright 2009 GlyphWiki Project | [Unlimited permission, no warranty](docs/licences/GlyphWiki.txt) |
-| [Noto fonts](https://github.com/notofonts) | Copyright 2022 and 2024 The Noto Project Authors, Copyright 2013 Google LLC, and for Duployan Copyright 2018-2019, 2022-2023 David Corbett | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
+| [Noto fonts](https://github.com/notofonts) | Copyright 2022 and 2024 The Noto Project Authors, Copyright 2013 Google LLC, and for the cross ✝, which comes from Noto Sans Duployan, Copyright 2018-2019, 2022-2023 David Corbett | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
 | [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | Copyright (c) 2026 Kaiyuan Small Seal Font Contributors | [OFL-1.1](docs/licences/Kaiyuan%20Small%20Seal%20OFL.txt) |
 | [New Gardiner](https://github.com/nederhof/newgardiner) | Copyright (c) 2020 Mark-Jan Nederhof, with Reserved Font Name NewGardiner | [OFL-1.1](docs/licences/New%20Gardiner%20OFL.txt) |
 | [GNU Unifont](https://unifoundry.com/unifont/) | Copyright (c) the GNU Unifont contributors | OFL-1.1 (Unifont is also offered under GPL-2.0-or-later with the font embedding exception) |
@@ -18,6 +18,14 @@ Wodewose and Ringmend stand on drawings that other people gave away. This file l
 | [Scheherazade New](https://github.com/silnrsi/font-scheherazade) | Copyright (c) 1994-2026 SIL Global, with Reserved Font Names "Scheherazade" and "SIL" | [OFL-1.1](docs/licences/Scheherazade%20New%20OFL.txt) |
 | [Bravura](https://github.com/steinbergmedia/bravura) | Copyright (c) 2015 Steinberg Media Technologies GmbH, with Reserved Font Name "Bravura" | [OFL-1.1](docs/licences/Bravura%20OFL.txt) |
 
+In `WodewoseDuployan-Regular.ttf`, `RingmendDuployan-Regular.ttf` and the web fonts cut from them, `wode-duployan.woff2` and `ring-duployan.woff2`:
+
+| Source | Rights holder | Licence |
+| --- | --- | --- |
+| [Duployan font program](https://github.com/dscorbett/duployan-font), commit 6f74e75197c7dfbadb32c091fe83a39b08c3cfd1. It made the letter forms, which were then inked with other brushes, and the joining rules | Copyright 2018-2019, 2022-2026 David Corbett, Copyright 2019-2022 Google LLC | [Apache-2.0](docs/licences/Duployan%20font%20program%20Apache-2.0.txt) |
+
+These two fonts, with that notice and the licence text, can be passed on under any of the four licences in LICENSING.md. The program comes without a NOTICE file.
+
 ## In the workshop
 
 | Where | What | Licence |
@@ -27,6 +35,7 @@ Wodewose and Ringmend stand on drawings that other people gave away. This file l
 | `workshop/data/gw_plain.json`, `gw_pins.json.xz` | Stroke data from GlyphWiki | [Unlimited permission](docs/licences/GlyphWiki.txt) |
 | `workshop/data/unifont.json` | The 16-pixel drawings of GNU Unifont 18.0.02 | OFL-1.1 |
 | `workshop/data/NotoZnamennyMusicalNotation-Regular.ttf` | A Noto font, unchanged | [OFL-1.1](docs/licences/Noto%20OFL.txt) |
+| `workshop/duployan/corbett` | 14 files of David Corbett's [Duployan font program](https://github.com/dscorbett/duployan-font), unchanged, with the licence file of his repository. `port.py` makes a changed copy when it runs, and says so in every file that it changes. A few lines of `workshop/duployan/program.py` follow his `build.py`, Copyright 2010-2019 Khaled Hosny, 2018-2019, 2022-2026 David Corbett, 2020-2022 Google LLC | [Apache-2.0](docs/licences/Duployan%20font%20program%20Apache-2.0.txt), Copyright 2018-2019, 2022-2026 David Corbett, 2019-2022 Google LLC |
 | `workshop/code/kage.py` | Reads the KAGE stroke format that GlyphWiki uses. The program itself is the project's own. | As in [LICENSING.md](LICENSING.md) |
 
 The pictures in `workshop/docs/src/shots` and the specimens were made with the two fonts themselves.

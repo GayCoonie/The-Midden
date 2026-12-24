@@ -9,7 +9,7 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | Where the pen path came from | Characters |
 | --- | ---: |
 | GlyphWiki | 112,571 |
-| Noto | 27,116 |
+| Noto | 26,973 |
 | Original Hangul design | 11,620 |
 | Kaiyuan Small Seal | 10,968 |
 | New Gardiner | 3,430 |
@@ -20,6 +20,7 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | Aegyptus | 549 |
 | Fairfax HD | 548 |
 | Assembled from seal parts | 360 |
+| David Corbett's Duployan program | 143 |
 | SIL fonts | 119 |
 | Composed or drawn for this font | 105 |
 | Bravura | 43 |
@@ -320,7 +321,7 @@ Thirteen signs are drawn although Unicode files them under format characters and
 | Kana Extended-A | U+1B100 | 41 | Han A | GlyphWiki |
 | Small Kana Extension | U+1B132 | 10 | Han A | GlyphWiki |
 | Nushu | U+1B170 | 396 | Old | Noto |
-| Duployan | U+1BC00 | 143 | Duployan | Noto |
+| Duployan | U+1BC00 | 143 | Duployan | David Corbett's Duployan program |
 | Symbols for Legacy Computing Supplement | U+1CC00 | 695 | (main) | Fairfax HD 366, drawn by rule 329 |
 | Miscellaneous Symbols Supplement | U+1CEC0 | 53 | (main) | drawn by hand for this font |
 | Znamenny Musical Notation | U+1CF00 | 185 | (main) | Noto |

@@ -1,4 +1,4 @@
-# Known bugs and limits of version 1.300
+# Known bugs and limits of version 1.310
 
 This is what we know to be wrong, so that you don't have to find it yourself. [CHECKS.md](https://github.com/GayCoonie/The-Midden/blob/main/docs/CHECKS.md#shaping) has the measurements behind it.
 
@@ -6,7 +6,6 @@ If you find another one, please [open an issue](https://github.com/GayCoonie/The
 
 ## Bugs
 
-- **Duployan: about 1 of 40 random words is off.** In 1.5 of 100 a letter takes a form that Noto Sans Duployan would not give it, and in 0.9 of 100 a letter or a sign stands in another place. The random words have two to nine letters in any order, which is harder than real shorthand. Two letters that overlap still take the room of both. U+1BCA1, the sign for a continuing overlap, does nothing yet.
 - **A few words come out wrong.** We went through 2.5 million dictionary words and short syllables one by one. These are the ones that still get another form than in the source font:
   - Bengali: ওয়েস্ট্‌কোট্‌ ক্ষ্মৃ য্বঁ
   - Devanagari: क्ष्र् च्छ् त्र् न्न् प़् श्च्, all with a virama at the end
@@ -25,6 +24,8 @@ If you find another one, please [open an issue](https://github.com/GayCoonie/The
 - **Unusual combinations, above all in Newa, Mongolian and Tibetan.** When letters stand together in a random order, 5 of 100 words go wrong in Newa, 5 in Mongolian and 4 in Tibetan. In Javanese, Siddham, Dives Akuru, Odia, Kawi and Zanabazar Square it is 1 to 3 of 100, in all other scripts fewer. If you write names, old spellings or words from other languages in these scripts, look twice.
 - **Invisible joiners in odd places.** The signs U+200D and U+200C work where people write them, but for Newa, Bhaiksuki and Zanabazar Square, where 2 or 3 of 100 spellings go wrong. Between a letter and its vowel sign, where nobody puts them, more go wrong, also in other scripts.
 - **Several marks on one letter.** Each kind of mark has one place on each letter here, and moves over for the neighbours that we found in thousands of texts. Where other marks meet, the pile can sit closer or wider than in the source font. In random words that concerns 11 of 100 in Grantha, 6 in Tamil, 5 in Telugu, and 2 to 4 in Miao, Soyombo, Zanabazar Square, Tagalog, Psalter Pahlavi and Yezidi.
+- **Duployan is slow in long texts, and picky about programs.** Its rules now come from David Corbett's font program. They are right where ours were wrong, but they do much more work. A line of 20 words takes Chromium 0.04 seconds, a page of 1,000 words 1.3 seconds. They also need HarfBuzz 8.1 or newer to set the text. Chrome, Edge, Firefox and LibreOffice have that. Nobody has tried it in Word, Safari and most Mac apps, and [Corbett expects trouble there](https://github.com/dscorbett/duployan-font/blob/main/docs/user-documentation.md#technical-caveats). If letters lie on top of each other, take the Duployan file of [version 1.300](https://github.com/GayCoonie/The-Midden/releases/tag/v1.300). It has simpler rules, which get about 1 of 40 random words wrong.
+- **Signs that steer Duployan can show.** The signs for overlaps and steps (U+1BCA0 to U+1BCA3) and the thick letter selector (U+1BC9D) appear as dotted boxes where they have nothing to do.
 - **No kerning outside Latin, Greek and Cyrillic.** Pairs of letters keep their plain distance there.
 
 ## Shapes that need another look

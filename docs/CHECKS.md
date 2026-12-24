@@ -1,6 +1,6 @@
 # What was checked, and what was not
 
-Nobody who reads these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.300 has mended shaping rules, new places for many marks and joining rules of its own for Duployan. Those were checked on 23 and 24 December 2026. The drawings are the same as in version 1.200, but for the Sinhala letters, which I traced once more. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
+Nobody who reads these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.310 changes only the two Duployan files, which were checked on 24 December 2026. Version 1.300 had mended shaping rules and new places for many marks, checked on 23 and 24 December. The drawings are the same as in version 1.200, but for the Sinhala letters and the letters of Duployan, which I traced once more. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
 
 ## Every drawing, a second time
 
@@ -45,17 +45,17 @@ What came out:
 | Falling back to the empty box | 0 | 0 |
 | Blank although Unicode does not define them as blank | 0 | 0 |
 
-The script also looks for one drawing standing in for several characters. It finds 1,049 groups. They are characters that look the same by design, such as the Hangzhou numeral one and the first Kangxi radical, or an Arabic letter coded once for Arabic and once for Persian.
+The script also looks for one drawing standing in for several characters. It finds 1,048 groups. They are characters that look the same by design, such as the Hangzhou numeral one and the first Kangxi radical, or an Arabic letter coded once for Arabic and once for Persian.
 
 ## From the pen path to the finished font
 
 - `python3 code/inkverify.py` inks all pen paths again in both styles and compares the result with the outlines that the fonts are made from. That caught 38 chant signs in Ringmend with old ink. Now all 460,574 outlines are the same, byte for byte.
-- `python3 code/fontcheck.py` lays every encoded character of the finished fonts over its pen path and looks for strokes without ink. I looked at the worst cases and found no lost stroke. In Wodewose, falling strokes can run along the edge of the nib and fade out early. In 1,400 characters, nearly all of them Han, more than 60 units of a tip are missing that way, and in 19 more than 120. The em has 1,000 units. In Ringmend it is 133 and 27, most of them solid signs, whose edge is now read off a picture. The version 1.200 run also showed that block pieces and tall brackets no longer fitted together, because each had got a cell of its own width. They have shared cells again since.
+- `python3 code/fontcheck.py` lays every encoded character of the finished fonts over its pen path and looks for strokes without ink. I looked at the worst cases and found no lost stroke. In Wodewose, falling strokes can run along the edge of the nib and fade out early. In 1,388 characters, nearly all of them Han, more than 60 units of a tip are missing that way, and in 19 more than 120. The em has 1,000 units. In Ringmend it is 133 and 27, most of them solid signs, whose edge is now read off a picture. The version 1.200 run also showed that block pieces and tall brackets no longer fitted together, because each had got a cell of its own width. They have shared cells again since.
 - `python3 code/flatcheck.py W` and `R` draw every color glyph piece by piece and hold the sum against the plain glyph, in both color fonts of a family. When I first ran it, playing cards, dice and some faces turned out to be filled in, because a hole had gone missing or belonged to the wrong piece. The repair changed 84 color characters in Wodewose and 138 in Ringmend. The plain fonts never had that fault. In version 1.300, all 7,652 color glyphs of Wodewose add up. In Ringmend 7,715 of 7,719 do, and the other four are off by six pixels at most when the em is 160 pixels high.
 
 ## Shaping
 
-The shaping rules are this project's own, since version 1.200 for most scripts and since 1.300 for Duployan too. A program worked them out by looking at finished texts, and the [README in `workshop/rules`](../workshop/rules/README.md) tells how. The question is therefore how often they give the same result as the font that the shapes came from.
+The shaping rules are this project's own since version 1.200, except for [Duployan](#duployan). A program worked them out by looking at finished texts, and the [README in `workshop/rules`](../workshop/rules/README.md) tells how. The question is therefore how often they give the same result as the font that the shapes came from.
 
 `python3 rules/final.py W 1` and its sisters for the other files and for `R` set texts with the finished font and with the source font. They compare which shapes come out, and where each accent or vowel sign lands on its letter. Up to six units of difference are allowed, and the em has 1,000.
 
@@ -227,7 +227,14 @@ The same work also helped random words without any such sign. Of 911,763 new one
 
 ### Duployan
 
-In Duployan shorthand every letter changes with its neighbours, so it has a test of its own. `python3 rules/dupl/check.py FONT 8000` sets random words of two to nine letters that the rules had not seen, and compares every form and every place with Noto Sans Duployan. In both families, 7,583 of 7,769 words agree in full, 97.6%. In 116 a letter has another form, and in 70 a letter or a sign stands in another place. Another 231 words could not be compared, because the source font itself gives up in the middle of them. Of the two signs for overlaps, U+1BCA0 works and U+1BCA1 does nothing yet, and letters that overlap still take the room of both.
+In Duployan shorthand every letter changes with its neighbours. Our own rules of version 1.300 got 97.6% of random words right. Since version 1.310, [David Corbett's font program](https://github.com/dscorbett/duployan-font) writes the rules, around our ink, and it was tested in two steps.
+
+- **Does his program run properly here?** I had to change it a little for the Python that I have. His repository has 3,174 tests, which say for a text which letter forms should come out and where. The font that the changed program makes passes every one of them, to the unit.
+- **Do our two fonts set text like his?** `python3 duployan/check.py W FONT 4000 TESTS` compares them with the font that his program draws with its own pen. Of his tests, 1,617 have no figures or letters of other scripts, so our fonts can take them. To those I added 4,000 random words, 4,000 lines of two to four words, and 4,000 random words with accents and with the signs for thick letters, overlaps and steps. Both fonts give the same forms in all 13,617 texts, and every letter stands in its place. The one exception is a breve in Wodewose, which sits 0.08 em higher because the ink below it is thicker.
+
+The room around a word is measured on our ink. In the middle of the range it is 0.085 em on both sides of a word in Wodewose, and 0.082 and 0.083 em in Ringmend. His own font has 0.085.
+
+These rules do a lot of work. Chromium 159 needs 40 milliseconds to set 20 words, 0.14 seconds for 100, and 1.3 seconds for 1,000. The rules of version 1.300 took 0.05 seconds for 1,000. I also set lines of up to 1,000 words and compared them with the same words one by one, because his manual warns that long lines can fall apart. With HarfBuzz 15.0 they did not.
 
 For Devanagari, source font means a copy with one repair. The merged Noto font keeps two sets of these letters and changes from one to the other so late that ट्र comes apart, as in राष्ट्र. In the copy, every letter starts as the glyph that it is when it stands alone, and ट्र holds together.
 
@@ -237,7 +244,7 @@ No outside font exists to compare the rules that I wrote by hand with. Those are
 
 `python3 rules/audit_main.py W 1` looks for numbers that a source font and the finished font share.
 
-- **Rules.** None of the source fonts' tables is in the files. The rules in `Regular`, `Old` and `Duployan` are all of the kinds that this project's own programs write.
+- **Rules.** None of the source fonts' tables is in the files. The rules in `Regular` and `Old` are all of the kinds that this project's own programs write. Those in `Duployan` are written by David Corbett's program.
 - **Widths.** In `Regular`, 413 of 20,242 glyphs in Wodewose and 409 in Ringmend happen to be exactly as wide as in the source, and in `Old` 176 and 167 of 10,106. Being one to six units wider or narrower is just as common, so these are chance hits. In `Signs` nearly all glyphs match, 37,022 and 37,044 of 37,344, because a sign stands in a square cell of 1,000 units in both fonts.
 - **Points.** 188 solid signs in `Regular` were painted whole. Their corners lie about three units from the source's in Wodewose and five in Ringmend, because both follow the same shape. One or two in a hundred fall on the same point, as before.
 
@@ -245,12 +252,14 @@ No outside font exists to compare the rules that I wrote by hand with. Those are
 
 All 20 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), which Chrome and Firefox run on a font before they use it.
 
-`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 761,637 of them, with the variable fonts at both ends of their slider.
+`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 722,889 of them, with the variable fonts at both ends of their slider. For version 1.310 it drew the two Duployan files again.
 
 - FreeType 2.14.3 drew all of them at 16, 100, 300 and 600 pixels.
 - FreeType 2.13.2, which comes with Ubuntu 24.04, refuses a glyph when a single row of pixels crosses too many edges. That happens to U+FDFD, the long Arabic phrase, from about 184 pixels up, and to 17 letters in squares in Ringmend Variable from 250.
 
 ## Rebuilding
+
+For version 1.310 I built the two Duployan files again in an empty folder, with my own working folder out of reach, from nothing but this repository and FontForge. They came out the same, byte for byte. The other 18 files are the ones of version 1.300.
 
 For version 1.300 I built all 20 files a second time with the program and rules that are in this repository, and they came out the same, byte for byte. So did the web slices. Then I started once more in an empty folder, with my own working folder out of reach: only `workshop` from this repository and the packs with the pen paths from the branch `archive`. Every character was inked anew, and all 102 stores of ink were the same as before. That run found two faults. BUILD.md did not say that the letters drawn by hand have to be made again after unpacking the archive, and `webfonts.py` stopped when the folder for temporary files was on another disk. With both mended, all 20 fonts and all 58 web files were the same again.
 
@@ -261,7 +270,7 @@ For version 1.100 I unpacked the archives from the Workshop folder in a place wh
 
 ## The playground
 
-`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.300, which has new font slices, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
+`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.310, which has new font slices for Duployan, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
 
 Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then, and the program of the page has not changed.
 
@@ -271,7 +280,7 @@ WebKit is the engine inside Safari, but I only had its Linux build, which sets t
 
 ## LibreOffice
 
-I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
+I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300, and with the new Duployan files of version 1.310. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
 
 ## Not checked
 

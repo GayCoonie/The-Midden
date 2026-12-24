@@ -27,7 +27,7 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | vert | in vertical text | Turned punctuation | Han A |
 | vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
 
-The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules are this project's own, and CHECKS.md says how well they do.
+The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules for Duployan were written by David Corbett's font program, all others are this project's own, and CHECKS.md says how well they do.
 
 ## In some scripts
 

@@ -13,7 +13,7 @@ def build():
         cnt,reg,pred,far=pickle.load(open(f,'rb'))
         for c in {*reg,*pred,*far}: w[c]=2
     for r in L('corecheck'): w[r[2]]=0
-    traced={'liv','his','sealx','xegy','xkhi','xMusic','xScheh','xKirat','xGurung','xOlOnal','xBeria','xfLeg','xfSym','xfChess'}
+    traced={'liv','his','sealx','xegy','xkhi','xMusic','xScheh','xKirat','xGurung','xOlOnal','xBeria','xfLeg','xfSym','xfChess','Shorthand'}
     for c in GRAPHIC:
         if c not in W or c in(0x2800,0x13441,0x13442) or CAT[c]=='Zs' and c!=0x1680: w[c]=8; continue
         s,k=W[c]

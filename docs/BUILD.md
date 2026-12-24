@@ -20,6 +20,7 @@ I used fontTools 4.69.1, uharfbuzz 0.57.0, babel 2.19.0, gcc 13.3.0 and Chromium
 | src | the source fonts and drawings |
 | out | pen paths (`sk_*.skb`), inked outlines (`W_*.oub`, `R_*.oub`), feature code and logs |
 | rules | the shaping rules, and the programs that found them |
+| duployan | everything for the two Duployan files |
 | fonts | the finished font files |
 | page | the playground |
 | docs | the books, and `docs/src` with the scripts that print them |
@@ -72,7 +73,6 @@ First the paths as they come out of the sources:
 ```
 python3 build_han.py            # Han, Tangut, old kana and Hangul
 python3 build_scripts.py        # everything that comes from a Noto font
-python3 shorthand.py            # 38 Duployan letters that the font only draws while it shapes text
 python3 build_seal.py           # Small Seal
 python3 build_egy.py            # Egyptian Hieroglyphs Extended-A
 python3 egy6.py                 # six more of them, composed here
@@ -139,13 +139,20 @@ python3 ../rules/words.py       # real words from CLDR, for the tests and for th
 python3 ../rules/seenw.py       # looks at finished texts for strokes that join and parts that hang over
 python3 feat.py                 # writes out/W.fea and out/R.fea, with kerning measured from the ink
 python3 assemble.py W 1         # style W or R, volume 1 to 6: main, Old, Han A, Han B, Han C, Signs
-python3 duployan.py W ../fonts/WodewoseDuployan-Regular.ttf      # after volume 1, because it takes blanks and figures from there
 python3 vf.py W                 # the variable font
 python3 color.py W              # the color font, with gradients
 python3 color.py W flat         # the flat color font, for Safari, iPhones and Macs
 ```
 
-`bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`. `own.py` puts the shaping rules from `rules` into the fonts and makes the letter widths, `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. All three run inside `assemble.py`. The [README in `workshop/rules`](../workshop/rules/README.md) explains how the rules were found.
+The two Duployan files are made with David Corbett's font program, which needs FontForge. The [README in `workshop/duployan`](../workshop/duployan/README.md) says how to get it. After volume 1, because the hyphen and the space come from there:
+
+```
+FF=/folder/with/fontforge.so PY=python3.12 bash ../duployan/run.sh
+```
+
+If you change nothing about these two files, you can skip that and keep the ones that you have. Only `audit.py` and `fontcheck.py` want the pen paths that this step leaves.
+
+`bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`, and it only builds the Duployan files when `FF` is set. `own.py` puts the shaping rules from `rules` into the fonts and makes the letter widths, `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. All three run inside `assemble.py`. The [README in `workshop/rules`](../workshop/rules/README.md) explains how the rules were found.
 
 ## 6. Build the page
 

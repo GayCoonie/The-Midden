@@ -11,7 +11,9 @@ def isproc(c):
     return bool(re.match(r'(SEPARATED )?BLOCK (QUADRANT|SEXTANT|OCTANT)-',NAME[c]))
 def table():
     core=pickle.load(open(O+'lgc_W.pkl','rb'))['UNI']; plan=json.load(open(O+'plan.json')); inplan={c:n for n in plan for c in plan[n]}; W={}; bad=[]; there=[n for n in CP if os.path.exists(O+f'sk_{n}.skb')]; xgeo=skb('xgeo') if 'xgeo' in there else {}      # in a fresh workspace geo.py and seal_fix.py have not made theirs yet, and the scripts before them already ask
+    SH=cmap('Shorthand') if os.path.exists(O+'sub/Shorthand.ttf') else {}      # duployan/run.sh makes these paths, after the main files
     for c in GRAPHIC:
+        if 0x1BC00<=c<0x1BCB0: W[c]=('Shorthand',SH.get(c,c)); continue
         if isproc(c): W[c]=('proc',c); continue
         if c in core: W[c]=('core',core[c]); continue
         if c in(0x2620,): W[c]=('xcomp',c); continue

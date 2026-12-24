@@ -1,11 +1,22 @@
 Copyright 2026 The Wodewose Project Authors (Coonie)
 Copyright 2026 The Ringmend Project Authors (Coonie)
 
-WodewoseDuployan-Regular.ttf and RingmendDuployan-Regular.ttf are under the SIL
-Open Font License 1.1 below, and under no other licence. All other font files are
-offered under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at your choice.
-LICENSING.md explains that. If you pick the OFL, these are the notices that go
-with the files.
+The font files are offered under OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0, at
+your choice. LICENSING.md explains that. If you pick the OFL, these are the
+notices that go with the files.
+
+WodewoseDuployan-Regular.ttf and RingmendDuployan-Regular.ttf were made with
+David Corbett's Duployan font program. His part stays under the Apache License 2.0,
+whichever licence you choose, so keep this notice with those two files, and with
+the web fonts cut from them:
+
+  Copyright 2018-2019, 2022-2026 David Corbett
+  Copyright 2019-2022 Google LLC
+  https://github.com/dscorbett/duployan-font
+  Licensed under the Apache License, Version 2.0.
+  The text is in the file Apache-2.0.txt and at
+  http://www.apache.org/licenses/LICENSE-2.0
+  Changed for these fonts: the strokes are inked with other brushes.
 
 The shapes of both fonts are derived from other fonts and drawings, whose notices follow.
 

@@ -55,7 +55,7 @@ The whole branch `main` is about 1 GB. `git clone --depth 1 --single-branch http
 ## Good to know
 
 - 894 characters follow the 16-pixel drawings of GNU Unifont, because no other free drawing of them turned up. 360 seals are pieced together from other seals.
-- This is version 1.300. The letters look the same as in 1.200, only those of Sinhala were traced anew. Duployan shorthand now has joining rules of its own, so its two files are no longer under the OFL alone. Sinhala letters that belong together, as in ශ්‍රී, now join. Spellings with an invisible joiner between letters work in many more scripts, and far fewer rare syllables come out wrong in the scripts that stack letters. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
+- This is version 1.310. It has two new files, for Duployan shorthand. David Corbett's font program now writes their joining rules, so every word comes out as in his own font, and strokes run on as they should. The other files are the ones of version 1.300, where Sinhala letters that belong together, as in ශ්‍රී, now join. Spellings with an invisible joiner between letters work in many more scripts, and far fewer rare syllables come out wrong in the scripts that stack letters. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
 - [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong.
 - Nobody who reads these scripts has proofread them yet. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.
 - To build the fonts again, see [BUILD.md](docs/BUILD.md).
@@ -64,7 +64,7 @@ The whole branch `main` is about 1 GB. `git clone --depth 1 --single-branch http
 
 Original drawings, letters, code, page, books and pictures: `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, Copyright (c) 2026 Adam / Coonie, to the extent rights are held. No font name is reserved. When you use the fonts to make something, you owe nobody a credit.
 
-The drawings underneath come from GlyphWiki, the Noto fonts, Kaiyuan Small Seal, New Gardiner, Aegyptus by George Douros, GNU Unifont, Fairfax HD by Kreative Korp, SIL and Bravura by Steinberg. [PROVENANCE.md](docs/PROVENANCE.md) says who drew what.
+The drawings underneath come from GlyphWiki, the Noto fonts, Kaiyuan Small Seal, New Gardiner, Aegyptus by George Douros, GNU Unifont, Fairfax HD by Kreative Korp, SIL and Bravura by Steinberg. The two Duployan files were made with [David Corbett's font program](https://github.com/dscorbett/duployan-font). His part stays under the Apache License 2.0, and [his notice](LICENSING.md#duployan) has to travel with those files. [PROVENANCE.md](docs/PROVENANCE.md) says who drew what.
 
 > Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there.
 

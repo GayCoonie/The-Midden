@@ -38,33 +38,12 @@ A program found them by asking. It gave thousands of texts to an open font, look
 | `langs.py`, `variants.py SOURCE:SCRIPT` | Switch on a language or an optional set, and note which glyphs change |
 | `sw4.py` to `sw7.py` | SignWriting, which works in a way of its own. Run `sw7.py`; it runs the others |
 | `zn.py` | The marks of Znamenny notation |
-| `dupl/` | Duployan shorthand, which works in a way of its own too, see [below](#duployan) |
 | `seenw.py SOURCE` | Measures in finished texts how far strokes join and parts hang over. It also sees which letters are drawn back under the one before them. `code/own.py` needs all that for the widths. The results go into the workspace, not into this folder |
 | `bb.py`, `book.py` | Ask a font, and put rules into one. Read and write the rule files |
 
 `code/own.py` puts all of it into the finished fonts. Letter widths are made there, from the ink of the finished glyphs.
 
 The programs expect to lie in `/home/claude/w/rules`, beside the workspace that [BUILD.md](../../docs/BUILD.md) sets up, and they read the cut-down source fonts in `out/sub`. You don't need them to build the fonts again. `sol` and `var` are enough, after one run of `words.py` and one of `seenw.py`.
-
-## Duployan
-
-In this shorthand the pen runs on from letter to letter, and a round vowel turns so that it leaves the way the next letter comes in. When vowels follow each other, that goes on through all of them. So a letter can depend on everything behind it, and the learner for the other scripts got only two thirds of random words right.
-
-The programs in `dupl` go another way. What a letter has to know about the rest of the word is one of a small number of states, and what it has to know about the letter before is one of a small number of kinds. They find both by asking:
-
-| Program | What it does |
-| --- | --- |
-| `run.sh OUT.json` | All of the steps below, one after the other |
-| `texts.py` | Asks for every letter, every pair of letters and 110,000 longer texts |
-| `pen.py` | Where the pen comes into every form, and where it leaves |
-| `rest.py`, `nearest.py` | The states: two rests of a word are the same when a set of test letters before them looks the same |
-| `askkinds.py`, `askruns.py` | More questions: every kind of letter with every state, and runs of three vowels |
-| `fill.py`, `machine.py` | The full table: letter, kind of the letter before, state of the rest, and the form that follows from them. Gaps are filled from rows that agree wherever both are known |
-| `spots.py`, `overlap.py` | Where the free signs, the lines across a letter, the double mark and overlapping letters go |
-| `write.py OUT.json` | Puts it all into one file, `duployan.json` |
-| `check.py FONT.ttf 8000` | Compares a finished font with the source on words that were kept back. The font needs the list that `code/duployan.py STYLE OUT.ttf keep` writes beside it |
-
-`code/duployan.py` turns that file and our own drawings into the font. It needs nothing else from Noto Sans Duployan.
 
 ## The checks
 

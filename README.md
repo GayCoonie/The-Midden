@@ -55,9 +55,9 @@ The whole branch `main` is about 1 GB. `git clone --depth 1 --single-branch http
 ## Good to know
 
 - 894 characters follow the 16-pixel drawings of GNU Unifont, because no other free drawing of them turned up. 360 seals are pieced together from other seals.
-- This is version 1.310. It has two new files, for Duployan shorthand. David Corbett's font program now writes their joining rules, so every word comes out as in his own font, and strokes run on as they should. The other files are the ones of version 1.300, where Sinhala letters that belong together, as in ශ්‍රී, now join. Spellings with an invisible joiner between letters work in many more scripts, and far fewer rare syllables come out wrong in the scripts that stack letters. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
+- This is version 1.320. Signs that belong on the letter before them now sit there: the voicing marks of kana, tone marks beside Han characters and Korean syllables, arrows, rings and keycaps around letters, and stems and flags on notes. Old Korean syllables are built in proper proportions, and kana, dashes and brackets turn as they should in vertical text. The four Korean fillers are blank. Six files changed: `Regular`, `HanA` and `HanC` of each family. [CHECKS.md](docs/CHECKS.md#signs-that-sit-on-a-letter) has the details.
 - [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong.
-- Nobody who reads these scripts has proofread them yet. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.
+- No person who writes these scripts has proofread them yet. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.
 - To build the fonts again, see [BUILD.md](docs/BUILD.md).
 
 ## Licensing and credits

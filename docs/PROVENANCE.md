@@ -43,7 +43,7 @@ Duployan shorthand is the exception. In version 1.300 its two files had rules th
 | Symbols drawn stroke by stroke, such as the asteroids and the signs of alchemy | 133 |
 | Accented letters, small capitals, letterlike symbols and the like, built from those | 2,214 |
 | Hangul syllables and jamo, from an original set of parts | 11,620 |
-| Box drawing, blocks, braille, tally marks and other shapes that follow a rule | 1,398 |
+| Box drawing, blocks, braille, tally marks and other shapes that follow a rule | 1,394 |
 | Seals pieced together from parts of the Kaiyuan seals. 102 of them needed some modern strokes and 6 fall back on GlyphWiki | 360 |
 | Odds and ends, such as the stacked Arabic honorifics and sixteen hieroglyphs | 105 |
 

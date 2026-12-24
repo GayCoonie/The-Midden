@@ -14,7 +14,7 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | Kaiyuan Small Seal | 10,968 |
 | New Gardiner | 3,430 |
 | Built from hand-drawn letters | 2,214 |
-| Drawn by rule | 1,398 |
+| Drawn by rule | 1,394 |
 | Unifont pixels | 894 |
 | Drawn by hand for this font | 682 |
 | Aegyptus | 549 |
@@ -24,9 +24,9 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | SIL fonts | 119 |
 | Composed or drawn for this font | 105 |
 | Bravura | 43 |
-| Blank by definition | 19 |
+| Blank by definition | 23 |
 
-19 characters are blank because Unicode defines them that way: 16 spaces, the blank braille pattern and the two blank hieroglyph signs U+13441 and U+13442. The ogham space is not among them, because in stone it is a stretch of stem line, and so it is here.
+23 characters are blank because Unicode defines them that way: 16 spaces, the blank braille pattern, the two blank hieroglyph signs U+13441 and U+13442, and the four Korean fillers U+115F, U+1160, U+3164 and U+FFA0, which hold the place of a letter that is not there. The ogham space is not among them, because in stone it is a stretch of stem line, and so it is here.
 
 Thirteen signs are drawn although Unicode files them under format characters and so leaves them out of the count: the Arabic signs that run under or around a number (U+0600 to U+0605, U+06DD, U+0890, U+0891 and U+08E2), the Syriac abbreviation mark U+070F and the Kaithi number signs U+110BD and U+110CD.
 
@@ -71,7 +71,7 @@ Thirteen signs are drawn although Unicode files them under format characters and
 | Tibetan | U+0F00 | 211 | (main) | Noto |
 | Myanmar | U+1000 | 160 | (main) | Noto |
 | Georgian | U+10A0 | 88 | (main) | Noto |
-| Hangul Jamo | U+1100 | 256 | Han A 254, (main) 2 | original Hangul design 254, drawn by rule 2 |
+| Hangul Jamo | U+1100 | 256 | Han A | original Hangul design 254, blank by definition 2 |
 | Ethiopic | U+1200 | 358 | (main) | Noto |
 | Ethiopic Supplement | U+1380 | 26 | (main) | Noto |
 | Cherokee | U+13A0 | 92 | (main) | Noto |
@@ -145,7 +145,7 @@ Thirteen signs are drawn although Unicode files them under format characters and
 | Hiragana | U+3041 | 93 | Han A | GlyphWiki |
 | Katakana | U+30A0 | 96 | Han A | GlyphWiki |
 | Bopomofo | U+3105 | 43 | Han A | GlyphWiki |
-| Hangul Compatibility Jamo | U+3131 | 94 | Han A 93, (main) 1 | original Hangul design 93, drawn by rule 1 |
+| Hangul Compatibility Jamo | U+3131 | 94 | Han A | original Hangul design 93, blank by definition 1 |
 | Kanbun | U+3190 | 16 | Han A | GlyphWiki |
 | Bopomofo Extended | U+31A0 | 32 | Han A | GlyphWiki |
 | CJK Strokes | U+31C0 | 39 | Han A | GlyphWiki |
@@ -192,7 +192,7 @@ Thirteen signs are drawn although Unicode files them under format characters and
 | CJK Compatibility Forms | U+FE30 | 32 | Han A | GlyphWiki |
 | Small Form Variants | U+FE50 | 26 | Han A | GlyphWiki |
 | Arabic Presentation Forms-B | U+FE70 | 140 | (main) | Noto |
-| Halfwidth and Fullwidth Forms | U+FF01 | 225 | Han A 124, (main) 101 | GlyphWiki 124, drawn by hand for this font 98, drawn by rule 1, built from hand-drawn letters 1 |
+| Halfwidth and Fullwidth Forms | U+FF01 | 225 | Han A 125, (main) 100 | GlyphWiki 124, drawn by hand for this font 98, blank by definition 1, built from hand-drawn letters 1 |
 | Specials | U+FFFC | 2 | (main) | Noto 1, drawn by hand for this font 1 |
 | Linear B Syllabary | U+10000 | 88 | Old | Noto |
 | Linear B Ideograms | U+10080 | 123 | Old | Noto |

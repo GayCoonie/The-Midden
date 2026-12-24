@@ -112,13 +112,17 @@ These scripts did their work once and are kept only for the record. You do not n
 
 ```
 python3 lgcfont.py W && python3 lgcfont.py R     # the letters drawn by hand; needed when you start from the archive, too, because they changed after version 1.100
+python3 build_han.py jamo       # single Korean letters; needed when you start from the archive, too, because old Korean changed after version 1.310
+python3 oldko.py                # the letters of old Korean syllables, in every size that a syllable needs
 python3 pixelfill.py            # reads the signs that are painted whole off a picture
+python3 ownline.py              # one line for strokes that the sources draw as two edges, and notes put together from head, stem and flags
+python3 upright.py              # signs that turn in vertical text
 python3 reink.py                # inks every pen path that is new or has changed, in both styles
 python3 procink.py              # box drawing, braille and other characters drawn by rule
 python3 egbase.py               # a stronger line for the core hieroglyphs; run it again whenever "his" was inked again
 ```
 
-`pixelfill.py` has to run once, also when you start from the pen paths of the `archive` branch, because about 900 signs there still are outlines of the source fonts. The first time, `reink.py` inks everything, which takes 25 minutes on two cores. After that it only inks the paths that changed. It does not notice a change in `params.sh` or `brush.c`, so remove `out/inked` after one, or `out/inked/STORE.md5` if it concerns a single store. `python3 inkverify.py` inks it all once more and tells you whether any outline does not belong to its path.
+`ownline.py` and `upright.py` have to run after `pixelfill.py`, in this order. `pixelfill.py` has to run once, also when you start from the pen paths of the `archive` branch, because about 900 signs there still are outlines of the source fonts. The first time, `reink.py` inks everything, which takes 25 minutes on two cores. After that it only inks the paths that changed. It does not notice a change in `params.sh` or `brush.c`, so remove `out/inked` after one, or `out/inked/STORE.md5` if it concerns a single store. `python3 inkverify.py` inks it all once more and tells you whether any outline does not belong to its path.
 
 `params.sh` has one line of settings for each kind of script and each brush. The ones you are most likely to want:
 
@@ -185,6 +189,7 @@ CHECKS.md says what each check looks at and what it found last time.
 ```
 cd ../../code
 python3 audit.py                                   # every character present and inked
+python3 signcheck.py                               # signs that sit on a letter, Korean fillers, old Korean and vertical text
 python3 fontcheck.py Wodewose && python3 fontcheck.py Ringmend      # finished fonts against the pen paths
 python3 flatcheck.py W && python3 flatcheck.py R                    # the pieces of every color glyph against the plain glyph
 python3 ../rules/final.py W 1 && python3 ../rules/final.py W 2 && python3 ../rules/final.py W 6      # texts against the source fonts; the same for R

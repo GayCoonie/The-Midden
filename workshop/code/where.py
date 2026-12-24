@@ -14,6 +14,7 @@ def table():
     SH=cmap('Shorthand') if os.path.exists(O+'sub/Shorthand.ttf') else {}      # duployan/run.sh makes these paths, after the main files
     for c in GRAPHIC:
         if 0x1BC00<=c<0x1BCB0: W[c]=('Shorthand',SH.get(c,c)); continue
+        if c in(0x115f,0x1160,0x3164,0xffa0): bad.append(c); continue      # Korean fillers stand for a letter that is not there: assemble.py gives them a width and no ink
         if isproc(c): W[c]=('proc',c); continue
         if c in core: W[c]=('core',core[c]); continue
         if c in(0x2620,): W[c]=('xcomp',c); continue

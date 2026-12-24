@@ -25,12 +25,11 @@ if not JO: dump(HAN,O+'sk_han.skb'); dump(SINI,O+'sk_sini.skb'); dump(KANA,O+'sk
 if len(sys.argv)>1 and sys.argv[1]=='gw': print('missing',len(miss),'unresolved parts',len(D.miss)); sys.exit()
 recs=[pack(c,hangul.syllable(*hangul.decompose(c)),1000) for c in range(0xac00,0xd7a4)]
 write_skb(O+'sk_hangul.skb',recs)
-rj=[]; zero=[]
+rj=[]
 for b in ('Hangul Jamo','Hangul Jamo Extended-A','Hangul Jamo Extended-B','Hangul Compatibility Jamo'):
     for c in in_block(b):
-        s=hangul.jamo(c,NAME[c]); rj.append(pack(c,s,1000))
-        if b!='Hangul Compatibility Jamo': zero.append(pack(0x1000000+c,hangul.jamo(c,NAME[c],True),1000 if 'CHOSEONG' in NAME[c] else 0,seed=c*7+1))
-write_skb(O+'sk_jamo.skb',rj+zero); print('hangul',len(recs),len(rj),len(zero),round(time.time()-t0,1))
+        rj.append(pack(c,hangul.jamo(c,NAME[c]),1000))
+write_skb(O+'sk_jamo.skb',rj); print('hangul',len(recs),len(rj),round(time.time()-t0,1))
 if JO: sys.exit()
 print('missing',len(miss),[hex(c) for c in miss[:60]]); print('unresolved parts',len(D.miss))
 json.dump(miss,open(O+'han_missing.json','w'))

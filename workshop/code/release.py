@@ -2,7 +2,7 @@
 The same repository always gives the same names and contents. Every zip carries the licences, because the fonts have to travel with them."""
 import hashlib,os,shutil,sys,zipfile
 LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/PROVENANCE.md','docs/KNOWN-BUGS.md']
-FONTS='''{0}, version 1.310
+FONTS='''{0}, version 1.320
 
 Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scripts, symbols and emoji.
 

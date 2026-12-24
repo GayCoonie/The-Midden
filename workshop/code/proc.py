@@ -117,8 +117,8 @@ def framed(face,label,adv=0,rows=1):
 def selector(cp,face):
     if 0xfe00<=cp<=0xfe0f: return framed(face,'VS|%d'%(cp-0xfe00+1))
     if 0xe0100<=cp<=0xe01ef: return framed(face,'VS|%d'%(cp-0xe0100+17))
-    return framed(face,{0x34f:'CG|J',0x180b:'FVS|1',0x180c:'FVS|2',0x180d:'FVS|3',0x180f:'FVS|4',0x115f:'H|CF',0x1160:'H|JF',0x3164:'H|F',0xffa0:'HW|HF',0x17b4:'KH|AQ',0x17b5:'KH|AA'}[cp])
-SELECT=set(range(0xfe00,0xfe10))|set(range(0xe0100,0xe01f0))|{0x34f,0x180b,0x180c,0x180d,0x180f,0x115f,0x1160,0x3164,0xffa0,0x17b4,0x17b5}
+    return framed(face,{0x34f:'CG|J',0x180b:'FVS|1',0x180c:'FVS|2',0x180d:'FVS|3',0x180f:'FVS|4',0x17b4:'KH|AQ',0x17b5:'KH|AA'}[cp])
+SELECT=set(range(0xfe00,0xfe10))|set(range(0xe0100,0xe01f0))|{0x34f,0x180b,0x180c,0x180d,0x180f,0x17b4,0x17b5}
 # ---------------------------------------------------------------- archaic cuneiform numerals
 def rot(p,a,c=(0,0)): s,k=math.sin(a),math.cos(a); return [(c[0]+x*k-y*s,c[1]+x*s+y*k) for x,y in p]
 def cone(L,w,c=(0,0),a=0.0,fill=True):

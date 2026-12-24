@@ -168,15 +168,13 @@ def to_S(ss,box,dotr=62):
         ring=s[0]=='ring'; p=s[1] if ring else s
         out.append(S([(x0+x*(x1-x0),y0+y*(y1-y0),1.0) for x,y in p],0,0,0,1 if ring else 0))
     return out
-def jamo(cp,name,zero=False):
-    """glyph for a single jamo code point. zero=True gives the overlay form used by vjmo/tjmo"""
+def jamo(cp,name):
+    """glyph for a jamo that stands alone. The forms that build a syllable are in oldko.py"""
     m=name.split()[-1]
     if 'FILLER' in name: return []
-    if name.startswith('HANGUL CHOSEONG'): return to_S(cons_strokes(sum((cons(t) for t in m.split('-')),[])),(90,-20,910,790) if not zero else (84,250,600,800))
-    if name.startswith('HANGUL JONGSEONG'): return to_S(cons_strokes(sum((cons(t) for t in m.split('-')),[])),(90,-20,910,790) if not zero else (118-1000,-62,846-1000,176))
-    if name.startswith('HANGUL JUNGSEONG'):
-        if not zero: return to_S(vowel_strokes(m),(60,-60,940,830))
-        return to_S(vowel_strokes(m),(40-1000,200,960-1000,838))
+    if name.startswith('HANGUL CHOSEONG'): return to_S(cons_strokes(sum((cons(t) for t in m.split('-')),[])),(90,-20,910,790))
+    if name.startswith('HANGUL JONGSEONG'): return to_S(cons_strokes(sum((cons(t) for t in m.split('-')),[])),(90,-20,910,790))
+    if name.startswith('HANGUL JUNGSEONG'): return to_S(vowel_strokes(m),(60,-60,940,830))
     if name.startswith('HANGUL LETTER'):
         try: return to_S(vowel_strokes(m),(60,-60,940,830))
         except KeyError: return to_S(cons_strokes(sum((cons(t) for t in m.split('-')),[])),(90,-20,910,790))

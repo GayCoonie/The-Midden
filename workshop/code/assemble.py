@@ -36,7 +36,7 @@ def volume(c,src):
     if b in('Archaic Cuneiform Numerals','Egyptian Hieroglyph Format Controls','Cuneiform Numbers and Punctuation','Sidetic','Tulu-Tigalari','Ancient Greek Musical Notation','Glagolitic','Kawi') and s!='core' and s!='liv': return 2
     return 1
 FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:' Old',3:' Han A',4:' Han B',5:' Han C',6:' Signs'}
-VER='1.300'
+VERSION={1:'1.320',3:'1.320',5:'1.320'}      # a file keeps its number until something in it changes
 COPY={'W':'Copyright 2026 The Wodewose Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.','R':'Copyright 2026 The Ringmend Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.'}
 DESC={'W':'A brush blackletter for all of Unicode 18: wide nib, torn edges, scribal habits. Middle English wodewose, wild man of the woods.','R':'A plush brush for all of Unicode 18: every stroke is a ringed raccoon tail, and the eye closes the gaps.'}
 NOTE="Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there."      # Coonie's wording
@@ -122,22 +122,29 @@ def build(st,v):
     if v==2: B.add('u13441',None,1000,(0x13441,)); B.add('u13442',None,500,(0x13442,))
     if v==2: extras.copies(st,W,B,oub)
     if v in(3,5): extras.circle(st,B,oub)
+    turn={}; over={}      # forms for vertical text: signs that turn or move, and signs that are written over the one before them
     # stores addressed by code point
     cpstores=[s for s in vols if (s not in GIDS or (v==1 and s in HISTORIC)) and s!='core']
     from spacing import widths,READ
     for s in cpstores:
         want=vols[s]; byk=defaultdict(list)
         for c,k in want.items(): byk[k].append(c)
-        n0=0; got=[(k,g) for k,g in oub(st,s) if k in byk or s=='jamo']; own=widths(st,[(c,s,g) for k,g in got for c in byk.get(k,()) if CAT[c] not in('Mn','Me')]) if s in READ or s in('xgeo','xcomp') else {}
+        n0=0; got=[(k,g) for k,g in oub(st,s) if k in byk]; own=widths(st,[(c,s,g) for k,g in got for c in byk.get(k,()) if CAT[c] not in('Mn','Me')]) if s in READ or s in('xgeo','xcomp') else {}
         for k,g in got:
             for c in byk.get(k,()):
                 a=g.adv; dx=0
                 if CAT[c] in('Mn','Me') and a>0 and s in PLAINGID: a=0
                 if st=='R' and s in('xpx',) and a>0: a+=26; dx=13
                 if c in own: a,dx=own[c]; B.shift[gn(c)]=dx
+                if v==3 and c in(*extras.VOICE,*extras.CORNER,*extras.TONE): a,dx=extras.overlay(c,g); B.add(gn(c)+'.v',g,0,(),-590-(int(g.x.min())+int(g.x.max()))//2 if c in extras.TONE else -500); over[gn(c)]=gn(c)+'.v'
+                if v==3 and c in extras.SMALL: B.add(gn(c)+'.v',g,a,(),*extras.UP); turn[gn(c)]=gn(c)+'.v'
                 B.add(gn(c),g if len(g.x) else None,a,(c,),dx); n0+=1
-            if s=='jamo' and k>=0x1000000: B.add('jm%04X'%(k-0x1000000),g,0,())
         log(' ',s,n0,'of',len(want))
+    if v==3:
+        import oldko
+        for k,g in oub(st,'upright'): B.add(gn(k)+'.v',g,1000); turn[gn(k)]=gn(k)+'.v'
+        for c,a in oldko.FILLER.items(): B.add(gn(c),None,a,(c,))
+        over.update(oldko.add(B,oub(st,'oldko')))
     for n,r in MARKREC[st].items():
         g=run(st,[pack(1,parse(r),0,fine=1)],'H=40 ROUGH=0.6 SLIT=0' if st=='W' else 'H=60 HMIN=6 GAPMIN=9 NMAX=1 ROUGH=0.6','/tmp/mk'+st+str(v))[1]; B.add(n,g,0)
     # shaped parts
@@ -145,18 +152,16 @@ def build(st,v):
     for c in (0x20,0xa0,0x200b,0x200c,0x200d,0x34f,0x2060,0xfe00):      # signs that shaping rules look past
         if c not in B.cm and v in(2,6): B.add(gn(c),None,250 if c in(0x20,0xa0) else 0,(c,)) if c!=0x20 or 0x20 not in B.cm else 0
     if 0x25cc not in B.cm and v in(2,6): extras.circle(st,B,oub)
+    beside=extras.early(B,vols['liv'],oub(st,'liv')) if v==1 else {}
     parts=OWN.add(st,v,B,[(s,vols[s]) for s in GIDS if s in vols and s not in cpstores],oub)
-    base=B.font(fam,names=names(st,v),xh=500 if st=='W' else 520,post3=True)
+    for P in parts:
+        if P.name=='liv': P.dx.update({P.cm[c]:d for c,d in beside.items()})      # their places on Arabic, Hebrew and Syriac letters move with them
+    base=B.font(fam,version=VERSION.get(v,'1.300'),names=names(st,v),xh=500 if st=='W' else 520,post3=True)
     ends={n:B.box[n] for n in B.box}
     if fea: log(' compiling features'); addOpenTypeFeaturesFromString(base,fea); log(' features done')
     if v==3:
-        L=['languagesystem DFLT dflt; languagesystem hang dflt; languagesystem hani dflt; languagesystem kana dflt;']; vs=[(gn(a),gn(b)) for a,b in VERT.items() if a in B.cm and b in B.cm]
-        if vs: L.append('feature vert { sub [%s] by [%s]; } vert;'%(' '.join(a for a,_ in vs),' '.join(b for _,b in vs)))
-        j=[n for n in B.order if n.startswith('jm')]; V=[n for n in j if 0x1160<=int(n[2:],16)<=0x11a7 or 0xd7b0<=int(n[2:],16)<=0xd7c6]; T=[n for n in j if n not in V]
-        for t,x in (('vjmo',V),('tjmo',T)):
-            x=[n for n in x if gn(int(n[2:],16)) in B.raw]
-            if x: L.append('feature %s { sub [%s] by [%s]; } %s;'%(t,' '.join(gn(int(n[2:],16)) for n in x),' '.join(x),t))
-        addOpenTypeFeaturesFromString(base,'\n'.join(L)); log(' vert',len(vs),'jamo',len(V),len(T))
+        turn.update({gn(a):gn(b) for a,b in VERT.items() if a in B.cm and b in B.cm}); addOpenTypeFeaturesFromString(base,'languagesystem DFLT dflt; languagesystem hang dflt; languagesystem hani dflt; languagesystem kana dflt;\nfeature vert { %s } vert;'%' '.join(f'sub {a} by {b};' for a,b in sorted(turn.items())))
+        log(' vert',len(turn),'old Korean: rules',oldko.rules(base,gn),'signs over the one before',len(over)); joinfeature(base,'vert',mklookup([OB.buildSingleSubstSubtable(over)],0,1),'GSUB')      # after the rules that write a vowel under its letter
     if parts:
         L,cls=OWN.lay(base,B,parts); OWN.merge(base,L,cls); log(' all rules',{t:(len(base[t].table.LookupList.Lookup),sum(len(l.SubTable) for l in base[t].table.LookupList.Lookup)) for t in('GSUB','GPOS') if t in base}); os.environ.get('LAYONLY') and sys.exit('laid'); log(' our own rules: lookups',{t:len(x) for t,x in L.L.items()}); UVS.update(OWN.selectors(parts,B)); pickle.dump({P.name:(P.nm,P.dx,sorted(P.sol)) for P in parts},open(O+f'own_names_{st}{v}.pkl','wb'))
     quad=None
@@ -164,19 +169,22 @@ def build(st,v):
         import quadrat
         sign={B.cm[c]:c>=0x13460 for c in B.cm if 0x13000<=c<=0x1342F or 0x13460<=c<=0x143FF}; quad=quadrat.prepare(base,B,sign); setcmap(base,B.cm)
     # accents for every letter, stacks for Tulu-Tigalari, and script names for the shapers
-    subs=None; M={}; gd=base['GDEF'].table.GlyphClassDef.classDefs if 'GDEF' in base and base['GDEF'].table.GlyphClassDef else {}
+    subs=None; M={}; more=[]; gd=base['GDEF'].table.GlyphClassDef.classDefs if 'GDEF' in base and base['GDEF'].table.GlyphClassDef else {}
     if v in(1,2):
         extras.scripts(base,v); subs=extras.stacks(base,B) if v==2 else None
         if 'GPOS' in base: M=extras.marks(st,v,base,B,W)
-        if v==1: extras.znamenny(base,B,joinfeature); extras.hebrew(base,B)
+        if v==1: extras.znamenny(base,B,joinfeature); extras.hebrew(base,B); extras.music(base,B,gd,joinfeature); more=extras.general(st,base,B,gd,joinfeature,parts)
         for c,n in B.cm.items():
             if CAT.get(c) in('Mn','Me') and not re.match(r'n\d+\.',n): gd[n]=3
         for n in M: gd[n]=3
+    if v==3:
+        extras.voiced(base,B,gd,joinfeature,{**turn,**over})
+        for c in(*extras.VOICE,*extras.CORNER): gd[gn(c)]=gd[gn(c)+'.v']=3
     # eyes, ears: on every inked glyph that is not a mark
-    tgt=[n for n in B.order if B.box.get(n) and gd.get(n)!=3 and n!='.notdef' and not n.endswith('.mk') and not n.startswith('jm') and not re.fullmatch(r'q\d+',n)]; gid={n:i for i,n in enumerate(B.order)}; tgt.sort(key=gid.get)
+    tgt=[n for n in B.order if B.box.get(n) and gd.get(n)!=3 and n!='.notdef' and not n.endswith('.mk') and n[:2] not in('jv','jt') and not re.fullmatch(r'q\d+',n)]; gid={n:i for i,n in enumerate(B.order)}; tgt.sort(key=gid.get)
     nt=base['name']; nid=max([x.nameID for x in nt.names if x.nameID>=256] or [255]); spots=[(int(round((B.box[n][0]+B.box[n][2])/2/12)*12),int(round(B.box[n][3]/12)*12)+14) for n in tgt]; tg=[gid[n] for n in tgt]
     from graft import graft,multiple,markbase
-    gs=[];gp=[]
+    gs=[];gp=more
     if quad: gs,gp=([x] for x in quadrat.rules(quad))
     if M: a,b=extras.rules(st,v,B,tgt,M,subs); gs+=a; gp+=b
     for mk,(tag,label) in SETNAME[st].items():
@@ -199,6 +207,8 @@ def build(st,v):
     if v in(3,4,5):
         vh=newTable('vhea'); vh.tableVersion=0x00010000; vh.ascent=500; vh.descent=-500; vh.lineGap=0; vh.advanceHeightMax=1000; vh.minTopSideBearing=-200; vh.minBottomSideBearing=-200; vh.yMaxExtent=1100; vh.caretSlopeRise=0; vh.caretSlopeRun=1; vh.caretOffset=0; vh.reserved0=vh.reserved1=vh.reserved2=vh.reserved3=vh.reserved4=0; vh.metricDataFormat=0; vh.numberOfVMetrics=len(B.order); base['vhea']=vh
         vm=newTable('vmtx'); vm.metrics={n:(1000,880-(B.box[n][3] if B.box.get(n) else 880)) for n in B.order}; base['vmtx']=vm
+        for a,n in over.items(): vm.metrics[n]=(0,(880 if a in map(gn,extras.TONE) else -120)-B.box[n][3])      # no height, and an origin of their own in the cell they are written into
+        for c in(*extras.VOICE,*extras.CORNER): v==3 and vm.metrics.__setitem__(gn(c),(0,880-B.box[gn(c)][3]))
     extras.sequences(base,B,v,UVS)
     base['OS/2'].usMaxContext=12; base['OS/2'].achVendID='COON'
     os.makedirs(OUT,exist_ok=True); fn=OUT+(FAM[st]+VN[v]).replace(' ','')+'-Regular.ttf'; base.save(fn); log('saved',fn,os.path.getsize(fn),'glyphs',len(B.order),'chars',len(base.getBestCmap()))

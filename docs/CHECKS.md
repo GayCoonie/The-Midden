@@ -1,6 +1,6 @@
 # What was checked, and what was not
 
-Nobody who reads these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.310 changes only the two Duployan files, which were checked on 24 December 2026. Version 1.300 had mended shaping rules and new places for many marks, checked on 23 and 24 December. The drawings are the same as in version 1.200, but for the Sinhala letters and the letters of Duployan, which I traced once more. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
+No person who writes these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.320 changes how signs sit on letters in six files, `Regular`, `HanA` and `HanC` of each family. [What was done about that](#signs-that-sit-on-a-letter) was checked on 24 December 2026, and for the first time blind readers looked at samples of the fonts. The other 14 files are the ones of version 1.310. That version changed only the two Duployan files, which were checked on the same day. Version 1.300 had mended shaping rules and new places for many marks, checked on 23 and 24 December. The drawings are the same as in version 1.200, but for the Sinhala letters and the letters of Duployan, which I traced once more, and for the [few signs](#signs-that-sit-on-a-letter) that version 1.320 draws anew. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
 
 ## Every drawing, a second time
 
@@ -52,6 +52,28 @@ The script also looks for one drawing standing in for several characters. It fin
 - `python3 code/inkverify.py` inks all pen paths again in both styles and compares the result with the outlines that the fonts are made from. That caught 38 chant signs in Ringmend with old ink. Now all 460,574 outlines are the same, byte for byte.
 - `python3 code/fontcheck.py` lays every encoded character of the finished fonts over its pen path and looks for strokes without ink. I looked at the worst cases and found no lost stroke. In Wodewose, falling strokes can run along the edge of the nib and fade out early. In 1,388 characters, nearly all of them Han, more than 60 units of a tip are missing that way, and in 19 more than 120. The em has 1,000 units. In Ringmend it is 133 and 27, most of them solid signs, whose edge is now read off a picture. The version 1.200 run also showed that block pieces and tall brackets no longer fitted together, because each had got a cell of its own width. They have shared cells again since.
 - `python3 code/flatcheck.py W` and `R` draw every color glyph piece by piece and hold the sum against the plain glyph, in both color fonts of a family. When I first ran it, playing cards, dice and some faces turned out to be filled in, because a hole had gone missing or belonged to the wrong piece. The repair changed 84 color characters in Wodewose and 138 in Ringmend. The plain fonts never had that fault. In version 1.300, all 7,652 color glyphs of Wodewose add up. In Ringmend 7,715 of 7,719 do, and the other four are off by six pixels at most when the em is 160 pixels high.
+
+## Signs that sit on a letter
+
+Until version 1.310 no check looked at signs that several scripts share, such as an arrow over a letter. Most of them stood beside the letter instead of on it. A test of a sister font found four faults of this kind, and all four were in these fonts, too. So I went through the other shared signs as well. This is what version 1.320 mends in both families:
+
+- **Voicing marks of kana.** U+3099 and U+309A sit on any kana now, as Ainu needs them in か゚ and セ゚, and also in vertical text.
+- **Tone marks.** The four Chinese ones, U+302A to U+302D, stand at the corners of their character, and the two Korean ones, U+302E and U+302F, to the left of their syllable.
+- **Korean fillers.** U+115F, U+1160, U+3164 and U+FFA0 stand for a letter that is not there. They were drawn as dotted boxes and are blank now.
+- **Old Korean.** Syllables that Unicode only has as single letters, such as ᄒᆞᆫ, used to have the vowel written across the first letter. Now every letter has a form for each place in the syllable.
+- **Notes.** A stem, flag, dot or accent (U+1D165 and its relatives) finds its place on a note head, and a note in parts looks like the ready one. Nine ready notes had stems as thin as a hair and are put together from those parts now.
+- **Arrows, rings, keycaps and halves of ties.** U+20D0 to U+20F0 and U+FE20 to U+FE2F sit above, below or around their letter, in every script.
+- **Strokes that came out double.** The sources draw the Jurchen radicals U+191CD to U+191CF and the Bopomofo letters ㄡ and ㆿ with two edges where a hand makes one stroke, and the fonts showed two hairlines. They are one stroke now. The small square U+FFED is solid.
+- **Vertical text.** The long vowel mark, dashes and brackets turn, and small kana move to the upper right of their cell.
+
+How that was checked:
+
+- `python3 code/signcheck.py` sets samples of all this with the finished fonts and measures where the ink lies. All 32 points are right.
+- I set 1,354,460 texts with the six changed files before and after, among them the real words and random strings of every script in them. 7,568 came out differently, and every one of those has a mended sign in it.
+- I set each combining sign after a few letters of its own script, or after x and o if it belongs to none. 92 signs in Wodewose and 103 in Ringmend stand beside such a letter. Most of them are Arabic, Vedic, Znamenny or music signs, which nobody writes on x and o. The rest belong to scripts such as Odia, Bassa Vah and Burmese, where the tests under [Shaping](#shaping) compare their places with the source font.
+- **Blind readers.** Three instances of Claude Sonnet, which were not told what they would see, read pictures of real passages: an Ainu yukar, the preface of the Hunminjeongeum, a fable in Bopomofo, Japanese in vertical lines, and English with formulas, steps in circles and a line of music. They were asked what the passage says, where they stumbled, and whether a hand could have written it that way. They read every passage in both fonts and called all of it legible. Only the `v` of Wodewose looked wrong to them. The first round found four faults, which are mended: the dot of an old Korean vowel ran into the letter below, tone dots stood halfway between two syllables, the halves of a tie left a gap, and the notes of Ringmend were faint. After that, one reader still took the dotted vowel for ㅗ in two or three words of the Hunminjeongeum, although the two look different side by side. What they said about Latin letters is in [KNOWN-BUGS.md](KNOWN-BUGS.md#shapes-that-need-another-look).
+
+A computer that reads is no replacement for a person who grew up with a script, but it notices what a comparison of outlines can't.
 
 ## Shaping
 
@@ -252,12 +274,14 @@ No outside font exists to compare the rules that I wrote by hand with. Those are
 
 All 20 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), which Chrome and Firefox run on a font before they use it.
 
-`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 722,889 of them, with the variable fonts at both ends of their slider. For version 1.310 it drew the two Duployan files again.
+`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 728,095 of them, with the variable fonts at both ends of their slider. For version 1.320 it drew the six changed files again.
 
 - FreeType 2.14.3 drew all of them at 16, 100, 300 and 600 pixels.
 - FreeType 2.13.2, which comes with Ubuntu 24.04, refuses a glyph when a single row of pixels crosses too many edges. That happens to U+FDFD, the long Arabic phrase, from about 184 pixels up, and to 17 letters in squares in Ringmend Variable from 250.
 
 ## Rebuilding
+
+For version 1.320 I started from the older pen paths of the stores that changed, in a separate layer over my working folder, and ran only the programs in this repository. That made every changed pen path and all ink again. The six fonts came out the same, byte for byte, except that the first run had listed the single Korean letters in another order. I kept the files of the second run, and they set 208,404 texts exactly like those of the first. Volumes 2, 4 and 6 were built again with the new program, too, and are the same as before.
 
 For version 1.310 I built the two Duployan files again in an empty folder, with my own working folder out of reach, from nothing but this repository and FontForge. They came out the same, byte for byte. The other 18 files are the ones of version 1.300.
 
@@ -270,7 +294,9 @@ For version 1.100 I unpacked the archives from the Workshop folder in a place wh
 
 ## The playground
 
-`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.310, which has new font slices for Duployan, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
+`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.320, which has new font slices for the changed files, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
+
+The page loads each font in slices, and a sign can only sit on a letter from the same slice. A test page with the mended signs showed that this went wrong for arrows and rings on Latin letters and for tone dots beside Korean syllables, although the installed fonts had them right. The slices with those signs now carry the letters, too.
 
 Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then, and the program of the page has not changed.
 
@@ -280,7 +306,7 @@ WebKit is the engine inside Safari, but I only had its Linux build, which sets t
 
 ## LibreOffice
 
-I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300, and with the new Duployan files of version 1.310. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
+I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300, and with the new Duployan files of version 1.310. I have not repeated that for version 1.320. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
 
 ## Not checked
 

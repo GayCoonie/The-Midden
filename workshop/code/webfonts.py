@@ -7,6 +7,8 @@ D='/home/claude/w/fonts/'; OUT='/home/claude/w/page/fonts/'; os.makedirs(OUT,exi
 FMT={c for c in range(0x110000) if False}
 ACC={c for a,b in ((0x300,0x36f),(0x483,0x489),(0x1ab0,0x1aff),(0x1dc0,0x1dff),(0x20d0,0x20f0),(0xfe20,0xfe2f)) for c in range(a,b+1) if CAT.get(c) in('Mn','Me')}      # accents: a letter and its accent have to come from one file, so several slices carry them
 JOIN={0x200c,0x200d,0x25cc,0x34f,0x202f,0xfe00}      # and so do the joiners and the dotted circle, because shaping rules look at them
+BASE={ord(c) for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#*'}      # plain letters and figures once more beside the arrows, rings and keycaps that sit on them. The first slice has no such signs
+TONE=set(range(0x302a,0x3030))      # tone marks beside Han characters and Korean syllables: in every slice that has those
 def cm(p): return set(TTFont(D+p,lazy=True).getBestCmap())
 def cut(src,cps,dst):
     face=hb.Face(hb.Blob.from_file_path(D+src)); i=hb.SubsetInput(); i.keep_everything(); u=i.unicode_set; u.clear(); u.update(cps); i.glyph_set.clear(); i.flags=hb.SubsetFlags.NOTDEF_OUTLINE; f=hb.subset(face,i); open(TMP+dst+'.ttf','wb').write(f.blob.data)
@@ -23,11 +25,11 @@ def plan(fam):
     k=KEY[fam]; jobs=[]; var=cm(f'{fam}-Variable.ttf'); m=cm(f'{fam}-Regular.ttf')
     sym={c for c in m if CAT.get(c,'')[:1]in('S','N') and block(c) in SYMB or block(c) in SYMB}
     zw={0x200c,0x200d,0x25cc,0x20,0xa0,0x34f}
-    scr=(m-var-sym)|zw|(ACC&m); jobs+=[(f'{fam}-Variable.ttf',var,k+'-core','core'),(f'{fam}-Color.ttf',cm(f'{fam}-Color.ttf'),k+'-color','color'),(f'{fam}-ColorFlat.ttf',cm(f'{fam}-ColorFlat.ttf'),k+'-flat','flat'),(f'{fam}-Regular.ttf',scr,k+'-scripts','x'),(f'{fam}-Regular.ttf',(sym-var)|{0x20,0xfe0f,0x200d},k+'-symbols','x'),(f'{fam}Old-Regular.ttf',cm(f'{fam}Old-Regular.ttf'),k+'-old','x'),(f'{fam}Signs-Regular.ttf',cm(f'{fam}Signs-Regular.ttf'),k+'-signs','x'),(f'{fam}Duployan-Regular.ttf',cm(f'{fam}Duployan-Regular.ttf'),k+'-duployan','x')]
+    scr=(m-var-sym)|zw|(ACC&m)|BASE; jobs+=[(f'{fam}-Variable.ttf',var,k+'-core','core'),(f'{fam}-Color.ttf',cm(f'{fam}-Color.ttf'),k+'-color','color'),(f'{fam}-ColorFlat.ttf',cm(f'{fam}-ColorFlat.ttf'),k+'-flat','flat'),(f'{fam}-Regular.ttf',scr,k+'-scripts','x'),(f'{fam}-Regular.ttf',(sym-var)|{0x20,0xfe0f,0x200d},k+'-symbols','x'),(f'{fam}Old-Regular.ttf',cm(f'{fam}Old-Regular.ttf'),k+'-old','x'),(f'{fam}Signs-Regular.ttf',cm(f'{fam}Signs-Regular.ttf'),k+'-signs','x'),(f'{fam}Duployan-Regular.ttf',cm(f'{fam}Duployan-Regular.ttf'),k+'-duployan','x')]
     for v,n in (('HanA',6),('HanB',8),('HanC',5)):
         c=sorted(cm(f'{fam}{v}-Regular.ttf')-{0x20}); 
         if v=='HanA':   # kana, punctuation and jamo travel with the commonest ideographs; Hangul syllables keep together
-            hg=[x for x in c if 0xac00<=x<0xd7a4 or 0x1100<=x<0x1200 or 0xa960<=x<0xa980 or 0xd7b0<=x<0xd800]; a=[x for x in c if 0x3400<=x<0x4dc0]; u=[x for x in c if 0x4e00<=x<0xa000]; hs=set(hg+a+u); o=[x for x in c if x not in hs]; q=len(u)//3+1; L=[o+u[:q],u[q:2*q],u[2*q:],a,hg]
+            hg=[x for x in c if 0xac00<=x<0xd7a4 or 0x1100<=x<0x1200 or 0xa960<=x<0xa980 or 0xd7b0<=x<0xd800]; a=[x for x in c if 0x3400<=x<0x4dc0]; u=[x for x in c if 0x4e00<=x<0xa000]; hs=set(hg+a+u); o=[x for x in c if x not in hs]; q=len(u)//3+1; L=[x+sorted(TONE&set(c)-set(x)) for x in(o+u[:q],u[q:2*q],u[2*q:],a,hg)]
         else: q=len(c)//n+1; L=[c[i:i+q] for i in range(0,len(c),q)]
         for i,x in enumerate(L,1): jobs.append((f'{fam}{v}-Regular.ttf',set(x),f'{k}-{v.lower()}{i}','x'))
     return jobs
@@ -42,6 +44,8 @@ def css(fam):
         apart=kind in('color','flat'); g=cps if apart else {c for c in cps if c not in taken}
         if not apart: taken|=g
         if dst.endswith(('-scripts','-old','-signs','-duployan','-hana1','-hanc1')): g=g|(cps&(ACC|JOIN))
+        if dst.endswith('-scripts'): g=g|BASE
+        if '-hana' in dst: g=g|(cps&TONE)
         if not os.path.exists(OUT+dst+'.woff2'): print('no file yet for',dst); continue
         info.append({'file':dst+'.woff2','bytes':os.path.getsize(OUT+dst+'.woff2'),'chars':len(g),'from':src})
         n=fam+{'color':' Color','flat':' Color Flat'}.get(kind,''); out.insert(0,"@font-face{font-family:'%s';src:url(fonts/%s.woff2) format('woff2');font-display:swap;unicode-range:%s}"%(n,dst,rng(g)))

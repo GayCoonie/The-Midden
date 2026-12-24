@@ -1,6 +1,6 @@
 # Licensing
 
-Effective with version 1.310, for the rights held by Adam / Coonie (GitHub: GayCoonie). [Older versions](#versions-1100-and-1200) had the OFL alone on some files.
+Effective since version 1.310, for the rights held by Adam / Coonie (GitHub: GayCoonie). [Older versions](#versions-1100-and-1200) had the OFL alone on some files.
 
 ## The short version
 

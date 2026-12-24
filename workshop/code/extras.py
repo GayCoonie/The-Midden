@@ -185,3 +185,143 @@ def znamenny(font,B,join):
     made.append(('priznak',q.build(),len(q.marks),len(q.bases)))
     for k,l,*_ in made: join(font,'mkmk' if k=='MarkMarkPos' else 'mark',l,'GPOS')
     print('   Znamenny:',[(k,m,b) for k,_,m,b in made])
+
+# ---- since version 1.320: signs that stood beside their letter instead of on it
+BESIDE={0x20dd,0x20de,0x20df,0x20e4,*range(0xfe20,0xfe2e)}      # were spacing signs in the source: no width now, and drawn back over the letter before them
+AROUND=(0x20dd,0x20de,0x20df,0x20e0,0x20e2,0x20e3,0x20e4,0x20e7)      # signs around a letter: it gets as much room as they need
+GENERAL=[*range(0x20d0,0x20f0),*range(0xfe20,0xfe30)]
+HALF={0xfe26:('hm',704),0xfe2d:('hbm',-182),0xfe20:('hl',570),0xfe21:('hr',570),0xfe22:('hl',600),0xfe23:('hr',600),0xfe24:('hl',704),0xfe25:('hr',704),0xfe27:('hbl',-57),0xfe28:('hbr',-57),0xfe29:('hbl',-97),0xfe2a:('hbr',-97),0xfe2b:('hbl',-182),0xfe2c:('hbr',-182),0xfe2e:('hl',704),0xfe2f:('hr',704)}      # halves of a sign over two letters meet at the seam between them. The number is the edge that both halves share
+OWNPLACES={'Arab','Hebr','Syrc'}      # rules/sol has places on the letters of these scripts for most of these signs, but not for those in BESIDE
+def markmark(own,under,gm):
+    """accents on accents, for one side: own {mark: its place}, under {accent below it: the place it offers}"""
+    from fontTools.otlLib import builder as OB
+    q=ot.MarkMarkPos(); q.Format=1; q.ClassCount=1; q.Mark1Coverage=OB.buildCoverage(set(own),gm); q.Mark1Array=OB.buildMarkArray({n:(0,an(p)) for n,p in own.items()},gm); q.Mark2Coverage=OB.buildCoverage(set(under),gm); q.Mark2Array=ot.Mark2Array(); L=[]
+    for n in q.Mark2Coverage.glyphs: r=ot.Mark2Record(); r.Mark2Anchor=[an(under[n])]; L.append(r)
+    q.Mark2Array.Mark2Record=L; q.Mark2Array.Mark2Count=len(L); return q
+def early(B,liv,glyphs):
+    """these come in before the scripts do. Their middle goes where the other accents have theirs"""
+    key={liv[c]:c for c in BESIDE if c in liv}; dx={}
+    for k,g in glyphs:
+        if k in key: c=key[k]; dx[c]=round(-175-(int(g.x.min())+int(g.x.max()))/2); B.add(nm(c),g,0,(c,),dx[c])
+    return dx
+def anchors(st):
+    """where the hand-drawn letters carry their accents: {letter: {kind: (x, y)}} from the feature code, and the accents that can carry another one"""
+    t=open(O+f'{st}.fea').read(); at=defaultdict(dict); up={}
+    for k,body in re.findall(r'lookup mk_(\w+) \{(.*?)\} mk_\1;',t,re.S):
+        for n,x,y in re.findall(r'pos base (\S+) <anchor (-?\d+) (-?\d+)>',body): at[n][k]=(int(x),int(y))
+    for k,body in re.findall(r'lookup mm_(\w+) \{(.*?)\} mm_\1;',t,re.S):
+        for n,x,y in re.findall(r'pos mark (\S+) <anchor (-?\d+) (-?\d+)>',body): up[n]=(k,(int(x),int(y)))
+    return at,up
+def an(p):
+    from fontTools.otlLib import builder as OB
+    return OB.buildAnchor(round(p[0]),round(p[1]))
+def general(st,font,B,gd,join,parts):
+    """arrows, dots, half marks and enclosing signs, U+20D0 to U+20EF and U+FE20 to U+FE2F, on every letter. Returns entries for graft(), because fontTools needs minutes to pack this many places"""
+    from fontTools.otlLib import builder as OB
+    from fontTools import unicodedata as UD
+    from assemble import mklookup
+    at,up=anchors(st); xh=500 if st=='W' else 520; own={}; back={}; f=B.cm.get; tall=at['l']['dtop'][1]
+    for c in GENERAL:
+        n=f(c)
+        if not n or not B.box.get(n): continue
+        x0,y0,x1,y1=B.box[n]; cx=round((x0+x1)/2); k=CCC[c]; gd[n]=3
+        if c in HALF: s,e=HALF[c]; own[n]=(s,({'l':x1-30,'r':x0+30,'m':cx}[s[-1]],e+88 if s[1]=='b' else e-96))
+        elif CAT[c]=='Me' or k==1 or c in AROUND: own[n]=('ring' if c in AROUND else 'mid',(cx,round((y0+y1)/2)))
+        elif k==220: own[n]=('bot',(cx,y1+80)); back[n]=('bot',(cx,y0+40))
+        else: own[n]=('top',(cx,y0-90)); back[n]=('top',(cx,y1-40))
+    bases={}; places=lambda w,cx,cy,t,b: {'ring':(round(w/2+max(-20,min(20,cx-w/2))),cy),'hl':(w,t),'hm':(cx,t),'hr':(0,t),'hbl':(w,b),'hbm':(cx,b),'hbr':(0,b)}      # halves of one sign overlap a little at the seam, where the brush runs thin, and keep one height over all letters that are not taller still
+    for n,a in at.items():
+        if 'top' in a and n in B.raw: bases[n]={'top':a['top'],'bot':a['bot'],'mid':a['mid'],**places(B.met[n][0],*a['mid'],max(tall,a['dtop'][1]),a['dbot'][1])}
+    from own import JOINED
+    script={n:UD.script(chr(c)) for c,n in B.cm.items()}; form={P.nm[g]:sc for P in parts for g,sc in P.seen.items() if P.nm[g] not in script}      # form: joined letters and other forms without a code point
+    for n in [*(B.cm[c] for c in sorted(B.cm) if CAT.get(c,'')[:1] not in('','M','C','Z')),*form]:
+        if n in bases or n in own or not B.box.get(n) or gd.get(n) in(2,3) or not B.met[n][0]: continue
+        x0,y0,x1,y1=B.box[n]; cx=round((x0+x1)/2/12)*12; cy=round((y0+y1)/2/12)*12; b=min(y0,0); bases[n]={'top':(cx,y1),'bot':(cx,b),'mid':(cx,cy),**places(B.met[n][0],cx,cy,xh+110 if y1<=xh+110 else max(y1,760),b)}
+    gm=font.getReverseGlyphMap(); L=sorted(bases,key=gm.get); gp=[]; theirs=[n for n in L if (script.get(n) or form.get(n)) in OWNPLACES]; rest=set(L)-set(theirs); rest=[n for n in L if n in rest]; new={B.cm[c] for c in BESIDE if c in B.cm}
+    for k in('top','bot','mid','ring','hl','hm','hr','hbl','hbm','hbr'):
+        for who,ms in((rest,[(gm[n],p) for n,(z,p) in own.items() if z==k]),(theirs,[(gm[n],p) for n,(z,p) in own.items() if z==k and n in new])):
+            if ms: gp.append(('mark',None,4,[attach([gm[n] for n in who[i:i+5000]],[bases[n][k] for n in who[i:i+5000]],ms,4) for i in range(0,len(who),5000)],True))
+        if k in('top','bot'): under=sorted((gm[n],p) for n,(z,p) in {**{n:v for n,v in up.items() if n in B.raw},**back}.items() if z==k); gp.append(('mkmk',None,6,[attach([g for g,_ in under],[p for _,p in under],[(gm[n],p) for n,(z,p) in own.items() if z==k],6)],True))
+    # room for the signs that go round a letter
+    by=defaultdict(set); wide=defaultdict(list); pairs={}
+    for n in L:
+        w=B.met[n][0]
+        if 0<w<1400 and form.get(n) not in JOINED: by[-(-w//20)*20].add(n)      # a joined letter keeps its width, or the word would tear
+    for c in AROUND:
+        n=f(c)
+        if n and B.box.get(n): wide[round((B.box[n][2]-B.box[n][0]+90)/20)*20].append(n)
+    for w,g in by.items():
+        for W,m in wide.items():
+            d=(W-w)//2
+            if d>0: pairs[tuple(sorted(g,key=gm.get)),tuple(m)]=(OB.buildValue({'XPlacement':d,'XAdvance':2*d}),None)
+    join(font,'mark',mklookup([OB.buildPairPosClassesSubtable(pairs,gm)],0,2),'GPOS'); print('   signs around, above and below:',len(own),'on',len(L),'letters and signs; widths',len(by)); return gp
+HEADS=[*range(0x1d143,0x1d165),*range(0x1d1b6,0x1d1c1)]; READY=[*range(0x1d15e,0x1d165),*range(0x1d1bb,0x1d1c1)]
+def outline(font,B,n):
+    """points and ends of a glyph, from a copy, so that the stored one stays packed as it is"""
+    g=_g_l_y_f.Glyph(B.raw[n]); g.expand(font['glyf']); return g.getCoordinates(font['glyf'])[:2] if g.numberOfContours else ([],[])
+def across(font,B,n,y):
+    """where the outline of a glyph crosses the height y"""
+    P,E=outline(font,B,n); out=[]; a=0
+    for e in E:
+        q=P[a:e+1]; a=e+1; out+=[x0+(x1-x0)*(y-y0)/(y1-y0) for (x0,y0),(x1,y1) in zip(q,q[1:]+q[:1]) if (y0>y)!=(y1>y)]
+    return out
+def music(font,B,gd,join):
+    """notes put together from head, stem and flag, and the signs on them. Text in the normal forms of Unicode holds even the plain notes in parts. Where the signs go was seen in notes set with Noto Music"""
+    import unicodedata
+    from fontTools.otlLib import builder as OB
+    from assemble import mklookup
+    f=B.cm.get; gm=font.getReverseGlyphMap(); box=B.box; mid=lambda n:(box[n][0]+box[n][2])/2; stem,talk=f(0x1d165),f(0x1d166); half=(box[stem][2]-box[stem][0])/2; flags=[f(c) for c in range(0x1d16e,0x1d173)]
+    lig={tuple(f(ord(x)) for x in unicodedata.normalize('NFD',chr(c))):f(c) for c in READY}; join(font,'ccmp',mklookup([OB.buildLigatureSubstSubtable(lig)],8,4),'GSUB')      # 8: a tremolo may stand between head and stem
+    pairs={}; pull=lambda a,b,d: pairs.__setitem__((a,b),(OB.buildValue({'XAdvance':round(d)-B.met[a][0]}),None))
+    for c in HEADS:
+        n=f(c)
+        for s in(stem,talk): c in READY or pull(n,s,(mid(n) if c>=0x1d1b6 else box[n][2]-half)-mid(s))      # the stem goes up at the right edge of a round head, and in the middle of an old square one
+    for s in(stem,talk):
+        for g in flags: pull(s,g,mid(s)-half-box[g][0])
+    join(font,'mark',mklookup(OB.buildPairPosGlyphs(pairs,gm),8,2),'GPOS'); own={}; back={}
+    for a,b in((0x1d167,0x1d169),(0x1d17b,0x1d182),(0x1d185,0x1d18b),(0x1d1aa,0x1d1ad)):
+        for c in range(a,b+1):
+            n=f(c); gd[n]=3; k='stem' if c<0x1d16a else 'above' if 0x1d185<=c<=0x1d189 or c>=0x1d1aa else 'below'; own[n]=(k,(mid(n),{'stem':(box[n][1]+box[n][3])/2,'above':box[n][1],'below':box[n][3]}[k]))
+            if k!='stem': back[n]=(k,(mid(n),box[n][3]+34 if k=='above' else box[n][1]-34))
+    places=lambda head,sx,low,top: {'below':(head,low-44),'above':(sx,top+41),'stem':(sx,627)}; bases={}
+    for c in HEADS:
+        n=f(c); x0,y0,x1,y1=box[n]; sx=head=mid(n)
+        if c in READY:
+            sx=min(across(font,B,n,560))+half; head=(x0+sx+half)/2 if c<0x1d1b6 else sx
+        bases[n]=places(head,sx,y0,y1)
+        if c not in READY and c<0x1d1b6: bases[n]['stem']=(x1-half,627)
+    for n,sx in((stem,mid(stem)),(talk,mid(talk)),*((g,box[g][0]+half) for g in flags)): bases[n]=places(sx-140,sx,0,box[stem][3])
+    K=['below','above','stem']; ix=K.index
+    join(font,'mark',mklookup([OB.buildMarkBasePosSubtable({n:(ix(k),an(p)) for n,(k,p) in own.items()},{n:{ix(k):an(p) for k,p in q.items()} for n,q in bases.items()},gm)],0,4),'GPOS')
+    join(font,'mkmk',mklookup([markmark({n:p for n,(z,p) in own.items() if z==k},{n:p for n,(z,p) in back.items() if z==k},gm) for k in('below','above')],0,6),'GPOS')
+    print('   notes put together:',len(lig),'pairs',len(pairs),'signs on notes',len(own))
+KANA=[*range(0x3041,0x3097),0x309f,*range(0x30a1,0x30fb),0x30ff,*range(0x31f0,0x3200),*range(0x1aff0,0x1afff),*range(0x1b000,0x1b170)]
+SMALL={*map(ord,'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ'),*range(0x31f0,0x3200),0x1b132,0x1b150,0x1b151,0x1b152,0x1b155,*range(0x1b164,0x1b169)}; UP=(110,130)      # small kana move this far in vertical text
+VOICE=(0x3099,0x309a); CORNER=(0x302a,0x302b,0x302c,0x302d); TONE=(0x302e,0x302f)      # voicing signs of kana, tone marks at the corners of an ideograph, tone dots before a Korean syllable
+def overlay(c,g):
+    """width and shift of a sign that is written back over the character before it, or, for a tone dot, that stands before a syllable, nearer to it than to the one before (shapers move it there)"""
+    a,z=int(g.x.min()),int(g.x.max()); return (z-a+50,56-a) if c in TONE else (0,-1000)
+def picture(font,B,n):
+    """a glyph as a picture of 160 x 160, eight units to the pixel, with the baseline at row 125. Holes are painted too, because a ring must not sit in one"""
+    import cv2; im=np.zeros((160,160),np.uint8); P,E=outline(font,B,n); P=np.array(P,float); a=0
+    for e in E: cv2.fillPoly(im,[np.round(np.c_[P[a:e+1,0]/8+16,125-P[a:e+1,1]/8]).astype(np.int32)],1); a=e+1
+    return im
+def voiced(font,B,gd,join,vert):
+    """か゚ ト゚ ㇷ゚: a voicing sign sits in the upper right corner of any kana, and moves aside where the kana has a stroke of its own there. vert: {sign: its form in vertical text}"""
+    import cv2
+    from fontTools.otlLib import builder as OB
+    from assemble import mklookup
+    ms={}; bases={}; moved=0; both=np.zeros((160,160),np.uint8)
+    for c in VOICE:
+        n=B.cm[c]; x0,y0,x1,y1=(v+d for v,d in zip(B.box[n],(1000,0,1000,0))); ms[n]=(0,an((0,0))); ms[vert[n]]=(0,an((500,0))); cv2.ellipse(both,(round((x0+x1)/16)+16,round(125-(y0+y1)/16)),(round((x1-x0)/16),round((y1-y0)/16)),0,0,360,1,-1)
+    for c in KANA:
+        n=B.cm.get(c); b=n and B.box.get(n)
+        if not b: continue
+        k=cv2.dilate(picture(font,B,n),np.ones((5,5),np.uint8)); sx=max(-60,min(80,b[2]-702)) if c in SMALL else 0; sy=max(-160,min(0,b[3]-628)) if c in SMALL else 0; best=None
+        for dx in range(13):
+            for dy in range(12):
+                hit=int((np.roll(both,(-round(sy/8)-dy,round(sx/8)+dx),(0,1))&k).sum()); cost=hit*3+(dx*dx+dy*dy)**.5
+                if best is None or cost<best[0]: best=(cost,dx*8,dy*8)
+        moved+=best[1]+best[2]>0; x,y=B.met[n][0]+sx+best[1],sy+best[2]; bases[n]={0:an((x,y))}
+        if n in vert: bases[vert[n]]={0:an((x+UP[0],y+UP[1]) if c in SMALL else (x,y))}
+    gm=font.getReverseGlyphMap(); join(font,'mark',mklookup([OB.buildMarkBasePosSubtable(ms,bases,gm)],0,4),'GPOS'); print('   kana that take a voicing sign:',len(bases),'of which',moved,'move it aside')

@@ -80,8 +80,8 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | sups, subs, sinf | no | Raised and lowered figures | Core |
 | ornm | no | Sixteen ornaments on the letters a to p | Core |
 | aalt | no | Every alternate of a glyph, for apps with a glyph panel | Core |
-| vert | in vertical text | Turned punctuation | Han A |
-| vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
+| vert | in vertical text | Turns brackets, dashes and the long vowel mark, and moves small kana to the upper right of their cell | Han A |
+| ljmo, vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from single letters. The first letter has eighteen forms, for each kind of vowel with and without a last letter | Han A |
 
 The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules for Duployan were written by David Corbett's font program, all others are this project's own, and CHECKS.md says how well they do.
 
@@ -204,7 +204,7 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | --- | ---: |
 %s
 
-19 characters are blank because Unicode defines them that way: 16 spaces, the blank braille pattern and the two blank hieroglyph signs U+13441 and U+13442. The ogham space is not among them, because in stone it is a stretch of stem line, and so it is here.
+23 characters are blank because Unicode defines them that way: 16 spaces, the blank braille pattern, the two blank hieroglyph signs U+13441 and U+13442, and the four Korean fillers U+115F, U+1160, U+3164 and U+FFA0, which hold the place of a letter that is not there. The ogham space is not among them, because in stone it is a stretch of stem line, and so it is here.
 
 Thirteen signs are drawn although Unicode files them under format characters and so leaves them out of the count: the Arabic signs that run under or around a number (U+0600 to U+0605, U+06DD, U+0890, U+0891 and U+08E2), the Syriac abbreviation mark U+070F and the Kaithi number signs U+110BD and U+110CD.
 

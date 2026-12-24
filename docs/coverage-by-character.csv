@@ -3843,8 +3843,8 @@ U+115B,ᅛ,HANGUL CHOSEONG NIEUN-SIOS,Lo,Hangul Jamo,original Hangul design,jamo
 U+115C,ᅜ,HANGUL CHOSEONG NIEUN-CIEUC,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
 U+115D,ᅝ,HANGUL CHOSEONG NIEUN-HIEUH,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
 U+115E,ᅞ,HANGUL CHOSEONG TIKEUT-RIEUL,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
-U+115F,ᅟ,HANGUL CHOSEONG FILLER,Lo,Hangul Jamo,drawn by rule,proc,nothing (drawn by rule)
-U+1160,ᅠ,HANGUL JUNGSEONG FILLER,Lo,Hangul Jamo,drawn by rule,proc,nothing (drawn by rule)
+U+115F,ᅟ,HANGUL CHOSEONG FILLER,Lo,Hangul Jamo,blank by definition,,nothing (blank by definition)
+U+1160,ᅠ,HANGUL JUNGSEONG FILLER,Lo,Hangul Jamo,blank by definition,,nothing (blank by definition)
 U+1161,ᅡ,HANGUL JUNGSEONG A,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
 U+1162,ᅢ,HANGUL JUNGSEONG AE,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
 U+1163,ᅣ,HANGUL JUNGSEONG YA,Lo,Hangul Jamo,original Hangul design,jamo,Unifont by program
@@ -11543,7 +11543,7 @@ U+3160,ㅠ,HANGUL LETTER YU,Lo,Hangul Compatibility Jamo,original Hangul design,
 U+3161,ㅡ,HANGUL LETTER EU,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
 U+3162,ㅢ,HANGUL LETTER YI,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
 U+3163,ㅣ,HANGUL LETTER I,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
-U+3164,ㅤ,HANGUL FILLER,Lo,Hangul Compatibility Jamo,drawn by rule,proc,nothing (drawn by rule)
+U+3164,ㅤ,HANGUL FILLER,Lo,Hangul Compatibility Jamo,blank by definition,,nothing (blank by definition)
 U+3165,ㅥ,HANGUL LETTER SSANGNIEUN,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
 U+3166,ㅦ,HANGUL LETTER NIEUN-TIKEUT,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
 U+3167,ㅧ,HANGUL LETTER NIEUN-SIOS,Lo,Hangul Compatibility Jamo,original Hangul design,jamo,Unifont by program
@@ -55568,7 +55568,7 @@ U+FF9C,ﾜ,HALFWIDTH KATAKANA LETTER WA,Lo,Halfwidth and Fullwidth Forms,GlyphWi
 U+FF9D,ﾝ,HALFWIDTH KATAKANA LETTER N,Lo,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program
 U+FF9E,ﾞ,HALFWIDTH KATAKANA VOICED SOUND MARK,Lm,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program
 U+FF9F,ﾟ,HALFWIDTH KATAKANA SEMI-VOICED SOUND MARK,Lm,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program
-U+FFA0,ﾠ,HALFWIDTH HANGUL FILLER,Lo,Halfwidth and Fullwidth Forms,drawn by rule,proc,nothing (drawn by rule)
+U+FFA0,ﾠ,HALFWIDTH HANGUL FILLER,Lo,Halfwidth and Fullwidth Forms,blank by definition,,nothing (blank by definition)
 U+FFA1,ﾡ,HALFWIDTH HANGUL LETTER KIYEOK,Lo,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program
 U+FFA2,ﾢ,HALFWIDTH HANGUL LETTER SSANGKIYEOK,Lo,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program
 U+FFA3,ﾣ,HALFWIDTH HANGUL LETTER KIYEOK-SIOS,Lo,Halfwidth and Fullwidth Forms,GlyphWiki,kana,Unifont by program

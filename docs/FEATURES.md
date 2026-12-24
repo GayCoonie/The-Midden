@@ -24,8 +24,8 @@ Every tag in both families, what it does and which files carry it. The manuals s
 | sups, subs, sinf | no | Raised and lowered figures | Core |
 | ornm | no | Sixteen ornaments on the letters a to p | Core |
 | aalt | no | Every alternate of a glyph, for apps with a glyph panel | Core |
-| vert | in vertical text | Turned punctuation | Han A |
-| vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from conjoining jamo | Han A |
+| vert | in vertical text | Turns brackets, dashes and the long vowel mark, and moves small kana to the upper right of their cell | Han A |
+| ljmo, vjmo, tjmo | yes, in Hangul | Builds Old Korean syllables from single letters. The first letter has eighteen forms, for each kind of vowel with and without a last letter | Han A |
 
 The main, Old, Signs and Duployan volumes also carry rules that shape their scripts: they join Arabic letters and shorthand strokes, stack Indic consonants and put vowel signs in place. Those work by themselves. The rules for Duployan were written by David Corbett's font program, all others are this project's own, and CHECKS.md says how well they do.
 

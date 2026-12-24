@@ -262,7 +262,7 @@ Wodewose,U+0C5D,U+0CD6,96,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+0CDC,U+0CDC,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Unifont pixels,yes
 Wodewose,U+0CDD,U+10FF,857,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+1100,U+115E,95,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
-Wodewose,U+115F,U+1160,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Wodewose,U+115F,U+1160,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wodewose,U+1161,U+11FF,159,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
 Wodewose,U+1200,U+17B3,1370,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+17B4,U+17B5,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
@@ -490,7 +490,7 @@ Wodewose,U+2E80,U+2FFF,345,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Wodewose,U+3000,U+3000,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wodewose,U+3001,U+312F,295,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Wodewose,U+3131,U+3163,51,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
-Wodewose,U+3164,U+3164,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Wodewose,U+3164,U+3164,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wodewose,U+3165,U+318E,42,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
 Wodewose,U+3190,U+9FFF,28262,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Wodewose,U+A000,U+A69B,1660,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
@@ -573,7 +573,7 @@ Wodewose,U+FE30,U+FE6B,58,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Wodewose,U+FE70,U+FEFC,140,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+FF01,U+FF5E,94,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Wodewose,U+FF5F,U+FF9F,65,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
-Wodewose,U+FFA0,U+FFA0,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Wodewose,U+FFA0,U+FFA0,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wodewose,U+FFA1,U+FFDC,51,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Wodewose,U+FFE0,U+FFE2,3,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Wodewose,U+FFE3,U+FFE3,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
@@ -3117,7 +3117,7 @@ Ringmend,U+0C5D,U+0CD6,96,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+0CDC,U+0CDC,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Unifont pixels,yes
 Ringmend,U+0CDD,U+10FF,857,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+1100,U+115E,95,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
-Ringmend,U+115F,U+1160,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Ringmend,U+115F,U+1160,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Ringmend,U+1161,U+11FF,159,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
 Ringmend,U+1200,U+17B3,1370,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+17B4,U+17B5,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
@@ -3377,7 +3377,7 @@ Ringmend,U+2E80,U+2FFF,345,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Ringmend,U+3000,U+3000,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Ringmend,U+3001,U+312F,295,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Ringmend,U+3131,U+3163,51,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
-Ringmend,U+3164,U+3164,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Ringmend,U+3164,U+3164,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Ringmend,U+3165,U+318E,42,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,original Hangul design,
 Ringmend,U+3190,U+9FFF,28262,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Ringmend,U+A000,U+A69B,1660,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
@@ -3460,7 +3460,7 @@ Ringmend,U+FE30,U+FE6B,58,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Ringmend,U+FE70,U+FEFC,140,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+FF01,U+FF5E,94,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Ringmend,U+FF5F,U+FF9F,65,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
-Ringmend,U+FFA0,U+FFA0,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
+Ringmend,U+FFA0,U+FFA0,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Ringmend,U+FFA1,U+FFDC,51,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,GlyphWiki,
 Ringmend,U+FFE0,U+FFE2,3,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Ringmend,U+FFE3,U+FFE3,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,

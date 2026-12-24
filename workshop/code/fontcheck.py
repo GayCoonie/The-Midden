@@ -9,6 +9,7 @@ from multiprocessing import Pool
 from collections import defaultdict,Counter
 from fontTools.ttLib import TTFont
 from ucd import *; from store import *; from skb import *; from where import table
+import extras
 F='/home/claude/w/fonts/'; VN=['','Old','HanA','HanB','HanC','Signs','Duployan']; K=.1; G=None; PLAIN_='--plain' in sys.argv
 def lines(ss,x0,y1,w,h):
     im=np.zeros((h,w),np.uint8); cut=np.zeros((h,w),np.uint8); g=lambda P: np.round(np.array([((p[0]-x0)*K,(y1-p[1])*K) for p in P])*16).astype(np.int32); i=0
@@ -24,6 +25,7 @@ def lines(ss,x0,y1,w,h):
         else: cv2.polylines(im,[g(q.p)],bool(q.fl&CLOSED),1,1,shift=4)
         i+=1
     return im&(1-cv2.dilate(cut,np.ones((5,5),np.uint8)))
+OVER={*extras.BESIDE,*extras.VOICE,*extras.CORNER,*extras.TONE}      # written back over the character before them, a whole cell to the left
 def beside(I,P,most=60):
     """P moved sideways by up to 600 units, to where most of it lies on the ink I"""
     a,b=cv2.copyMakeBorder(I,0,0,most,most,cv2.BORDER_CONSTANT).astype(np.float32),P.astype(np.float32); s=cv2.matchTemplate(a,b,cv2.TM_CCORR)[0]; m=s.max(); d=min(np.flatnonzero(s>=m-.5),key=lambda i:abs(i-most))-most
@@ -55,7 +57,7 @@ def work(a):
         gx0,gy1=g.bitmap_left,g.bitmap_top; x0=min(bb[0]*K,gx0)-14; y1=max(bb[3]*K,gy1)+14; w=int(max(bb[2]*K,gx0+b.width)+14-x0)+1; h=int(y1-min(bb[1]*K,gy1-b.rows)+14)+1
         I=np.zeros((h,w),np.uint8); y=int(round(y1-gy1)); x=int(round(gx0-x0)); I[y:y+b.rows,x:x+b.width]=A; P=lines(ss,x0/K,y1/K,w,h)
         if not P.any(): o.append((c,s,'no path',0,0)); continue
-        P=P if VN[i][:3]=='Han' else beside(I,P); di=cv2.distanceTransform(1-I,cv2.DIST_L2,5); m=((P>0)&(di>2.6)).astype(np.uint8); lost=0
+        P=beside(I,P,120) if c in OVER else P if VN[i][:3]=='Han' else beside(I,P); di=cv2.distanceTransform(1-I,cv2.DIST_L2,5); m=((P>0)&(di>2.6)).astype(np.uint8); lost=0
         if m.any(): n,l,st,_=cv2.connectedComponentsWithStats(m,connectivity=8); lost=int(max(np.hypot(st[1:,2],st[1:,3]))/K)
         dp=cv2.distanceTransform(1-P,cv2.DIST_L2,5); m=((I>0)&(dp>10.5)).astype(np.uint8); stray=0
         if m.any(): n,l,st,_=cv2.connectedComponentsWithStats(m,connectivity=8); stray=int(st[1:,4].max()/K/K/1000)

@@ -32,7 +32,7 @@ def work(ids):
     return o
 if __name__=='__main__':
     J={}
-    for s in sys.argv[1:] or ['liv','his','NotoSansDuployan','NotoSansTifinagh','NotoSansSyriacWestern','NotoSansTamilSupplement','xKirat','xGurung','xOlOnal','xBeria','NotoNaskhArabic','NotoSansMono','NotoSerifDivesAkuru','NotoSerifAhom','NotoSerifDogra','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifKhojki']:
+    for s in sys.argv[1:] or ['liv','his','NotoSansDuployan','NotoSansTifinagh','NotoSansSinhala','NotoSansSyriacWestern','NotoSansTamilSupplement','xKirat','xGurung','xOlOnal','xBeria','NotoNaskhArabic','NotoSansMono','NotoSerifDivesAkuru','NotoSerifAhom','NotoSerifDogra','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifKhojki']:
         ids=sorted(read_skb(O+f'sk_{s}.skb'))
         with Pool(2,init,(s,)) as p: R=[r for x in p.map(work,[ids[i:i+200] for i in range(0,len(ids),200)],chunksize=1) for r in x]
         J[s]={str(i):q for i,q in R}; print(s,len(ids),'glyphs with a knob',len(R),flush=True)

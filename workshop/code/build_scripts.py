@@ -18,6 +18,7 @@ hank=set(k for f in('sk_han','sk_sini','sk_kana','sk_hangul','sk_jamo') for k in
 SRC=[ # name, path, options
 ('lgcx',N+'megamerge/NotoSansLiving-Regular.ttf',{'sym':0,'plainset':1}),('lgcy',N+'megamerge/NotoSansHistorical-Regular.ttf',{'plainset':1}),('lgcz',N+'fonts/NotoSerif/unhinted/ttf/NotoSerif-Regular.ttf',{'plainset':1}),
 ('NotoSansTifinagh',N+'fonts/NotoSansTifinagh/unhinted/ttf/NotoSansTifinagh-Regular.ttf',{'only':['Tifinagh']}),      # the merged font below has a Tuareg variant of this script, in which yi and yay, and yab and yah, look the same
+('NotoSansSinhala',N+'fonts/NotoSansSinhala/unhinted/ttf/NotoSansSinhala-Regular.ttf',{'only':['Sinhala']}),      # the merged font below has none of the joined letters of this script
 ('liv',N+'megamerge/NotoSansLiving-Regular.ttf',{}),('his',N+'megamerge/NotoSansHistorical-Regular.ttf',{}),
 ]+[(k,N+f'fonts/{k}/unhinted/ttf/{k}-Regular.ttf',{}) for k in ('NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','NotoTraditionalNushu')]+[
 ('NotoMusic',N+'fonts/NotoMusic/unhinted/ttf/NotoMusic-Regular.ttf',{'sym':1}),('NotoZnamennyMusicalNotation',N+'fonts/NotoZnamennyMusicalNotation/unhinted/ttf/NotoZnamennyMusicalNotation-Regular.ttf',{'sym':1}),

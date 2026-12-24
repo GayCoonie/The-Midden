@@ -1,27 +1,27 @@
-ring-core is up to date
-ring-color is up to date
-ring-flat is up to date
-ring-scripts 12557 25028968 -> 8944840 172.2
-ring-symbols 6881 7904788 -> 3569940 28.6
-ring-old 12103 16283924 -> 8693752 58.9
-ring-signs is up to date
-ring-duployan is up to date
-ring-hana1 is up to date
-ring-hana2 is up to date
-ring-hana3 is up to date
-ring-hana4 is up to date
-ring-hana5 is up to date
-ring-hanb1 is up to date
-ring-hanb2 is up to date
-ring-hanb3 is up to date
-ring-hanb4 is up to date
-ring-hanb5 is up to date
-ring-hanb6 is up to date
-ring-hanb7 is up to date
-ring-hanb8 is up to date
-ring-hanc1 is up to date
-ring-hanc2 is up to date
-ring-hanc3 is up to date
-ring-hanc4 is up to date
-ring-hanc5 is up to date
-ring.css 26 slices 141505860 bytes
+ring-core 4502 4945120 -> 2534840 10.2
+ring-color 7268 19641660 -> 6082856 33.8
+ring-flat 7268 19586292 -> 6058100 36.3
+ring-scripts 12557 25583232 -> 9173628 144.5
+ring-symbols 6881 13020468 -> 5084972 46.5
+ring-old 12103 16458336 -> 8748876 41.2
+ring-signs 681 20594472 -> 10827008 45.6
+ring-duployan 154 2312164 -> 815024 7.4
+ring-hana1 9582 9557352 -> 5399780 18.5
+ring-hana2 6998 8254424 -> 4677884 19.9
+ring-hana3 6996 9345060 -> 5252900 22.8
+ring-hana4 6592 8219880 -> 4686448 17.5
+ring-hana5 11527 11731180 -> 6074016 24.1
+ring-hanb1 7544 8435372 -> 4816040 17.2
+ring-hanb2 7544 9066180 -> 5158492 19.6
+ring-hanb3 7544 9313892 -> 5293704 18.4
+ring-hanb4 7544 9984244 -> 5661464 21.1
+ring-hanb5 7544 10367788 -> 5830264 20.6
+ring-hanb6 7544 10841836 -> 6103948 21.2
+ring-hanb7 7544 9505104 -> 5424424 20.9
+ring-hanb8 7542 9301180 -> 5311268 17.2
+ring-hanc1 6885 8150328 -> 4573720 17.1
+ring-hanc2 6885 7337504 -> 4206104 14.3
+ring-hanc3 6885 8587340 -> 4907084 16.0
+ring-hanc4 6885 9165108 -> 5198096 18.0
+ring-hanc5 6883 9079796 -> 5102268 15.9
+ring.css 26 slices 143003208 bytes

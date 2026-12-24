@@ -41,7 +41,7 @@ class Builder:
         if g is not None and len(g.x):
             s.mp=max(s.mp,len(g.x)); s.mc=max(s.mc,len(g.ends)); s.bb=[min(s.bb[0],xm),min(s.bb[1],int(g.y.min())+dy),max(s.bb[2],int(g.x.max())+dx),max(s.bb[3],int(g.y.max())+dy)]
         for u in uni: s.cm[u]=name
-    def font(s,fam,style='Regular',version='1.200',asc=950,desc=-300,win=None,names={},post3=False,xh=500,cap=700):
+    def font(s,fam,style='Regular',version='1.300',asc=950,desc=-300,win=None,names={},post3=False,xh=500,cap=700):
         f=TTFont(sfntVersion='\0\1\0\0'); f.setGlyphOrder(s.order); f.recalcBBoxes=False; f.recalcTimestamp=False
         gl=newTable('glyf'); gl.glyphs={}; gl.glyphOrder=s.order; gl.axisTags=[]
         for n in s.order: gl.glyphs[n]=_g_l_y_f.Glyph(s.raw.get(n,b''))

@@ -1,6 +1,6 @@
 # The Midden, with Wodewose and Ringmend
 
-**Licensing:** Everything original here is **OFL-1.1 OR CC-BY-4.0 OR (Expat/MIT OR Apache-2.0)**, at your choice. 18 of the 20 font files carry the whole choice too. The two small Duployan files are under the [OFL](LICENSES/OFL-1.1.txt) alone, because they hold the joining rules of someone else's OFL font. [LICENSING.md](LICENSING.md) says what falls where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names everyone.
+**Licensing:** Everything original here is **OFL-1.1 OR CC-BY-4.0 OR (Expat/MIT OR Apache-2.0)**, at your choice. All 20 font files carry the whole choice too. [LICENSING.md](LICENSING.md) says what falls where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names everyone.
 
 Two typefaces, each with all 172,636 graphic characters of Unicode 18, and a page for playing with them.
 
@@ -32,7 +32,7 @@ Start with `Wodewose-Regular.ttf` or `Ringmend-Regular.ttf`. They hold Latin, Gr
 | `HanB` | Rare Han, extensions B to F |
 | `HanC` | The newest Han, seal script, Tangut, Khitan and Jurchen |
 | `Signs` | SignWriting |
-| `Duployan` | Duployan shorthand. This one is under the OFL alone |
+| `Duployan` | Duployan shorthand |
 | `Variable` | Letters with a slider. Wodewose bleeds and Ringmend mends |
 | `Color` | Six palettes, drawn with gradients |
 | `ColorFlat` | The same without gradients, for Macs, iPhones and iPads, which leave the color out of the other one |
@@ -55,9 +55,8 @@ The whole branch `main` is about 1 GB. `git clone --depth 1 --single-branch http
 ## Good to know
 
 - 894 characters follow the 16-pixel drawings of GNU Unifont, because no other free drawing of them turned up. 360 seals are pieced together from other seals.
-- This is version 1.200. The letters look the same as in 1.100. New are the rules that join and stack them, the places of accents, and the widths of letters outside Latin, Greek and Cyrillic, because the old ones came from OFL fonts. In a few scripts some rare combinations now look different. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
-- [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong. The main ones are joined letters in Sinhala, some vowel signs in Tibetan, and signs in Telugu. We are working on them.
-- The Duployan shorthand is the one script that is under the OFL alone. Its two files still hold rules from Noto Sans Duployan.
+- This is version 1.300. The letters look the same as in 1.200, only those of Sinhala were traced anew. Duployan shorthand now has joining rules of its own, so its two files are no longer under the OFL alone. Sinhala letters that belong together, as in ශ්‍රී, now join. Spellings with an invisible joiner between letters work in many more scripts, and far fewer rare syllables come out wrong in the scripts that stack letters. [CHECKS.md](docs/CHECKS.md#shaping) has the numbers.
+- [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong.
 - Nobody who reads these scripts has proofread them yet. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.
 - To build the fonts again, see [BUILD.md](docs/BUILD.md).
 

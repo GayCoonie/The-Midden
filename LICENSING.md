@@ -1,13 +1,12 @@
 # Licensing
 
-Effective with version 1.200, for the rights held by Adam / Coonie (GitHub: GayCoonie). In version 1.100, only the six Han files carried the whole choice.
+Effective with version 1.300, for the rights held by Adam / Coonie (GitHub: GayCoonie). [Older versions](#versions-1100-and-1200) had the OFL alone on some files.
 
 ## The short version
 
 | What | Licence |
 | --- | --- |
-| All font files of both families but the two `Duployan` files: 18 files, whole, and the web slices of them in `site` | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, with [a note on some shapes](#shapes-that-came-from-ofl-fonts) |
-| `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf`, and the web slices of them | `OFL-1.1` |
+| All 20 font files of both families, whole, and the web slices of them in `site` | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, with [a note on some shapes](#shapes-that-came-from-ofl-fonts) |
 | The page, the program and its recipes, the manuals, books, specimen sheets and other original material | `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0` |
 | Drawings, fonts and data by other people | Their own terms, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
@@ -35,24 +34,24 @@ In practice a program drew each such sign as a picture made of pixels, found the
 
 The note is about these characters, the same number of them in each file of both families unless it says otherwise:
 
-| Shapes from | `Wodewose` | `Ringmend` | `Old` | `Signs` | `HanC` |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Noto | 18,527 | 18,742 | 7,304 | 672 | 470 |
-| Kaiyuan Small Seal |  |  |  |  | 10,968 |
-| New Gardiner |  |  | 3,430 |  |  |
-| GNU Unifont, its stored pixels | 248 | 248 | 74 |  | 572 |
-| Fairfax HD | 548 | 548 |  |  |  |
-| Seals pieced together from parts of Kaiyuan Small Seal |  |  |  |  | 360 |
-| Fonts by SIL | 119 | 119 |  |  |  |
-| Bravura | 43 | 43 |  |  |  |
-| Drawn here, with a part from one of these fonts | 221 | 539 | 30 |  |  |
-| **Together** | **19,706** | **20,239** | **10,838** | **672** | **12,370** |
+| Shapes from | `Wodewose` | `Ringmend` | `Old` | `Signs` | `HanC` | `Duployan` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Noto | 18,528 | 18,743 | 7,304 | 672 | 470 | 143 |
+| Kaiyuan Small Seal |  |  |  |  | 10,968 |  |
+| New Gardiner |  |  | 3,430 |  |  |  |
+| GNU Unifont, its stored pixels | 248 | 248 | 74 |  | 572 |  |
+| Fairfax HD | 548 | 548 |  |  |  |  |
+| Seals pieced together from parts of Kaiyuan Small Seal |  |  |  |  | 360 |  |
+| Fonts by SIL | 119 | 119 |  |  |  |  |
+| Bravura | 43 | 43 |  |  |  |  |
+| Drawn here, with a part from one of these fonts | 221 | 539 | 30 |  |  |  |
+| **Together** | **19,707** | **20,240** | **10,838** | **672** | **12,370** | **143** |
 
 The two color fonts and the variable font of each family hold some of the same characters as `Regular`, and the note goes for those too.
 
 ## How the rules and widths were made
 
-A font holds more than shapes. It also has rules, which join Arabic letters and stack Indic consonants, places where accents go, and a width for every letter. Version 1.100 had taken those over from OFL fonts for most scripts. Version 1.200 does not:
+A font holds more than shapes. It also has rules, which join Arabic letters and stack Indic consonants, places where accents go, and a width for every letter. Version 1.100 had taken those over from OFL fonts for most scripts. Since version 1.200 they are our own, and since version 1.300 also for Duployan shorthand:
 
 - **Rules.** A program gave texts to each source font, looked at which letters came out, and wrote rules that give the same result. It did not open the rule tables of any source font.
 - **Places of accents and vowel signs.** They were measured the same way, from where the marks stood in finished texts, with one place for each kind of mark on each letter.
@@ -62,26 +61,21 @@ The rules, the programs that found them and what they were tested on are in [wor
 
 SIL, who wrote the OFL, sees this more strictly. [Question 1.25 of its FAQ](https://openfontlicense.org/ofl-faq/) says that a font made by an AI system from the source files of an OFL font should count as a derivative work and stay under the OFL. That is SIL's reading, and the licence text itself says nothing about AI. If you want to be on the safe side, choose the OFL. Every file allows it.
 
-## Why the two Duployan files stay under the OFL alone
-
-Duployan is a shorthand, and every letter changes with the ones around it. Rules of our own got only two thirds of random words right. So these two small files keep the joining rules and widths of Noto Sans Duployan, and with them its licence.
-
 ## Which drawings carry the whole choice
 
 [docs/licence-by-range.csv](docs/licence-by-range.csv) says it for every character of both families. Its last column marks the characters that the note above is about.
 
 | Licence of the drawing | Wodewose | Ringmend |
 | --- | ---: | ---: |
-| `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0` | 172,493 | 172,493 |
-| `OFL-1.1` | 143 | 143 |
+| `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0` | 172,636 | 172,636 |
 
 The features and the kerning of the hand-drawn letters, in `workshop/out/W.fea` and `R.fea`, are original.
 
 The pen paths on the `archive` branch are workshop material and stay under the licence of the source that they were made from. Some of them, for about 900 signs that were painted whole, still hold the outline points of the source font.
 
-## Version 1.100
+## Versions 1.100 and 1.200
 
-The files of version 1.100 stay as they were. Their name tables, and the manuals that came with them, name the OFL alone. That stays true for the `Regular`, `Old`, `Signs`, `Color`, `ColorFlat` and `Variable` files of that version, because they hold rules and widths of OFL fonts. Take version 1.200 if you want the whole choice. Nothing is withdrawn.
+The files of version 1.100 stay as they were. Their name tables, and the manuals that came with them, name the OFL alone. That stays true for the `Regular`, `Old`, `Signs`, `Color`, `ColorFlat` and `Variable` files of that version, because they hold rules and widths of OFL fonts. In version 1.200 it stays true for `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf`, which hold the joining rules and widths of Noto Sans Duployan. Take version 1.300 if you want the whole choice. Nothing is withdrawn.
 
 ## Making things with the fonts
 

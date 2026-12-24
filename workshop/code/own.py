@@ -142,6 +142,8 @@ def lay(font,B,parts):
         for sc,d in P.sol.items():
             tag=tuple(d['tag']); tags+=tag; n0=len(L.L['GSUB']); t0=time.time()
             for F,k,m in d['seeds']:
+                if hasattr(m,'write'):      # pairs that are left alone behind some glyphs
+                    q=m.rename(f); q and q.write(L,feats=(F,),scripts=tag); continue
                 if k=='m':
                     q={f(a):[f(x) for x in b] for a,b in m.items() if f(a) and all(f(x) for x in b)}
                     if q: L.multiple(q,feats=(F,),scripts=tag)
@@ -175,6 +177,8 @@ def lay(font,B,parts):
                 shift={nm[g]:P.dx.get(g,0) for g in P.seen}
                 if circ and P.cm.get(0x25cc) and nm.get(P.cm[0x25cc])==circ and P.cm[0x25cc] not in P.dx: x=TTFont(O+f'sub/{P.name}.ttf',lazy=True)['glyf'][P.cm[0x25cc]]; b=B.box[circ]; shift[circ]=round((b[0]+b[2])/2-(x.xMin+x.xMax)/2*P.k)      # the dotted circle comes from another part: line up the middles
                 q['wide']={nm[g]:v for g,v in P.room.items() if g in P.marks and g in d.get('wide',()) and f(g)}; q['own']={g:v for g,v in q['own'].items() if g not in q['wide']}
+                alt=[(f(x),f(y)) for m in [*d['var']['langs'].values(),*d['var']['opt'].values()] for x,y in m.items() if f(x) and f(y)]; ren=lambda Z: (lambda k: k|{y for x,y in alt if x in k})({'|' if g=='|' else f(g) for g in Z}-{None})
+                q['nudge']=[[([ren(z) for z in b],[ren(z) for z in o],ren(m),[ren(z) for z in a],v) for b,o,m,a,v in r] for r in pl.get('nudge',())]; q['nudge']=[[x for x in r if x[2]] for r in q['nudge']]      # pushes by the neighbours, from nudge.py
                 S=type('S',(),{})(); S.place=q; S.late=d['late']; S.sc=d['sc']; place.put(S,L,tag,shift)
             print('    rules of',P.name,sc,len(L.L['GSUB'])-n0,'lookups',sum(tables(l) for l in L.L['GSUB'][n0:]),'tables',round(time.time()-t0,1),flush=True)
     return L,cls
@@ -195,10 +199,10 @@ def merge(font,L,cls):
             if l.LookupFlag&16: l.MarkFilteringSet+=m0
             for x in l.SubTable:
                 x=getattr(x,'ExtSubTable',x)
-                for q in getattr(x,'SubstLookupRecord',None) or (): q.LookupListIndex+=n0
-                for s in getattr(x,'ChainSubClassSet',None) or ():
-                    for r in (s.ChainSubClassRule if s else ()):
-                        for q in r.SubstLookupRecord: q.LookupListIndex+=n0
+                for q in [*(getattr(x,'SubstLookupRecord',None) or ()),*(getattr(x,'PosLookupRecord',None) or ())]: q.LookupListIndex+=n0
+                for s in getattr(x,'ChainSubClassSet',None) or getattr(x,'ChainPosClassSet',None) or ():
+                    for r in ((getattr(s,'ChainSubClassRule',None) or getattr(s,'ChainPosClassRule',())) if s else ()):
+                        for q in getattr(r,'SubstLookupRecord',None) or getattr(r,'PosLookupRecord',()): q.LookupListIndex+=n0
             t.LookupList.Lookup.append(l)
         t.LookupList.LookupCount=len(t.LookupList.Lookup); by=defaultdict(lambda:defaultdict(set)); have={r.ScriptTag for r in t.ScriptList.ScriptRecord}; key={}
         for c,f,i in L.F[tag]: by[c][f].add(i+n0)

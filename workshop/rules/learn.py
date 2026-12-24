@@ -68,6 +68,28 @@ class Rule:
 class Rules(list): pass
 class Table(Rules):
     """a list of whole stacks, longest first, each with what it becomes: made by table.py and asked before the learned rules"""
+class Span:
+    """a rule written by hand for a stretch of any length: a set of glyphs for every place before, inside and after it, and what the glyphs at some places inside turn into. The shaper goes on behind the stretch, so signs can be changed in pairs"""
+    __slots__=('before','inside','after','do')
+    def __init__(s,before,inside,after,do): s.before,s.inside,s.after,s.do=[tuple(map(frozenset,q)) for q in (before,inside,after)]+[do]      # do: {place inside: {glyph: glyph}}
+    def glyphs(s): return {g for m in s.do.values() for g in m.values()}
+    def rename(s,f):
+        z=[[{x for x in map(f,q) if x} for q in side] for side in (s.before,s.inside,s.after)]; do={i:{f(a):f(b) for a,b in m.items() if f(a) and f(b)} for i,m in s.do.items()}
+        return Span(*z,do) if all(q for side in z for q in side) and all(do.values()) else None
+class Spans(Rules):
+    """such rules in one lookup, the first one that fits wins"""
+class Barred(dict):
+    """pairs and what they turn into, like any dictionary of seeds, but not when one of the rows in `after` stands before them (each a tuple of glyphs in reading order). The table for that comes first and does nothing.
+    When a shaper asks what the feature would do with a pair, it still gets the right answer from the second table"""
+    after=()
+    def __init__(s,m=(),after=()): super().__init__(m); s.after=tuple(after)
+    def __reduce__(s): return Barred,(dict(s),s.after)
+    def rename(s,f):
+        m={tuple(map(f,a)):f(b) for a,b in s.items()}; q=[tuple(map(f,r)) for r in s.after]
+        return Barred({a:b for a,b in m.items() if b and None not in a},[r for r in q if None not in r])
+    def write(s,L,**k):
+        by=defaultdict(dict); do=L.liga(dict(s)); [by[a[1:]].__setitem__(a[0],b) for a,b in s.items()]; rows=[([{g} for g in r],[{a[0]}]+[{g} for g in a[1:]],[],{}) for r in s.after for a in s]
+        return L.chain(rows+[([],[{g} for g in a],[],{0:do}) for a in s],**k)
 def gather(pairs):
     P=[]; first=set(); ids={E_:0}; names=[E_]
     for b,a in pairs:
@@ -297,6 +319,12 @@ class Shared:
 MAXK=24; ROOM=44000
 def put(L,rules,feat,scripts,flag=0,keep=None):
     if isinstance(rules,Table): return listed(L,rules,feat,scripts,flag,keep)
+    if isinstance(rules,Spans):
+        at={}; key=lambda m: tuple(sorted(m.items()))
+        for r in rules:
+            for m in r.do.values():
+                if key(m) not in at: at[key(m)]=L.single(m)
+        return L.chain([(r.before,r.inside,r.after,{i:at[key(m)] for i,m in r.do.items()}) for r in rules],feats=(feat,),scripts=scripts,flag=flag,markset=keep)
     pool=Shared(L,flag,keep) if SHARE else Pool(); R=[]
     for r in rules:
         b=[r.co.get(-i) for i in range(1,1-min([0,*r.co]))]; n=len(r.rest)+1; a=[r.co.get(i) for i in range(n,max([n-1,*r.co])+1)]; by=defaultdict(lambda:defaultdict(dict))

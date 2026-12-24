@@ -1,5 +1,5 @@
 """bb.py - black-box helpers: ask a font what it does with a string, and put rules of our own on the same set of glyphs"""
-import sys,io; sys.path.insert(0,'/home/claude/w/code')
+import sys,io,math; sys.path.insert(0,'/home/claude/w/code')
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont,newTable
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -27,11 +27,14 @@ def source(name):
     return s,t
 def bare(t):
     """the font without any layout table"""
-    b=io.BytesIO(); t.save(b); b.seek(0); n=TTFont(b)
-    for x in('GSUB','GPOS','GDEF'):
-        if x in n: del n[x]
-    return n
+    if not hasattr(t,'plain_'):      # packing all the outlines takes seconds, so it is done once
+        b=io.BytesIO(); t.save(b); b.seek(0); n=TTFont(b)
+        for x in('GSUB','GPOS','GDEF'):
+            if x in n: del n[x]
+        t.names_=n.getGlyphOrder(); n['post'].formatType=3.0; t.plain_=data(n)      # the names stay here, a shaper has no use for them
+    n=TTFont(io.BytesIO(t.plain_)); n.setGlyphOrder(list(t.names_)); return n
 def data(t): b=io.BytesIO(); t.save(b); return b.getvalue()
+from collections import defaultdict; from itertools import product
 from fontTools.otlLib import builder as OB
 from fontTools.ttLib.tables import otTables as ot
 def logged(f):
@@ -74,6 +77,54 @@ class Layout:
             for p,l in sorted(do.items()): r=ot.SubstLookupRecord(); r.SequenceIndex=p; r.LookupListIndex=l; x.SubstLookupRecord.append(r)
             x.SubstCount=len(x.SubstLookupRecord); out.append(x)
         return s.add('GSUB',out,**k)
+    @logged
+    def push(s,rules,**k):
+        """rules: [(before, marks, behind, (x,y))]: a mark with these neighbours moves by that much; each neighbour is a set of glyphs, in reading order; the first rule that fits wins"""
+        from fontTools.ttLib.tables.otBase import ValueRecord
+        # the distances. A mark's first one goes into the first table, its second into the second, and so on. The whole font shares these tables
+        pool=s.__dict__.setdefault('dist',[]); at={}; grown=set()
+        for b,m,a,d in rules:
+            if d==(0,0): continue
+            i=next((i for i,(q,_) in enumerate(pool) if all(q.get(g,d)==d for g in m)),None)
+            if i is None: i=len(pool); pool.append([{},None])
+            if not m<=pool[i][0].keys(): pool[i][0].update(dict.fromkeys(m,d)); grown.add(i)
+            at[frozenset(m),d]=i
+        for i in sorted(grown):
+            v={}
+            for g,(x,y) in pool[i][0].items(): v[g]=r=ValueRecord(); r.XPlacement=x; r.YPlacement=y
+            n=s.add('GPOS',OB.buildSinglePos(v,s.gm))
+            if pool[i][1] is None: pool[i][1]=n
+            else: new=s.L['GPOS'].pop(); old=s.L['GPOS'][pool[i][1]]; old.SubTable=new.SubTable; old.SubTableCount=new.SubTableCount
+        def rec(m,d):
+            if d==(0,0): return []
+            r=ot.PosLookupRecord(); r.SequenceIndex=0; r.LookupListIndex=pool[at[frozenset(m),d]][1]; return [r]
+        # rules for marks that never meet can stand in any order, so rules for the same marks come together
+        home={}
+        for _,m,_,_ in rules:
+            h={home[g] for g in m if g in home}; z=min(h) if h else len(home)
+            if len(h)>1: home={g:z if c in h else c for g,c in home.items()}
+            home.update(dict.fromkeys(m,z))
+        rules=sorted(rules,key=lambda r:home[next(iter(r[1]))]); cov=lambda g: OB.buildCoverage(set(g),s.gm)
+        def kinds(sets):
+            """glyphs that no set tells apart are one class -> {glyph: class}, {set: its classes}"""
+            by=defaultdict(list); [by[g].append(i) for i,q in enumerate(sets) for g in q]; n={}; c={g:n.setdefault(tuple(v),len(n)+1) for g,v in sorted(by.items())}; return c,{q:sorted({c[g] for g in q}) for q in sets}
+        def tables(R):
+            """one table of classes for all these rules, or two halves when that would grow too big, or a table of its own for a single rule"""
+            if len(R)>1:
+                B,I,A=[kinds(list(dict.fromkeys(frozenset(x) for r in R for x in f(r)))) for f in (lambda r:r[0],lambda r:[r[1]],lambda r:r[2])]; z=[(len(b)+len(a),math.prod(len(B[1][frozenset(x)]) for x in b)*math.prod(len(A[1][frozenset(x)]) for x in a)*len(I[1][frozenset(m)])) for b,m,a,_ in R]
+                if sum(q*(14+2*c) for c,q in z)>max(1500,150*len(R)) or len(R)>400: h=len(R)//2; return tables(R[:h])+tables(R[h:])
+                x=ot.ChainContextPos(); x.Format=2; x.Coverage=cov({g for r in R for g in r[1]}); sets=defaultdict(list)
+                for nm,q in(('BacktrackClassDef',B),('InputClassDef',I),('LookAheadClassDef',A)): c=ot.ClassDef(); c.classDefs=dict(q[0]); setattr(x,nm,c)
+                for b,m,a,d in R:
+                    for i in I[1][frozenset(m)]:
+                        for kb in product(*[B[1][frozenset(q)] for q in reversed(b)]):
+                            for ka in product(*[A[1][frozenset(q)] for q in a]): r=ot.ChainPosClassRule(); r.Backtrack=list(kb); r.Input=[]; r.LookAhead=list(ka); r.BacktrackGlyphCount=len(kb); r.InputGlyphCount=1; r.LookAheadGlyphCount=len(ka); r.PosLookupRecord=rec(m,d); r.PosCount=len(r.PosLookupRecord); sets[i].append(r)
+                x.ChainPosClassSet=[None]*(max(sets)+1); x.ChainPosClassSetCount=len(x.ChainPosClassSet)
+                for i,q in sets.items(): c=ot.ChainPosClassSet(); c.ChainPosClassRule=q; c.ChainPosClassRuleCount=len(q); x.ChainPosClassSet[i]=c
+                return [x]
+            b,m,a,d=R[0]; x=ot.ChainContextPos(); x.Format=3; x.BacktrackCoverage=[cov(g) for g in reversed(b)]; x.InputCoverage=[cov(m)]; x.LookAheadCoverage=[cov(g) for g in a]; x.BacktrackGlyphCount=len(b); x.InputGlyphCount=1; x.LookAheadGlyphCount=len(a); x.PosLookupRecord=rec(m,d); x.PosCount=len(x.PosLookupRecord); return [x]
+        out=tables(rules)
+        return s.add('GPOS',out,**k)
     @logged
     def markbase(s,marks,bases,mk=False,**k):
         """marks {glyph:(class,(x,y))}, bases {glyph:{class:(x,y)}}"""

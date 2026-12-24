@@ -6,6 +6,7 @@ def load(n,sc):
     if os.path.exists(p): d=book.load(p); s.CM,s.seeds,s.layers,s.marks,s.hist,s.late=d['CM'],d['seeds'],d['layers'],d['marks'],d['hist'],d['late']; s.place=d.get('place'); s.wide=d.get('wide'); s.subs=d.get('subs',set()); s.cons=d.get('cons',set())
     else: s.CM={}; s.seeds=[]; s.layers=[]; s.hist=[]; s.place=s.wide=None
     return s
+HOME={'Tibt':'NotoSerifTibetan','Sinh':'NotoSansSinhala','Diak':'NotoSerifDivesAkuru',**dict.fromkeys(('Kawi','Tirh','Kthi','Gran','Bhks','Nand','Soyo'),'his')}      # the source font of a script, where it is not the merged one
 near=lambda p,q,t=2: abs(p[0]-q[0])<=t and abs(p[1]-q[1])<=t
 def mode(L):
     c=Counter(L); v,n=c.most_common(1)[0]; return v,sum(k for q,k in c.items() if near(q,v)),len(L)
@@ -132,6 +133,14 @@ def put(s,L,sc,shift={}):
         for w in [f]+[('abvm',)]*bool(P.get('abvm') and f==('mark',)): L.markbase({m:(f'{i:03d}',p) for m,(i,p) in P['own'].items()},dict(B),feats=w,scripts=sc)      # elsewhere 'mark' has to stay, or the shaper starts to guess
     if P['own2']: heap(P['own2'],P['K2'],(set(P['own2'])|{b for k in P['K2'] for b in k}) if P.get('filter') else None,L,scripts=sc)
     piles(P,L,scripts=sc)
+    for r in P.get('nudge',()): pushes(r,L,f,sc)
+def pushes(R,L,f,sc):
+    """what nudge.py found: marks that stand elsewhere beside some neighbours. A '|' among them is the edge of a text, and no rule can ask for that: such a rule is left out"""
+    q=[]
+    for b,own,m,a,d in R:
+        z=[[g-{'|'} for g in side] for side in ([*b,*own],a)]
+        if all(z[0]) and all(z[1]): q.append((z[0],m,z[1],d))
+    if q: L.push(q,feats=f,scripts=sc)
 def heap(own,K,only,L,**k):
     for a in range(0,len(K),8):      # eight kinds to a table, so that none grows too big
         B=defaultdict(dict)

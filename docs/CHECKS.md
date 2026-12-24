@@ -1,6 +1,6 @@
 # What was checked, and what was not
 
-Nobody who reads these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.200 has new shaping rules, new places for accents and new letter widths, and those were checked on 23 December 2026. The drawings follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. In about one letter in five of `Regular` the edge of the ink has moved by a hair, and I held every letter of both versions against each other and looked at the ones that differ most. Where a number belongs to only one version, the text says so.
+Nobody who reads these scripts has proofread the fonts. Programs checked what programs can check, and I compared the drawings with other people's by eye, as far as there are any. Version 1.300 has mended shaping rules, new places for many marks and joining rules of its own for Duployan. Those were checked on 23 and 24 December 2026. The drawings are the same as in version 1.200, but for the Sinhala letters, which I traced once more. All others follow the same pen paths as in version 1.100, so the checks of the drawings are the ones from 22 December 2026. Where a number belongs to only one version, the text says so.
 
 ## Every drawing, a second time
 
@@ -51,11 +51,11 @@ The script also looks for one drawing standing in for several characters. It fin
 
 - `python3 code/inkverify.py` inks all pen paths again in both styles and compares the result with the outlines that the fonts are made from. That caught 38 chant signs in Ringmend with old ink. Now all 460,574 outlines are the same, byte for byte.
 - `python3 code/fontcheck.py` lays every encoded character of the finished fonts over its pen path and looks for strokes without ink. I looked at the worst cases and found no lost stroke. In Wodewose, falling strokes can run along the edge of the nib and fade out early. In 1,400 characters, nearly all of them Han, more than 60 units of a tip are missing that way, and in 19 more than 120. The em has 1,000 units. In Ringmend it is 133 and 27, most of them solid signs, whose edge is now read off a picture. The version 1.200 run also showed that block pieces and tall brackets no longer fitted together, because each had got a cell of its own width. They have shared cells again since.
-- `python3 code/flatcheck.py W` and `R` draw every color glyph piece by piece and hold the sum against the plain glyph, in both color fonts of a family. When I first ran it, playing cards, dice and some faces turned out to be filled in, because a hole had gone missing or belonged to the wrong piece. The repair changed 84 color characters in Wodewose and 138 in Ringmend. The plain fonts never had that fault. Now all 7,651 color glyphs of Wodewose add up. In Ringmend 7,712 of 7,716 do, and the other four are off by six pixels at most when the em is 160 pixels high.
+- `python3 code/flatcheck.py W` and `R` draw every color glyph piece by piece and hold the sum against the plain glyph, in both color fonts of a family. When I first ran it, playing cards, dice and some faces turned out to be filled in, because a hole had gone missing or belonged to the wrong piece. The repair changed 84 color characters in Wodewose and 138 in Ringmend. The plain fonts never had that fault. In version 1.300, all 7,652 color glyphs of Wodewose add up. In Ringmend 7,715 of 7,719 do, and the other four are off by six pixels at most when the em is 160 pixels high.
 
 ## Shaping
 
-Version 1.200 has shaping rules of its own. A program worked them out by looking at finished texts, and the [README in `workshop/rules`](../workshop/rules/README.md) tells how. The question is therefore how often they give the same result as the font that the shapes came from.
+The shaping rules are this project's own, since version 1.200 for most scripts and since 1.300 for Duployan too. A program worked them out by looking at finished texts, and the [README in `workshop/rules`](../workshop/rules/README.md) tells how. The question is therefore how often they give the same result as the font that the shapes came from.
 
 `python3 rules/final.py W 1` and its sisters for the other files and for `R` set texts with the finished font and with the source font. They compare which shapes come out, and where each accent or vowel sign lands on its letter. Up to six units of difference are allowed, and the em has 1,000.
 
@@ -66,93 +66,91 @@ Version 1.200 has shaping rules of its own. A program worked them out by looking
 
 | Script | Real words | Syllables | Made-up words | Wild strings | Marks in place |
 | --- | --- | --- | --- | --- | --- |
-| Adlam | 100 | – | 100 | 100 | 99.63 |
-| Ahom | – | 99.97 | 100 | 99.93 | 99.27 |
-| Arabic | 100 | – | 99.83 | 99.8 | 98.96 |
-| Balinese | – | 99.84 | 99.5 | 99.47 | 98.69 |
+| Adlam | 100 | – | 100 | 100 | 99.67 |
+| Ahom | – | 99.97 | 100 | 99.93 | 99.97 |
+| Arabic | 100 | – | 99.83 | 99.77 | 99.17 |
+| Balinese | – | 99.92 | 99.77 | 99.57 | 99.13 |
 | Bassa Vah | – | – | 100 | 100 | 99.53 |
-| Batak | – | 99.13 | 98.57 | 99.97 | 100 |
-| Bengali | 100 | 99.4 | 99 | 98.8 | 99.83 |
-| Bhaiksuki | – | 99.76 | 99.57 | 99.9 | 99.53 |
-| Brahmi | – | 100 | 99.87 | 100 | 100 |
-| Chakma | 99.93 | 99.75 | 99.73 | 99.43 | 99.3 |
-| Cham | – | 100 | 99.97 | 100 | 99.89 |
+| Batak | – | 99.21 | 99.03 | 99.93 | 100 |
+| Bengali | 100 | 99.6 | 99.27 | 98.93 | 99.9 |
+| Bhaiksuki | – | 99.9 | 99.77 | 99.97 | 99.63 |
+| Chakma | 100 | 99.82 | 99.9 | 99.33 | 99.43 |
+| Cham | – | 100 | 100 | 99.97 | 99.89 |
 | Coptic | 100 | – | 100 | 100 | 99.34 |
-| Devanagari | 100 | 99.53 | 99.73 | 99.53 | 99.42 |
-| Dives Akuru | – | 99.34 | 97.57 | 99.37 | 99.86 |
-| Dogra | – | 99.69 | 99.5 | 99.67 | 100 |
-| Grantha | – | 99.76 | 99.3 | 97.23 | 87.31 |
-| Gujarati | 100 | 99.17 | 99.53 | 99.33 | 98.65 |
-| Gurmukhi | 100 | 99.86 | 99.9 | 99.97 | 100 |
+| Devanagari | 100 | 99.83 | 99.87 | 99.53 | 99.29 |
+| Dives Akuru | – | 99.6 | 98.27 | 99.67 | 99.86 |
+| Dogra | – | 99.97 | 99.97 | 99.93 | 100 |
+| Grantha | – | 99.9 | 99.67 | 97.77 | 89.2 |
+| Gujarati | 100 | 99.47 | 99.63 | 99.4 | 98.62 |
+| Gurmukhi | 100 | 99.93 | 99.87 | 99.97 | 99.97 |
 | Hanifi Rohingya | 100 | – | 100 | 100 | 99.93 |
-| Javanese | – | 98.77 | 96.5 | 96.73 | 99.17 |
-| Kaithi | – | 99.55 | 99.33 | 99.8 | 100 |
-| Kannada | 100 | 99.47 | 98.87 | 98 | 97.34 |
-| Kawi | – | 99.39 | 97.53 | 98.5 | 99.86 |
-| Kharoshthi | – | 99.93 | 99.9 | 99.87 | 99.83 |
-| Khmer | 100 | 99.83 | 99.63 | 98.8 | 98.43 |
-| Khojki | – | 99.93 | 99.93 | 99.97 | 99.56 |
-| Khudawadi | – | 100 | 100 | 100 | 99.27 |
+| Javanese | – | 99.28 | 97 | 97.43 | 99.38 |
+| Kaithi | – | 99.48 | 99.67 | 99.77 | 100 |
+| Kannada | 100 | 99.67 | 99.33 | 98.43 | 99.13 |
+| Kawi | – | 99.86 | 98.87 | 99.17 | 99.87 |
+| Kharoshthi | – | 99.96 | 99.93 | 99.87 | 99.87 |
+| Khmer | 100 | 99.83 | 99.4 | 98.97 | 98.73 |
+| Khojki | – | 99.93 | 99.93 | 99.93 | 99.56 |
+| Khudawadi | – | 100 | 100 | 100 | 99.86 |
 | Lao | 100 | – | 99.8 | 99.8 | 99.47 |
-| Lepcha | – | 99.89 | 99.93 | 99.97 | 98.19 |
-| Limbu | – | 100 | 100 | 100 | 92.5 |
-| Malayalam | 100 | 99.79 | 99.77 | 99.73 | 99.97 |
-| Marchen | – | 99.93 | 99.83 | 100 | 99.2 |
-| Masaram Gondi | – | 99.82 | 99.43 | 100 | 100 |
-| Meetei Mayek | 100 | 100 | 99.8 | 99.97 | 100 |
-| Miao | – | 100 | 100 | 98.67 | 94.89 |
-| Modi | – | 99.75 | 99.6 | 99.93 | 100 |
-| Mongolian | 99.07 | – | 95.87 | 92.33 | 100 |
-| Myanmar | 100 | 99.39 | 99.23 | 97.07 | 99.68 |
+| Lepcha | – | 99.85 | 99.87 | 100 | 99.81 |
+| Limbu | – | 100 | 100 | 100 | 99.17 |
+| Malayalam | 100 | 99.69 | 99.63 | 99.47 | 99.87 |
+| Marchen | – | 100 | 100 | 100 | 99.77 |
+| Masaram Gondi | – | 99.86 | 99.53 | 100 | 100 |
+| Miao | – | 100 | 100 | 98.63 | 95.6 |
+| Modi | – | 99.86 | 99.93 | 99.87 | 100 |
+| Mongolian | 100 | – | 94.87 | 93.57 | 100 |
+| Myanmar | 100 | 99.46 | 99.57 | 97.6 | 99.68 |
 | Nag Mundari | – | – | 100 | 100 | 99.93 |
-| Nandinagari | – | 100 | 99.97 | 99.6 | 99.63 |
-| Newa | – | 97.81 | 94.3 | 96 | 99.86 |
+| Nandinagari | – | 100 | 99.97 | 99.27 | 98.87 |
+| Newa | – | 98.25 | 95.27 | 95.5 | 99.79 |
 | Old Sogdian | – | – | 99.83 | 99.7 | 100 |
-| Old Uyghur | – | – | 99.63 | 99.57 | 100 |
-| Oriya | 100 | 99.43 | 98.63 | 95.97 | 98.58 |
-| Phags Pa | – | – | 99.93 | 99.97 | 100 |
+| Old Uyghur | – | – | 99.77 | 99.73 | 100 |
+| Oriya | 100 | 99.33 | 98.83 | 96.6 | 98.55 |
+| Phags Pa | – | – | 99.93 | 99.93 | 100 |
 | Psalter Pahlavi | – | – | 100 | 100 | 97.93 |
-| Samaritan | – | – | 100 | 100 | 95.7 |
-| Sharada | – | 99.93 | 99.77 | 99.93 | 98.76 |
-| Siddham | – | 99.21 | 98.57 | 97.67 | 97.8 |
-| Sinhala | 100 | 99.97 | 100 | 100 | 99.43 |
-| Sogdian | – | – | 99.23 | 99.47 | 100 |
-| Soyombo | – | 99.24 | 99.57 | 98.77 | 95.71 |
-| Sundanese | – | 100 | 100 | 99.97 | 97.27 |
-| Syriac | 99.09 | – | 99.03 | 99.17 | 99.76 |
-| Tagalog | – | 100 | 100 | 100 | 97.43 |
-| Tai Tham | – | 99.8 | 99.83 | 99.77 | 99.9 |
-| Takri | – | 99.93 | 99.67 | 100 | 100 |
+| Samaritan | – | – | 100 | 100 | 99.43 |
+| Sharada | – | 99.9 | 99.9 | 99.93 | 99.34 |
+| Siddham | – | 98.9 | 98.27 | 97.8 | 98.47 |
+| Sinhala | 100 | 100 | 99.93 | 100 | 100 |
+| Sogdian | – | – | 99.43 | 99.53 | 100 |
+| Soyombo | – | 99.79 | 99.67 | 98.87 | 96.09 |
+| Sundanese | – | 100 | 100 | 99.97 | 99.77 |
+| Syriac | 99.09 | – | 99.23 | 99.37 | 99.83 |
+| Tagalog | – | 100 | 100 | 100 | 97.63 |
+| Tai Tham | – | 99.8 | 99.9 | 99.73 | 99.93 |
+| Takri | – | 99.9 | 99.77 | 99.97 | 100 |
 | Tamil | 100 | 100 | 100 | 100 | 93.7 |
-| Telugu | 100 | 97.64 | 98.77 | 95.83 | 92.71 |
+| Telugu | 100 | 99.6 | 99.4 | 97.03 | 94.7 |
 | Thai | 100 | – | 99.97 | 100 | 99.83 |
-| Tibetan | 98.26 | 99.83 | 95.33 | 95.4 | 99.23 |
-| Tifinagh | 100 | – | 100 | 100 | 91.63 |
-| Tirhuta | – | 99.38 | 98.93 | 99.37 | 99.76 |
+| Tibetan | 99.81 | 99.43 | 95.53 | 95.5 | 99.27 |
+| Tifinagh | 100 | – | 100 | 100 | 99.77 |
+| Tirhuta | – | 99.41 | 99.23 | 98.9 | 99.9 |
 | Toto | – | – | 100 | 100 | 99.83 |
 | Yezidi | – | – | 100 | 100 | 98.23 |
-| Zanabazar Square | – | 99.56 | 98.53 | 99.47 | 96.28 |
+| Zanabazar Square | – | 99.63 | 98.87 | 99.77 | 96.39 |
 
-The figures are percentages. 38 more scripts give the same result in 99.95% of all texts or more, shapes and places alike: Armenian, Avestan, Bamum, Buginese, Buhid, Canadian Aboriginal, Cherokee, Chorasmian, Elymaic, Ethiopic, Georgian, Glagolitic, Gunjala Gondi, Gurung Khema, Hanunoo, Hebrew, Inscriptional Pahlavi, Inscriptional Parthian, Kayah Li, Kirat Rai, Mahajani, Makasar, Mandaic, Manichaean, Mende Kikakui, Meroitic Cursive, Nko, Nyiakeng Puachue Hmong, Ol Onal, Old Permic, Pahawh Hmong, Rejang, Saurashtra, Syloti Nagri, Tagbanwa, Tai Viet, Thaana, Wancho.
+The figures are percentages. 40 more scripts give the same result in 99.95% of all texts or more, shapes and places alike: Armenian, Avestan, Bamum, Brahmi, Buginese, Buhid, Canadian Aboriginal, Cherokee, Chorasmian, Elymaic, Ethiopic, Georgian, Glagolitic, Gunjala Gondi, Gurung Khema, Hanunoo, Hebrew, Inscriptional Pahlavi, Inscriptional Parthian, Kayah Li, Kirat Rai, Mahajani, Makasar, Mandaic, Manichaean, Meetei Mayek, Mende Kikakui, Meroitic Cursive, Nko, Nyiakeng Puachue Hmong, Ol Onal, Old Permic, Pahawh Hmong, Rejang, Saurashtra, Syloti Nagri, Tagbanwa, Tai Viet, Thaana, Wancho.
 
 Each figure is the lower one of the two families. The last column looks at the words, syllables and made-up words whose shapes match, and says in how many of them every mark also stands where the source font puts it.
 
-The rules had seen the real words before. Where some of them still came out wrong, one more round of teaching went through those. The other columns are texts that the rules had not seen.
+The rules had seen the real words before, and in the scripts that stack letters also most short syllables. The other columns are texts that the rules had not seen.
 
 What still goes wrong:
 
-- **Tibetan.** Some vowel signs have a slightly narrower twin, and in 18 of 1,035 words the rules pick the other twin. The letters and stacks are right in all of them.
-- **Syriac, Chakma and Mongolian.** One word in 110 has a wrong form in Syriac, one in 1,500 in Chakma and one in 107 in Mongolian. Made-up Mongolian words go wrong in 4 of 100 cases, wild strings in 8.
-- **Malayalam.** All 1,621 everyday words are right. 35 of 147,133 dictionary words are not. Most of those are spellings that swap the signs for ya and ra, such as ദാരിദ്യ്രം for ദാരിദ്ര്യം (poverty).
-- **Newa, Telugu, Javanese, Gujarati and Odia.** One to three syllables in a hundred differ. In Newa the hook for a Ra without a vowel is often missing, in Javanese the sign for a second Ra takes the form for another letter, and in Telugu and Gujarati it is mostly syllables with a dot under the letter.
-- **Several marks on one letter.** Each kind of mark has one place on each letter here. Where two or three marks meet, as in Grantha, Tifinagh, Limbu, Telugu and Tamil, the pile can sit closer or wider than in the source font. In Telugu that concerns 1.7% of the real words in Wodewose and 2.7% in Ringmend. There a letter under the line can stand up to 7% of the font size off, mostly after the signs for u. Every other script stays below 1%.
-- **Sinhala.** Letters that a joiner ties together, as in the usual spelling of ශ්‍රී ලංකා (Sri Lanka), come out one after the other with a visible mark between them. The merged Noto font behind these shapes has no joined forms, so version 1.100 did the same.
+- **Tibetan and Syriac.** 2 of 1,035 everyday words have a wrong form in Tibetan, and 1 of 110 in Syriac. In all other scripts every word of the test is right.
+- **Mongolian, Newa and Tibetan.** 4 or 5 of 100 made-up words go wrong. Mongolian letters change with their neighbours more than any others here, and the stacks of the other two can be put together in more ways than the lessons had.
+- **Javanese, Siddham, Dives Akuru, Odia, Kawi and Zanabazar Square.** 1 to 3 of 100 made-up words go wrong.
+- **Several marks on one letter.** Each kind of mark has one place on each letter here, and `rules/nudge.py`, new in version 1.300, moves it over for certain neighbours. Tifinagh went from 91.6% to 99.8% that way, Limbu from 92.5% to 99.2%, Samaritan from 95.7% to 99.4%. In Grantha, Tamil, Telugu, Miao, Soyombo and Zanabazar Square, 4 to 11 of 100 piles still sit closer or wider than in the source font.
 
 The source fonts also move some pairs of letters closer together. The fonts here leave that out, and the test does not count it. Nor does it count the dotted circle that shows up when a sign has no letter, because it is drawn in another size here.
 
 SignWriting has a test of its own: 20,000 signs with their fills and turns, picked at random, and 10,000 faces with one to four features. All the signs and 99.99% of the faces have the same shapes. The places agree to 60 units sideways and 8 in height in 98.8% of the signs in Wodewose, 95.3% in Ringmend, and in 99.6% of the faces.
 
 ### Words that the rules had never seen
+
+This test is from version 1.200.
 
 The CLDR words turned out to be too easy a test, because the rules had been taught with them. So I took whole spelling dictionaries for 18 scripts, hunspell, aspell and the word lists of the ICU project. The rules that I had until then got 4.3% of the Burmese words wrong, 1.6% of the Khmer ones, and about 1% in Sinhala, Odia, Bengali, Kannada, Lao and Gujarati. Often the trouble was a third letter in a stack, as in ಸೂಕ್ಷ್ಮ.
 
@@ -179,9 +177,57 @@ Then the rules learned from seven in ten of those words, and `python3 rules/dict
 | Tamil | 4,276 | 0 | 100.0% |
 | Ethiopic | 4,125 | 0 | 100.0% |
 
-After that test the rules had more lessons, this time with all the words. `rules/prune.py` also took out about 60 rules that did more harm than good. One of them had swallowed the short i in कुर्दिश (Kurdish), another the last two letters of ക്രാഫ്റ്റ് (craft). `rules/lastwords.py` then fixed the words that were still wrong, one by one. Of all 2,183,880 words in 19 scripts, 72 have a wrong form now: 35 in Malayalam, 18 in Tibetan, 6 in Khmer, 4 in Gujarati, 3 each in Devanagari and Sinhala, 2 in Kannada and 1 in Telugu.
+After that test the rules had more lessons, with all the words this time. `rules/prune.py` takes out rules that do more harm than good. One of them had swallowed the short i in कुर्दिश (Kurdish), another the last two letters of ക്രാഫ്റ്റ് (craft). `rules/fixup.py` adds small rules for what is still wrong. In version 1.200, 72 of all 2,183,880 words in 19 scripts had a wrong form. Now it is 4: two in Tibetan, one in Khmer and one in Bengali.
 
 These are the words that the rules learned from, so expect more mistakes in others. The table above is the better guide to words that are in no dictionary, and to names.
+
+### Every short syllable
+
+Dictionaries leave out much that people can write. So `rules/grid.py` lays out every short syllable of 25 scripts: each letter with each sign, each pair of letters with each sign, and the longer groups that the dictionaries know. I checked these for the first time in version 1.300, and the first run found up to 1 wrong one in 80.
+
+| Script | Words and syllables | Wrong before | Wrong now |
+| --- | ---: | ---: | ---: |
+| Devanagari | 241,004 | 912 | 6 |
+| Bengali | 159,007 | 553 | 3 |
+| Javanese | 42,446 | 534 | 1 |
+| Myanmar | 125,104 | 383 | 1 |
+| Telugu | 159,490 | 363 | 0 |
+| Kawi | 28,388 | 332 | 3 |
+| Odia | 25,843 | 329 | 3 |
+| Newa | 50,300 | 316 | 1 |
+| Siddham | 38,110 | 268 | 4 |
+| Tirhuta | 34,550 | 213 | 2 |
+| Gujarati | 218,376 | 195 | 2 |
+| Malayalam | 192,721 | 194 | 0 |
+| Zanabazar Square | 60,074 | 162 | 0 |
+| Khmer | 150,201 | 159 | 2 |
+| Grantha | 87,980 | 146 | 0 |
+| Kaithi | 27,882 | 132 | 0 |
+| Kannada | 89,338 | 95 | 4 |
+| Nandinagari | 26,004 | 55 | 0 |
+| Bhaiksuki | 27,162 | 41 | 0 |
+| Dives Akuru | 9,396 | 38 | 0 |
+| Masaram Gondi | 36,671 | 37 | 0 |
+| Balinese | 45,098 | 36 | 0 |
+| Gurmukhi | 24,995 | 14 | 0 |
+| Modi | 28,150 | 10 | 0 |
+| Tamil | 22,559 | 0 | 0 |
+
+What is left are odd spellings, mostly with a dot under a letter, a second vowel sign or a nasal sign on top of a tall stack.
+
+### Invisible joiners
+
+Some spellings put an invisible sign between two letters, the zero width joiner (U+200D) or non-joiner (U+200C). It ties them together or keeps them apart, as in ශ්‍රී or ख्‌ख. No test had looked at these before version 1.300, and a shaper has rules of its own for them that the learned rules did not reckon with. `rules/joins.py` puts one of the two into dictionary words, short syllables and random words. I took 622,366 such texts in 85 scripts, none of them among the lessons. With the rules of version 1.200, 6.0% of them come out wrong, now 1.3%.
+
+Where people do write the sign, right behind the one that joins two consonants, the figures are 13.2% before and 0.4% now, for 104,026 words and syllables in 24 scripts. Most of the wrong ones left are in Newa (137 of 5,093), Bhaiksuki (89 of 4,532) and Zanabazar Square (86 of 5,655). Sinhala had no rules for this at all in version 1.200. Now 3 of 2,192 such words are wrong.
+
+Most of the other mistakes have the sign between a letter and its vowel sign, where nobody puts it.
+
+The same work also helped random words without any such sign. Of 911,763 new ones in 85 scripts, the rules of version 1.200 got 5,925 wrong and the new ones 4,566. Five scripts lost a little: Newa went from 4.9% to 5.2%, and Siddham, Malayalam, Nandinagari and Lepcha lost 0.12% or less.
+
+### Duployan
+
+In Duployan shorthand every letter changes with its neighbours, so it has a test of its own. `python3 rules/dupl/check.py FONT 8000` sets random words of two to nine letters that the rules had not seen, and compares every form and every place with Noto Sans Duployan. In both families, 7,583 of 7,769 words agree in full, 97.6%. In 116 a letter has another form, and in 70 a letter or a sign stands in another place. Another 231 words could not be compared, because the source font itself gives up in the middle of them. Of the two signs for overlaps, U+1BCA0 works and U+1BCA1 does nothing yet, and letters that overlap still take the room of both.
 
 For Devanagari, source font means a copy with one repair. The merged Noto font keeps two sets of these letters and changes from one to the other so late that ट्र comes apart, as in राष्ट्र. In the copy, every letter starts as the glyph that it is when it stands alone, and ट्र holds together.
 
@@ -191,22 +237,22 @@ No outside font exists to compare the rules that I wrote by hand with. Those are
 
 `python3 rules/audit_main.py W 1` looks for numbers that a source font and the finished font share.
 
-- **Rules.** None of the source fonts' tables is in the files. The rules in `Regular` and `Old` are all of the kinds that this project's own programs write.
-- **Widths.** In `Regular`, 419 of 20,316 glyphs in Wodewose and 423 in Ringmend happen to be exactly as wide as in the source, and in `Old` 176 and 166 of 10,080. Being one to six units wider or narrower is just as common, so these are chance hits. In `Signs` nearly all glyphs match, 37,022 and 37,044 of 37,344, because a sign stands in a square cell of 1,000 units in both fonts.
+- **Rules.** None of the source fonts' tables is in the files. The rules in `Regular`, `Old` and `Duployan` are all of the kinds that this project's own programs write.
+- **Widths.** In `Regular`, 413 of 20,242 glyphs in Wodewose and 409 in Ringmend happen to be exactly as wide as in the source, and in `Old` 176 and 167 of 10,106. Being one to six units wider or narrower is just as common, so these are chance hits. In `Signs` nearly all glyphs match, 37,022 and 37,044 of 37,344, because a sign stands in a square cell of 1,000 units in both fonts.
 - **Points.** 188 solid signs in `Regular` were painted whole. Their corners lie about three units from the source's in Wodewose and five in Ringmend, because both follow the same shape. One or two in a hundred fall on the same point, as before.
 
 ## File health
 
 All 20 font files pass the OpenType Sanitizer (`opentype-sanitizer` 9.2.0), which Chrome and Firefox run on a font before they use it.
 
-`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 721,047 of them, with the variable fonts at both ends of their slider.
+`python3 code/rastercheck.py` has FreeType draw every glyph in all 20 files, 761,637 of them, with the variable fonts at both ends of their slider.
 
 - FreeType 2.14.3 drew all of them at 16, 100, 300 and 600 pixels.
 - FreeType 2.13.2, which comes with Ubuntu 24.04, refuses a glyph when a single row of pixels crosses too many edges. That happens to U+FDFD, the long Arabic phrase, from about 184 pixels up, and to 17 letters in squares in Ringmend Variable from 250.
 
 ## Rebuilding
 
-For version 1.200 I ran the build of all 20 files a second time with the program and rules that are in this repository, and they came out the same, byte for byte.
+For version 1.300 I built all 20 files a second time with the program and rules that are in this repository, and they came out the same, byte for byte. So did the web slices. Then I started once more in an empty folder, with my own working folder out of reach: only `workshop` from this repository and the packs with the pen paths from the branch `archive`. Every character was inked anew, and all 102 stores of ink were the same as before. That run found a gap in BUILD.md, which did not say that the letters drawn by hand have to be made again after unpacking the archive. With that step added, all 20 fonts and all 58 web files were the same again.
 
 For version 1.100 I unpacked the archives from the Workshop folder in a place where my own working folder was out of reach, and built the fonts again in two ways.
 
@@ -215,9 +261,9 @@ For version 1.100 I unpacked the archives from the Workshop folder in a place wh
 
 ## The playground
 
-`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.200, which has new font slices and one new sentence about the licence, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
+`python3 code/pagetest.py` uses the page like a visitor. It types, throws letters, paints with the mouse and with a finger, switches typefaces and palettes, moves the sliders, undoes, searches by name, number and character, saves pictures, copies the CSS and reopens a shared link. For version 1.300, which has new font slices, both `index.html` and `pocket.html`, opened straight from the disk, passed all 21 steps in Chromium 159, at 1440 by 900 and at 390 by 844 pixels, and the console stayed empty. `fontsused.py` asked Chromium which fonts it had really used for every sample text, and none came from outside.
 
-Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for 1.200, and the program of the page has not changed since.
+Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then, and the program of the page has not changed.
 
 WebKit is the engine inside Safari, but I only had its Linux build, which sets text without Apple's help. It showed the first palette and no other. It also ignores how high a font wants an accent to sit, so the eyes ended up at the foot of each letter. The accents of Noto Sans go wrong there in the same way, so the fault is not in these fonts.
 
@@ -225,7 +271,7 @@ WebKit is the engine inside Safari, but I only had its Linux build, which sets t
 
 ## LibreOffice
 
-I installed all 20 files on Linux and set a page in LibreOffice 24.2. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
+I installed all 20 files on Linux and set a page in LibreOffice 24.2, last with version 1.300. Each file showed up under its own name. Scribal letters with flourishes, eyes and ears came on through the font name (`Wodewose:ss01&ss05`, `Wodewose:ss08`, `Ringmend:ss03&ss04`). Hindi, Sinhala with joiners, Arabic with its vowel marks, Khmer, Lao, Thai, Korean, rare Han, Gothic, a hieroglyph group, SignWriting and Duployan came out right, and the color fonts printed in their first palette.
 
 ## Not checked
 

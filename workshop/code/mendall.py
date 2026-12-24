@@ -9,7 +9,7 @@ from store import unpack
 from skb import *
 import mend as MD
 O='/home/claude/w/out/'; PM=O+'premend/'
-GID=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono','xKirat','xGurung','xOlOnal','xBeria']
+GID=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSinhala','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono','xKirat','xGurung','xOlOnal','xBeria']
 RAW={'xegy':'xegy','sealx':'seal','xkhi':'xkhi','xScheh':'xScheh','xMusic':'xMusic','xfLeg':'xfLeg','xfSym':'xfSym','xfChess':'xfChess'}      # stores kept by code point, with the outlines that were traced
 def rawpolys(d):
     a,ss=unpack(d); return [[tuple(p) for p in q.p] for q in ss if q.kind==FILL]

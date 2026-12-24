@@ -13,11 +13,11 @@ from fontTools import unicodedata as UD
 import extras
 O='/home/claude/w/out/'; OUT='/home/claude/w/fonts/'; T0=time.time()
 def log(*a): print('%6.1f'%(time.time()-T0),*a,flush=True)
-GIDS=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','xKirat','xGurung','xOlOnal','xBeria']
+GIDS=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSinhala','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','xKirat','xGurung','xOlOnal','xBeria']
 PLAINGID=['NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono']   # looked up by code point, no shaping
 HISTORIC={'his','NotoSerifAhom','NotoSerifDogra','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansDuployan','NotoSerifYezidi'}
 HB=lambda c: block(c)
-KEPT={'Dupl'}      # needs the rules of its source font: a small file of its own, under the OFL alone, see duployan.py
+KEPT={'Dupl'}      # a shorthand with 30,000 glyphs of its own gets a file of its own, see duployan.py
 def volume(c,src):
     s=src[0]
     if UD.script(chr(c)) in KEPT or s=='NotoSansDuployan' and c!=0x271d: return 7      # U+271D is a plain cross that this font happens to have
@@ -36,7 +36,7 @@ def volume(c,src):
     if b in('Archaic Cuneiform Numerals','Egyptian Hieroglyph Format Controls','Cuneiform Numbers and Punctuation','Sidetic','Tulu-Tigalari','Ancient Greek Musical Notation','Glagolitic','Kawi') and s!='core' and s!='liv': return 2
     return 1
 FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:' Old',3:' Han A',4:' Han B',5:' Han C',6:' Signs'}
-VER='1.200'
+VER='1.300'
 COPY={'W':'Copyright 2026 The Wodewose Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.','R':'Copyright 2026 The Ringmend Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.'}
 DESC={'W':'A brush blackletter for all of Unicode 18: wide nib, torn edges, scribal habits. Middle English wodewose, wild man of the woods.','R':'A plush brush for all of Unicode 18: every stroke is a ringed raccoon tail, and the eye closes the gaps.'}
 NOTE="Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there."      # Coonie's wording

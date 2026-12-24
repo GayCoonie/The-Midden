@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from store import *; from ucd import *; import proc
 O='/home/claude/w/out/'
 CP=['xgeo','xkhi','han','sini','kana','hangul','jamo','sealx','xegy','xjur','xcomp','xMusic','xScheh','xfLeg','xfSym','xfChess','xgw','xpx']
-GID=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono','xKirat','xGurung','xOlOnal','xBeria']
+GID=['liv','his','NotoSerifTibetan','NotoSerifAhom','NotoSerifDogra','NotoSerifDivesAkuru','NotoSerifYezidi','NotoSerifToto','NotoSerifOldUyghur','NotoSerifMakasar','NotoSerifNPHmong','NotoSerifTodhri','NotoSerifOttomanSiyaq','NotoSansTamilSupplement','NotoSansDuployan','NotoSerifKhojki','NotoSansTifinagh','NotoSansSinhala','NotoSansSyriacWestern','NotoNaskhArabic','NotoSansSignWriting','NotoMusic','NotoZnamennyMusicalNotation','NotoSansSymbols2','NotoSansSymbols','NotoEmoji','NotoSansMono','xKirat','xGurung','xOlOnal','xBeria']
 def ns(d): return struct.unpack_from('<H',d,18)[0]
 def isproc(c):
     if c in proc.SELECT or block(c) in('Box Drawing','Block Elements','Braille Patterns','Archaic Cuneiform Numerals'): return True

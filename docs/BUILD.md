@@ -34,11 +34,12 @@ cp -r workshop/. /home/claude/w/
 cp fonts/*.ttf /home/claude/w/fonts/
 ```
 
-Two big archives are on the branch `archive`, cut into parts because GitHub takes no file over 100 MB.
+Three archives are on the branch `archive`, the two big ones cut into parts because GitHub takes no file over 100 MB.
 
 | Archive | Unpack it when |
 | --- | --- |
 | workshop-pen-paths.tar.xz | always, unless you start at step 3. It has the pen paths and `out/sub`, the cut-down source fonts that the shaping rules were tested against |
+| workshop-pen-paths-1.300.tar.xz | always, after the first one. It adds the letters of Sinhala and their joined forms, which came from another font until version 1.200 |
 | workshop-sources.tar.xz | you want to start from the very beginning, at step 3. It has the Unicode data and the open fonts and drawings, each with its licence |
 
 ```
@@ -46,6 +47,7 @@ git clone --depth 1 --branch archive https://github.com/GayCoonie/The-Midden mid
 cd midden-archive/workshop
 sha256sum -c SHA256SUMS
 cat workshop-pen-paths.tar.xz.part-* | tar -xJ -C /home/claude/w
+tar -xJf workshop-pen-paths-1.300.tar.xz -C /home/claude/w
 cat workshop-sources.tar.xz.part-* | tar -xJ -C /home/claude/w
 ```
 
@@ -109,6 +111,7 @@ These scripts did their work once and are kept only for the record. You do not n
 ## 4. Ink
 
 ```
+python3 lgcfont.py W && python3 lgcfont.py R     # the letters drawn by hand; needed when you start from the archive, too, because they changed after version 1.100
 python3 pixelfill.py            # reads the signs that are painted whole off a picture
 python3 reink.py                # inks every pen path that is new or has changed, in both styles
 python3 procink.py              # box drawing, braille and other characters drawn by rule
@@ -136,13 +139,11 @@ python3 ../rules/words.py       # real words from CLDR, for the tests and for th
 python3 ../rules/seenw.py       # looks at finished texts for strokes that join and parts that hang over
 python3 feat.py                 # writes out/W.fea and out/R.fea, with kerning measured from the ink
 python3 assemble.py W 1         # style W or R, volume 1 to 6: main, Old, Han A, Han B, Han C, Signs
-python3 duployan.py ../src/v1100/WodewoseSigns-Regular.ttf W ../fonts/WodewoseDuployan-Regular.ttf
+python3 duployan.py W ../fonts/WodewoseDuployan-Regular.ttf      # after volume 1, because it takes blanks and figures from there
 python3 vf.py W                 # the variable font
 python3 color.py W              # the color font, with gradients
 python3 color.py W flat         # the flat color font, for Safari, iPhones and Macs
 ```
-
-Duployan is cut out of the `Signs` files of version 1.100. Take those from the [release v1.100](https://github.com/GayCoonie/The-Midden/releases/tag/v1.100) and put them into `src/v1100`.
 
 `bash rebuild.sh` does all of this, and step 6 up to the slices, in one go. The font files take about eight minutes. It writes its progress to `out/rebuild.log`. `own.py` puts the shaping rules from `rules` into the fonts and makes the letter widths, `extras.py` holds the joins that no source font had, and `quadrat.py` holds the hieroglyph groups. All three run inside `assemble.py`. The [README in `workshop/rules`](../workshop/rules/README.md) explains how the rules were found.
 
@@ -168,7 +169,7 @@ python3 chartbook.py Wodewose && python3 chartbook.py Ringmend
 pdftoppm -r 137 -png "../Wodewose specimen sheets.pdf" Wodewose-sheet      # the sheets as pictures; the same for Ringmend
 ```
 
-`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. For version 1.200 I kept that page from the older PDF.
+`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. Since version 1.200 I have kept that page from the older PDF.
 
 ## 8. Check
 

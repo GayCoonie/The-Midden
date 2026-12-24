@@ -1,2 +1,121 @@
- 388.6 saved /home/claude/w/fonts/Ringmend-Regular.ttf 41446456 glyphs 33950 chars 23656
- 396.2 saved /home/claude/w/fonts/Wodewose-Regular.ttf 33775732 glyphs 33883 chars 23656
+  25.0 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13626732 glyphs 51676 chars 12103
+  26.5 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18426524 glyphs 51582 chars 12103
+ 262.0 saved /home/claude/w/fonts/Wodewose-Regular.ttf 33775732 glyphs 33883 chars 23656
+ 284.9 saved /home/claude/w/fonts/Ringmend-Regular.ttf 41446456 glyphs 33950 chars 23656
+  27.2 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13919852 glyphs 51697 chars 12103
+  27.8 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18725892 glyphs 51603 chars 12103
+fontTools.ttLib.tables.otBase.OTLOffsetOverflowError: ('GPOS', 'LookupIndex:', 1029, 'SubTableIndex:', None, 'ItemName:', None, 'ItemIndex:', None)
+   7.5 saved /home/claude/w/fonts/WodewoseSigns-Regular.ttf 14617712 glyphs 37865 chars 681
+fontTools.ttLib.tables.otBase.OTLOffsetOverflowError: ('GPOS', 'LookupIndex:', 1029, 'SubTableIndex:', None, 'ItemName:', None, 'ItemIndex:', None)
+   8.5 saved /home/claude/w/fonts/RingmendSigns-Regular.ttf 21188476 glyphs 37867 chars 681
+  12.5 saved /home/claude/w/fonts/WodewoseHanA-Regular.ttf 32210368 glyphs 42055 chars 41696
+  15.6 saved /home/claude/w/fonts/RingmendHanA-Regular.ttf 47791220 glyphs 42057 chars 41696
+  12.0 saved /home/claude/w/fonts/WodewoseHanB-Regular.ttf 52068348 glyphs 60353 chars 60351
+   7.4 saved /home/claude/w/fonts/WodewoseHanC-Regular.ttf 28418628 glyphs 34426 chars 34424
+  14.6 saved /home/claude/w/fonts/RingmendHanB-Regular.ttf 77794160 glyphs 60355 chars 60351
+   8.5 saved /home/claude/w/fonts/RingmendHanC-Regular.ttf 42877952 glyphs 34428 chars 34424
+ASMDONE
+ 380.4 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42498456 glyphs 33915 chars 23656
+ 392.3 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34826620 glyphs 33848 chars 23656
+  49.5 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13905916 glyphs 51697 chars 12103
+  42.6 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18711840 glyphs 51603 chars 12103
+ASMDONE
+ 272.0 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42409912 glyphs 33914 chars 23656
+ 267.5 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34736980 glyphs 33847 chars 23656
+  22.3 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18711840 glyphs 51603 chars 12103
+  28.5 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13905916 glyphs 51697 chars 12103
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.6
+counter rules 775 789 3.0
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 33.6
+counter types 289
+rules 253169 tables 65 forms 5447 3.3
+counter rules 777 787 3.7
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 29.4
+ 259.3 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34928836 glyphs 33852 chars 23656
+ 263.1 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42596768 glyphs 33919 chars 23656
+  24.1 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13970580 glyphs 51703 chars 12103
+  22.8 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18777092 glyphs 51609 chars 12103
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.4
+counter rules 775 789 2.7
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 26.7
+counter types 289
+rules 253169 tables 65 forms 5447 2.6
+counter rules 777 787 3.0
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 25.7
+ 233.3 saved /home/claude/w/fonts/Wodewose-Regular.ttf 35022240 glyphs 33852 chars 23656
+ 228.3 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42684644 glyphs 33919 chars 23656
+  22.8 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13970580 glyphs 51703 chars 12103
+  22.9 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18777092 glyphs 51609 chars 12103
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.3
+counter rules 775 789 2.6
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 26.2
+counter types 289
+rules 253169 tables 65 forms 5447 2.3
+counter rules 777 787 2.6
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 29.4
+Killed
+ 250.2 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42042480 glyphs 33917 chars 23656
+ 251.9 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34374088 glyphs 33850 chars 23656
+  22.6 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13788948 glyphs 51702 chars 12103
+  22.1 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18595532 glyphs 51608 chars 12103
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.4
+counter rules 775 789 2.7
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 27.2
+counter types 289
+rules 253169 tables 65 forms 5447 2.4
+counter rules 777 787 2.8
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 27.0
+ 263.8 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34412508 glyphs 33850 chars 23656
+ 268.9 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42060652 glyphs 33917 chars 23656
+  28.1 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13788692 glyphs 51702 chars 12103
+  27.4 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18595276 glyphs 51608 chars 12103
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.6
+counter rules 775 789 2.9
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 33.4
+counter types 289
+rules 253169 tables 65 forms 5447 2.6
+counter rules 777 787 3.0
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 30.4
+  35.7 saved /home/claude/w/fonts/WodewoseOld-Regular.ttf 13788692 glyphs 51702 chars 12103
+  38.5 saved /home/claude/w/fonts/RingmendOld-Regular.ttf 18595276 glyphs 51608 chars 12103
+ 282.5 saved /home/claude/w/fonts/Wodewose-Regular.ttf 34412508 glyphs 33850 chars 23656
+ 281.4 saved /home/claude/w/fonts/Ringmend-Regular.ttf 42060652 glyphs 33917 chars 23656
+   8.1 saved /home/claude/w/fonts/WodewoseSigns-Regular.ttf 14617712 glyphs 37865 chars 681
+   9.6 saved /home/claude/w/fonts/RingmendSigns-Regular.ttf 21188476 glyphs 37867 chars 681
+  12.0 saved /home/claude/w/fonts/WodewoseHanA-Regular.ttf 32210368 glyphs 42055 chars 41696
+  12.2 saved /home/claude/w/fonts/RingmendHanA-Regular.ttf 47791220 glyphs 42057 chars 41696
+  15.5 saved /home/claude/w/fonts/WodewoseHanB-Regular.ttf 52068348 glyphs 60353 chars 60351
+  17.7 saved /home/claude/w/fonts/RingmendHanB-Regular.ttf 77794160 glyphs 60355 chars 60351
+   9.2 saved /home/claude/w/fonts/WodewoseHanC-Regular.ttf 28418628 glyphs 34426 chars 34424
+   8.9 saved /home/claude/w/fonts/RingmendHanC-Regular.ttf 42877952 glyphs 34428 chars 34424
+ASMDONE
+counter types 303
+rules 253169 tables 65 forms 5447 2.6
+counter rules 775 789 3.1
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/WodewoseDuployan-Regular.ttf 3434204 bytes 29987 glyphs 154 characters 29.7
+counter types 289
+rules 253169 tables 65 forms 5447 2.6
+counter rules 777 787 3.0
+places not known {'l l out': 41, 'l l in': 404, 's0 l out': 16, 's0 l in': 13792, '* H out': 7189, 's0 H out': 48, 'H l in': 14474, '* L out': 7098, 's0 L out': 48, 'L l in': 14322, '* h out': 8517, 's0 h out': 48, 'h l in': 16862, 'l s out': 5865}
+../fonts/RingmendDuployan-Regular.ttf 3599124 bytes 29973 glyphs 154 characters 30.6

@@ -1,27 +1,27 @@
-wode-core is up to date
-wode-color is up to date
-wode-flat is up to date
-wode-scripts 12557 21757656 -> 7491208 168.6
-wode-symbols 6881 6295908 -> 2876848 24.7
-wode-old 12103 12001852 -> 6561164 47.4
-wode-signs is up to date
-wode-duployan is up to date
-wode-hana1 is up to date
-wode-hana2 is up to date
-wode-hana3 is up to date
-wode-hana4 is up to date
-wode-hana5 is up to date
-wode-hanb1 is up to date
-wode-hanb2 is up to date
-wode-hanb3 is up to date
-wode-hanb4 is up to date
-wode-hanb5 is up to date
-wode-hanb6 is up to date
-wode-hanb7 is up to date
-wode-hanb8 is up to date
-wode-hanc1 is up to date
-wode-hanc2 is up to date
-wode-hanc3 is up to date
-wode-hanc4 is up to date
-wode-hanc5 is up to date
-wode.css 26 slices 108180176 bytes
+wode-core 4502 3798788 -> 2034600 7.3
+wode-color 7268 13275088 -> 4901232 24.7
+wode-flat 7268 14760884 -> 6496656 27.8
+wode-scripts 12557 22291944 -> 7711480 127.2
+wode-symbols 6881 10944128 -> 4219836 51.1
+wode-old 12103 12160176 -> 6614696 31.3
+wode-signs 681 14448732 -> 8208724 33.6
+wode-duployan 154 2210188 -> 766196 8.0
+wode-hana1 9582 6663452 -> 4095096 13.2
+wode-hana2 6998 5599700 -> 3450860 11.5
+wode-hana3 6996 6156668 -> 3762840 13.5
+wode-hana4 6592 5553788 -> 3418932 13.5
+wode-hana5 11527 8059036 -> 4825980 18.8
+wode-hanb1 7544 5862452 -> 3620268 12.1
+wode-hanb2 7544 6210536 -> 3824784 12.7
+wode-hanb3 7544 6338384 -> 3903588 12.0
+wode-hanb4 7544 6717972 -> 4120604 14.7
+wode-hanb5 7544 6878004 -> 4203204 13.9
+wode-hanb6 7544 7128764 -> 4349320 13.9
+wode-hanb7 7544 6381344 -> 3934516 15.2
+wode-hanb8 7542 6297412 -> 3882336 16.3
+wode-hanc1 6885 5482476 -> 3335136 14.2
+wode-hanc2 6885 5027156 -> 3120492 10.6
+wode-hanc3 6885 5806464 -> 3581692 12.5
+wode-hanc4 6885 6008524 -> 3662136 11.1
+wode-hanc5 6883 5952276 -> 3603680 12.7
+wode.css 26 slices 109648884 bytes

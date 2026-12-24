@@ -276,6 +276,12 @@ class Solver:
                     elif len(q)==2 and q[1]==B[0] and q[0]!=A[0]: half[(cm[ord(a)],*hq(h))][q[0]]+=1
         nb=sum(sum(v.values()) for v in blw.values()); nh=sum(sum(v.values()) for v in half.values()); top=lambda d:{k:v.most_common(1)[0][0] for k,v in d.items()}
         s.info=f'pairs: one glyph {len(lig)}, lower form {nb}, half form {nh}'
+        if s.sc in INDIC and s.sc not in STACKS and lig and nh<nb:      # three letters in one glyph, wherever two of them are one already. Learned rules would have to take out one part after the other, and lose sight of what was there
+            h=K['H'][0]; one=lambda x: back.get(x); back={cm[ord(c)]:c for c in C}; two=[(back[q[0]],back[q[-1]]) for q in lig if q[0] in back and q[-1] in back]; n3=0
+            for a,b,c in dict.fromkeys([(a,b,c) for a,b in two for c in C]+[(c,a,b) for a,b in two for c in C]):
+                q=S.v(a+h+b+h+c)
+                if len(q)==1: lig[tuple(cm[ord(x)] for x in a+h+b+h+c)]=q[0]; n3+=1
+            s.info+=f', three in one glyph {n3}'
         if s.sc in INDIC: 
             add('akhn','l',lig)
             if nh>=nb:
@@ -292,13 +298,37 @@ class Solver:
                         if len(q)==3==len(w)+1 and q[1] not in w: e['late']+=q[0]==w[0] and q[2]==w[1]
                         if len(q)==3==len(w)+1 and q[0] not in w: e['early']+=q[1:]==w
                 s.info+=f' vowel sign behind a half form {e["late"]}, before it {e["early"]}'; add(s.late if e['late']>e['early'] else 'half','l',top(half))
+        if s.sc in INDIC: s.tune()
+    def tune(s):
+        """two questions about the early forms. Which letters keep a form that jumps to the front from coming about at all? And does a lower form belong under blwf or under pstf? A shaper picks the main letter of a stack by that, so ask both ways and look which one comes out like the source"""
+        S=s.S; cm={**s.cm,**s.CM}; C=s.K['C']; R=random.Random(12); back={cm[ord(c)]:c for c in C}; h=s.K['H'][0]; g=cm[ord(h)]; some=R.sample(C,min(12,len(C)))
+        for i,(f,k,m) in enumerate(s.seeds):
+            if f!='pref' or k!='l' or hasattr(m,'after'): continue
+            bars=[]
+            for (a,b),y in m.items():
+                if a!=g or b not in back: continue
+                r=back[b]; loose=lambda t: b in S.v(t) and y not in S.v(t)
+                for x in C:
+                    if x==r: continue
+                    if loose(x+h+r): bars.append((cm[ord(x)],))
+                    elif sum(loose(z+h+x+h+r) for z in some)>.7*len(some): bars.append((g,cm[ord(x)]))
+            if bars and len(bars)<.3*len(C): s.seeds[i]=(f,k,learn.Barred(m,bars)); s.info+=f' kept from jumping behind {len(bars)}'
+        M=s.K['M']+['']*4; low=[(x,y) for f,k,m in s.seeds if f=='blwf' and k=='l' for x,y in m.items()]
+        if len(low)>8: return      # a script with many lower forms: they stand under the letter, there is no question
+        for x,y in low:
+            c=next((back[q] for q in x if q in back),None)
+            if not c: continue
+            T=[R.choice(C)+h+c+h+R.choice(C)+R.choice(M) for _ in range(400)]+[R.choice(C)+h+R.choice(C)+h+c+R.choice(M) for _ in range(400)]; sd=s.seeds
+            def rate(q): s.seeds=q; Z=s.build(); return sum(Z.v(t)==S.v(t) for t in T)
+            q=[(f,k,{a:b for a,b in m.items() if a!=x} if f=='blwf' else m) for f,k,m in sd]; q=[z for z in q if z[2]]; at=next((z for z in q if z[0]=='pstf'),None); q=[(z[0],z[1],{**z[2],x:y}) if z is at else z for z in q] if at else q+[('pstf','l',{x:y})]
+            a,b=rate(sd),rate(q); s.seeds=q if b>a+2 else sd; s.info+=f' {y} {"pstf" if b>a+2 else "blwf"} {a} {b}'
     def build(s,pos=None,upto=None):
         n=bare(s.t); L=Layout(n); sc=s.tag
         for q in n['cmap'].tables:
             if q.isUnicode() and q.format!=14:
                 for c in s.CM:
                     if c in q.cmap: q.cmap[c]=s.CM[c]
-        for f,k,m in s.seeds: {'s':L.single,'l':L.liga,'m':L.multiple}[k]({a:list(b) for a,b in m.items()} if k=='m' else m,feats=(f,),scripts=sc)
+        for f,k,m in s.seeds: m.write(L,feats=(f,),scripts=sc) if hasattr(m,'write') else {'s':L.single,'l':L.liga,'m':L.multiple}[k]({a:list(b) for a,b in m.items()} if k=='m' else m,feats=(f,),scripts=sc)
         for r in s.layers:
             if isinstance(r,tuple): learn.put(L,r[0],s.late,sc,keep=r[1],flag=r[2] if len(r)>2 else 0)
             else: learn.put(L,r,s.late,sc)
@@ -438,12 +468,12 @@ def rate(s,o,n=6000):
     p,r,w=(s.score(o.N,q)[0] for q in s.exam); return round((w if s.exam[2] else p)+p+.3*r,5),round(w,4),round(p,4),round(r,4)
 def save(s):
     p=SOLD+f'{s.name}_{s.sc}.json'; pt=lambda h: (h[1]+h[3] if s.words() else 2*h[3])+.3*h[2]
-    if os.path.exists(p) and os.environ.get('WARM'):      # keep the better of the two runs, measured on the same texts
+    if os.path.exists(p) and os.environ.get('WARM') and not os.environ.get('NEW'):      # keep the better of the two runs, measured on the same texts
         try: a=rate(s,s); b=rate(s,again(s.name,s.sc))
         except Exception as e: s.log('the earlier run cannot be compared',repr(e)[:200]); a,b=(1,),(0,)
         s.log('new',a,'earlier',b)
         if b[0]>=a[0]: s.log('kept the earlier run'); return
-    book.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons,hand=getattr(s,'hand',0)),SOLD+f'{s.name}_{s.sc}.json')
+    book.dump(dict(name=s.name,sc=s.sc,tag=s.tag,late=s.late,CM=s.CM,seeds=s.seeds,layers=s.layers,marks=s.marks,hist=s.hist,cs=s.cs,extra=s.extra,subs=s.subs,cons=s.cons,hand=getattr(s,'hand',0)),os.environ.get('NEW',SOLD)+f'{s.name}_{s.sc}.json')      # NEW=DIRECTORY/ writes the answer somewhere else
 if __name__=='__main__':
     for a in sys.argv[1:]:
         n,sc=a.split(':'); s=Solver(n,sc).gsub(budget=int(os.environ.get('BUDGET','200'))); show(s); save(s)

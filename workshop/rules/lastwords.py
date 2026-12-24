@@ -1,10 +1,10 @@
 """lastwords.py SOURCE:SCRIPT ... - the last step. Some words of the dictionaries still come out wrong after auto.py, polish.py and prune.py. This adds one more layer with a small rule for each wrong spot. A rule names the neighbours it needs, up to two or three on each side, and it is used only when it touches no other word and none of 40,000 other texts"""
-import sys,os,pickle; from place import *; import learn
+import sys,os,book; from place import *; import learn
 from collections import defaultdict
 at=lambda b,i: b[i] if 0<=i<len(b) else '|'
 WAYS=[(0,0),(0,1),(1,0),(1,1),(0,2),(2,0),(1,2),(2,1),(2,2),(0,3),(3,0),(1,3),(3,1),(2,3),(3,2),(3,3)]
 def lastwords(n,sc,say=print):
-    s=load(n,sc); p=SOLD+f'{n}_{sc}.pkl'; d=pickle.load(open(p,'rb')); way=str(d['hist'][0][0]) if d['hist'] else ''; learn.SPLIT='cut apart' in way or sc in KINS; learn.KIN.clear(); sc in KINS and kin(s)
+    s=load(n,sc); p=SOLD+f'{n}_{sc}.json'; d=book.load(p); way=str(d['hist'][0][0]) if d['hist'] else ''; learn.SPLIT='cut apart' in way or sc in KINS; learn.KIN.clear(); sc in KINS and kin(s)
     hand=s.layers[-1:] if d.get('hand') else []
     if hand: import hands; s.layers=s.layers[:-1]; s.S=hands.Undone(s.S,hands.Hand(s.S,n,sc))
     R=random.Random(31); cutp=s.late=='pres' and sc in INDIC; bits=lambda t: s.cut(t) if cutp else [t]; T=list(dict.fromkeys(s.words()+[s.ordered(R) for _ in range(20000)]+[t for t in (s.everyday(R) for _ in range(20000)) if t]*bool(s.K['H']))); real=len(s.words())
@@ -38,7 +38,7 @@ def lastwords(n,sc,say=print):
         for m in mine: rules[m]=1
     if not rules: say(n,sc,'nothing to mend, or no way to',len(B),flush=True); return
     old=s.layers; s.layers=old+[learn.Rules([learn.Rule({k[0]:o},k[1:],{p:frozenset([g]) for p,g in co}) for k,o,co in sorted(rules,key=lambda m:(-len(m[2]),m))])]; M=s.build(); w0,w1=[sum(X.v(t)!=aim[t] for t in T if t in words) for X in(N,M)]; o0,o1=[sum(X.v(t)!=aim[t] for t in T if t not in words) for X in(N,M)]
-    if w1<w0 and o1<=o0+2: d['layers']=s.layers+hand; pickle.dump(d,open(p,'wb'))
+    if w1<w0 and o1<=o0+2: d['layers']=s.layers+hand; book.dump(d,p)
     say(n,sc,'words',len(words),'wrong before',w0,'after',w1,'; other texts',len(T)-len(words),'wrong before',o0,'after',o1,'; new rules',len(rules),'spots without a safe rule',lost,flush=True)
 if __name__=='__main__':
     with __import__('multiprocessing').Pool(int(os.environ.get('JOBS',4))) as P: P.starmap(lastwords,[tuple(a.split(':')) for a in sys.argv[1:]],1)

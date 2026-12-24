@@ -9,7 +9,7 @@ The counts are for Wodewose. In Ringmend, 215 of the characters that this table 
 | Source | Characters | What was taken | Version | Licence |
 | --- | ---: | --- | --- | --- |
 | [GlyphWiki](https://glyphwiki.org) | 112,571 | Stroke data for Han, Tangut, kana, some Jurchen and a few symbols | Dump of 21 December 2026 | Free for any use, no warranty |
-| [Noto fonts](https://github.com/notofonts/notofonts.github.io) | 27,116 | Centre lines of the outlines. For Duployan alone, the shaping rules and widths too | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
+| [Noto fonts](https://github.com/notofonts/notofonts.github.io) | 27,116 | Centre lines of the outlines | Commit 949d404, 21 December 2026 | SIL OFL 1.1 |
 | [Noto Sans Gurung Khema](https://github.com/notofonts/gurung-khema) and [Noto Serif Ol Onal](https://github.com/notofonts/ol-onal) | in Noto's count | Built here from the project sources, because no release exists yet | Commits f41f88e and f869167 | SIL OFL 1.1 |
 | [Kaiyuan Small Seal](https://github.com/frankslin/kaiyuan-small-seal-font) | 10,968 | Centre lines of its traced seals | Commit 9743369, 22 September 2026 | SIL OFL 1.1 |
 | [New Gardiner](https://github.com/nederhof/newgardiner) | 3,430 | Centre lines of Egyptian Hieroglyphs Extended-A | Commit ada0a76, 24 November 2026 | SIL OFL 1.1 |
@@ -30,7 +30,7 @@ About 900 signs with thin or tiny details came out wrong that way. Those were pa
 
 ## How the rules and widths were made
 
-Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own, in every file but the two Duployan ones. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
+Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. The two Duployan files followed in version 1.300. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of Wodewose and Ringmend. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
 
 ## Made here
 
@@ -62,6 +62,6 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 ## The licence of the result
 
 - Everything original is under `OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0`, at your choice: the drawings made here, the code, the page, the books and the sheets. No font name is reserved.
-- That choice covers all font files but the two Duployan ones as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
-- `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf` are under the SIL Open Font License 1.1 alone, because they contain the shaping rules and widths of Noto Sans Duployan.
+- That choice covers all 20 font files as whole files. Many of their shapes were read off pictures of OFL fonts, and nothing else in them comes from those fonts. LICENSING.md has a note about such shapes.
+- In version 1.200, `WodewoseDuployan-Regular.ttf` and `RingmendDuployan-Regular.ttf` are under the SIL Open Font License 1.1 alone, because there they contain the shaping rules and widths of Noto Sans Duployan.
 - LICENSING.md, at the top of the repository, explains this, and `licence-by-range.csv` lists it.

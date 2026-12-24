@@ -15,6 +15,7 @@ cat workshop-pen-paths.tar.xz.part-* > workshop-pen-paths.tar.xz
 | Archive | What is in it |
 | --- | --- |
 | `workshop-pen-paths.tar.xz`, 2 parts | The pen paths of all 172,636 characters, and the cut-down source fonts that the shaping rules are read from |
+| `workshop-pen-paths-1.300.tar.xz` | For version 1.300: the letters of Sinhala and their joined forms, traced anew. Unpack it after the first one |
 | `workshop-sources.tar.xz`, 3 parts | The source fonts, GlyphWiki's stroke data and the Unicode data, each with its licence |
 
 [BUILD.md](https://github.com/GayCoonie/The-Midden/blob/main/docs/BUILD.md) says when to unpack which.

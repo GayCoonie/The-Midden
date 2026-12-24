@@ -1,17 +1,18 @@
 """build_page.py - puts the playground together: page/index.html from page/src, the stylesheets that webfonts.py wrote, and data.js."""
-import re,json,sys
+import re,json,sys,os
 P='/home/claude/w/page/'; rd=lambda f: open(P+f,encoding='utf8').read()
 import importlib.util
-src=open('/home/claude/w/code/color.py').read(); ns={}
-for v in ('RP','WP'): exec(re.search(r'(?m)^%s=\[.*?\]\)\]'%v,src)[0],ns)
+PALS={}
+for k,v,f in (('r','RP','code'),('w','WP','code'),('i','WP','hands/insular')):      # the palettes are in the programs that make the color fonts
+    ns={}; exec(re.search(r'(?m)^%s=\[.*?\]\)\]'%v,open('/home/claude/w/%s/color.py'%f).read())[0],ns); PALS[k]=ns[v]
 def palettes():
     o=[]
-    for k,fam,L in (('r','Ringmend Color',ns['RP']),('w','Wodewose Color',ns['WP'])):
+    for k,fam,L in (('r','Ringmend Color',PALS['r']),('w','Wodewose Color',PALS['w']),('i','Wuduwasa Color',PALS['i'])):
         for i,(n,_) in enumerate(L): o.append('@font-palette-values --%s%d{font-family:"%s";base-palette:%d} /* %s */'%(k,i,fam,i,n))
     return '\n'.join(o)+'\n'
 def kinds(css):
-    """the rules of both stylesheets in three lots: plain ink, gradient color, and flat color under the gradient font's name"""
-    L=[l for l in css.split('\n') if l.startswith('@font-face')]; g=[l for l in L if " Color';" in l]; f=[l.replace(" Color Flat';"," Color';") for l in L if " Color Flat';" in l]; assert len(g)==len(f)==2
+    """the rules of all three stylesheets in three lots: plain ink, gradient color, and flat color under the gradient font's name"""
+    L=[l for l in css.split('\n') if l.startswith('@font-face')]; g=[l for l in L if " Color';" in l]; f=[l.replace(" Color Flat';"," Color';") for l in L if " Color Flat';" in l]; assert len(g)==len(f)==3
     return '\n'.join(l for l in L if " Color" not in l.split(';')[0]),'\n'.join(g),'\n'.join(f)
 def dip():
     """a font of one glyph that is invisible unless the browser can draw COLR version 1 gradients"""
@@ -29,7 +30,7 @@ def page(faces,gradient,flat,extra='',title=None):
 def scripts():
     """A page opened straight from the disk may not read a font file, but it may load a script. So the fonts that go inside saved pictures are written as scripts too, fresh at every build."""
     import base64
-    for n in ('wode-core','wode-color','wode-flat','ring-core','ring-color','ring-flat'):
+    for n in [a+b for a in ('wode','wudu','ring') for b in ('-core','-color','-flat')]:
         b=open(P+'fonts/'+n+'.woff2','rb').read(); open(P+'fonts/'+n+'.js','w').write('(window.MIDDEN_FONTS=window.MIDDEN_FONTS||{})["%s"]="%s";\n'%(n,base64.b64encode(b).decode()))
 if __name__=='__main__':
-    h=page(*kinds(rd('wode.css')+rd('ring.css'))); open(P+'index.html','w',encoding='utf8').write(h); print('index.html',len(h.encode())); scripts()
+    h=page(*kinds(rd('wode.css')+rd('wudu.css')+rd('ring.css'))); open(P+'index.html','w',encoding='utf8').write(h); print('index.html',len(h.encode())); scripts()

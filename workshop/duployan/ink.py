@@ -1,4 +1,4 @@
-"""ink.py W|R - how far the ink of every letter form goes, and its outline as polygons, for program.py"""
+"""ink.py FAMILY - how far the ink of every letter form goes, and its outline as polygons, for program.py"""
 import sys,pickle; sys.path.insert(0,'/home/claude/w/code'); import numpy as np; from skb import read_oub; from outl import read_skb; from fontTools.ttLib import TTFont
 def poly(g):
     """points on the outline, no control points"""

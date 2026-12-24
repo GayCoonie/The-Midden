@@ -202,9 +202,10 @@ static void fitq(V2*p,int a,int b,V2 t0,V2 t1,float tol,int depth){ // p[a..b] o
   if(md<tol*0.62f||b-a<2){ emit(B.x,B.y,1); return; }
   float cr=t0.x*t1.y-t0.y*t1.x; int ok=0; V2 c={0,0}; if(fabsf(cr)>0.02f&&L>C*1.5f){ float s=(dx*t1.y-dy*t1.x)/cr; float u=(dx*t0.y-dy*t0.x)/cr; u=-u; // A + s t0 = B - u t1
     c.x=A.x+s*t0.x; c.y=A.y+s*t0.y; if(s>0.12f*L&&u>0.12f*L&&s<1.6f*L&&u<1.6f*L) ok=1; }
+  if(ok&&L>1e-3f){ float q=((c.x-A.x)*dx+(c.y-A.y)*dy)/L,hh=fabsf((c.x-A.x)*dy-(c.y-A.y)*dx)/L,o=q-L>-q?q-L:-q; if(o>3&&o>1.5f*hh) ok=0; }      // no curve shoots past its end: that left hairlines at corners
   if(L<=C*1.5f) ok=0;
   if(!ok&&b-a>=2&&L>C*1.5f){ // fall back: control from the widest point
-    c.x=2*p[mi].x-0.5f*(A.x+B.x); c.y=2*p[mi].y-0.5f*(A.y+B.y); ok=1; }
+    c.x=2*p[mi].x-0.5f*(A.x+B.x); c.y=2*p[mi].y-0.5f*(A.y+B.y); ok=1; float q=((c.x-A.x)*dx+(c.y-A.y)*dy)/L,hh=fabsf((c.x-A.x)*dy-(c.y-A.y)*dx)/L,o=q-L>-q?q-L:-q; if(o>3&&o>1.5f*hh) ok=0; }
   float err=0; int ei=mi; if(ok){ V2 q[17]; for(int k=0;k<=16;k++){ float t=k/16.f,m=1-t; q[k].x=m*m*A.x+2*m*t*c.x+t*t*B.x; q[k].y=m*m*A.y+2*m*t*c.y+t*t*B.y; } int hint=0; for(int i=a+1;i<b;i++){ float best=1e9; int s0=hint>2?hint-2:0; int s1=hint+5<16?hint+5:16; for(int k=s0;k<s1;k++){ float d=seg2(p[i].x,p[i].y,q[k].x,q[k].y,q[k+1].x,q[k+1].y); if(d<best){best=d;hint=k;} } if(best>err){err=best;ei=i;} } err=sqrtf(err); if(err<tol){ emit(c.x,c.y,0); emit(B.x,B.y,1); return; } }
   if(depth>14||b-a<4){ emit(p[mi].x,p[mi].y,1); emit(B.x,B.y,1); return; }
   int m=mi; if(m-a<2)m=a+2; if(b-m<2)m=b-2; (void)ei; V2 tm={p[m+1].x-p[m-1].x,p[m+1].y-p[m-1].y}; if(m-a>=2&&b-m>=2){ tm.x=p[m+2].x-p[m-2].x; tm.y=p[m+2].y-p[m-2].y; } float l=hypotf(tm.x,tm.y); if(l>1e-6f){tm.x/=l;tm.y/=l;}

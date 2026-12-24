@@ -1,8 +1,0 @@
-   1.6 W volume 6 {'NotoSansSignWriting': 672} 672
-   in no text of seenw.py: NotoSansSignWriting 20 ['F2', 'F3', 'F4', 'F5', 'F6', 'R2', 'R3', 'R4']
-   part NotoSansSignWriting glyphs 37854 of 37882 chars 672 marks 490 sides {'middle': 37343}
-    rules of NotoSansSignWriting Sgnw 6 lookups 23 tables 0.1
-   7.2  all rules {'GSUB': (6, 23), 'GPOS': (2, 2)}
-   7.2  our own rules: lookups {'GSUB': 6, 'GPOS': 2}
-   7.8  grafting eyes 739572 157108
-   8.1 saved /home/claude/w/fonts/WodewoseSigns-Regular.ttf 14617712 glyphs 37865 chars 681

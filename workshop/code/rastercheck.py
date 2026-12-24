@@ -20,8 +20,8 @@ def job(a):
     return name,axis,f.num_glyphs,drawn,bad,empty,round(time.time()-t)
 if __name__=='__main__':
     J=[]
-    for fam,top in (('Ringmend',100),('Wodewose',100)):
-        for s in ('HanB-Regular','-Regular','HanA-Regular','HanC-Regular','Old-Regular','Signs-Regular','Duployan-Regular','-Color','-ColorFlat'): J.append((fam+s+'.ttf',None))
+    for fam,top in (('Ringmend',100),('Wodewose',100),('Wuduwasa',100)):
+        for s in ('HanB-Regular','-Regular','HanA-Regular','HanC-Regular','Old-Regular','Signs-Regular','Duployan-Regular','Scholar-Regular','Code-Regular','CodeMono-Regular','-Color','-ColorFlat'): J.append((fam+s+'.ttf',None))
         J+=[(fam+'-Variable.ttf',0),(fam+'-Variable.ttf',top)]
     if sys.argv[1:]: J=[j for j in J if any(a in j[0] for a in sys.argv[1:])]
     n=k=b=e=0; R=[]

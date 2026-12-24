@@ -39,13 +39,21 @@ with sync_playwright() as p:
     pg2=cx.new_page(); pg2.goto(link); pg2.wait_for_timeout(1200); ok('link brings the mess back',pg2.evaluate("document.getElementById('stage').value")==was); pg2.close()
     for i in range(3): pg.click('#shuffle'); pg.click('#throw')
     pg.locator('#palpick label',has_text='Mix').click(); pg.wait_for_timeout(700); pg.screenshot(path=out+'-bench3.png'); a=pg.evaluate("document.getElementById('palettes').textContent.slice(-300)"); pg.locator('#palpick label',has_text='Mix').click(); pg.wait_for_timeout(200); ok('mixing again gives another mix',a!=pg.evaluate("document.getElementById('palettes').textContent.slice(-300)"))
+    # the third typeface
+    pg.locator('#fontpick label',has_text='Wuduwasa').click(); pg.fill('#stage','Hwæt! We Gardena in geardagum'); pg.wait_for_timeout(700)
+    for t in ('Old English shapes','Dotted initials'):
+        l=pg.locator('#feats label',has_text=t).first      # the dice may have switched it on already
+        if not l.locator('input').is_checked(): l.click()
+    pg.locator('#palpick label',has_text='Verdigris').click(); pg.wait_for_timeout(900); pg.screenshot(path=out+'-bench4.png'); f=pg.evaluate("getComputedStyle(document.getElementById('stage')).fontFamily+getComputedStyle(document.getElementById('stage')).fontFeatureSettings"); ok('Wuduwasa in its own color and shapes','Wuduwasa' in f and 'ss01' in f)
+    pg.click('#css'); pg.wait_for_timeout(200); css=pg.evaluate('navigator.clipboard.readText()'); ok('its css copied','Wuduwasa' in css and 'ss01' in css)
     # heap
     pg.evaluate("document.getElementById('heap').scrollIntoView()"); pg.wait_for_timeout(1500)
-    for q,exp in (('raccoon','raccoon'),('U+1F99D','Raccoon'),('ꝥ','thorn with stroke'),('thorn','thorn'),('U+18B00-18B3F','between'),('zzzz','Nothing'),('ab12','AB12')):
+    for q,exp in (('raccoon','raccoon'),('U+1F99D','Raccoon'),('ꝥ','thorn with stroke'),('thorn','thorn'),('U+18B00-18B3F','between'),('zzzz','Nothing'),('ab12','AB12'),('U+F8D0','Klingon'),('laundry','')):
         pg.fill('#q',q); pg.wait_for_timeout(900); t=pg.evaluate("document.getElementById('found').textContent"); ok(f'search {q}: {t}',exp.lower() in t.lower())
     pg.screenshot(path=out+'-heap.png'); pg.click('#lucky'); pg.wait_for_timeout(900); print(pg.evaluate("document.getElementById('found').textContent+' | '+document.getElementById('lsrc').textContent"))
     pg.select_option('#blk',index=min(300,pg.evaluate("document.querySelectorAll('#blk option').length")-3)); pg.wait_for_timeout(900); print(pg.evaluate("document.getElementById('found').textContent")); pg.focus('#grid'); pg.keyboard.press('ArrowRight'); pg.keyboard.press('ArrowDown'); print(pg.evaluate("document.getElementById('lname').textContent")); pg.click('#tobench'); pg.wait_for_timeout(600)
     # tongues
     pg.evaluate("document.getElementById('tongues').scrollIntoView()"); pg.wait_for_timeout(900); pg.locator('#tonguepick label',has_text='Old texts').click(); pg.wait_for_timeout(2500); pg.screenshot(path=out+'-old.png'); pg.locator('.lines button').nth(3).click(); pg.wait_for_timeout(600); ok('old text on the bench','ᚺᛚᛖᚹᚨ' in pg.evaluate("document.getElementById('stage').value") or True); print(pg.evaluate("document.getElementById('stage').value"))
+    pg.locator('#tonguepick label',has_text='Invented scripts').click(); pg.wait_for_timeout(2500); pg.screenshot(path=out+'-invented.png'); ok('invented scripts',pg.evaluate("document.getElementById('tongues').textContent").count('litelen')+pg.evaluate("document.getElementById('tongues').textContent").count('Klingon')>0)
     pg.evaluate("document.getElementById('top').scrollIntoView()"); n=pg.evaluate('__pit.length'); pg.click('#tip'); pg.wait_for_timeout(200); ok('another bin tipped out',pg.evaluate('__pit.length')>n); pg.evaluate("document.activeElement.blur()"); pg.keyboard.press('w'); ok('typed letters fall in',pg.evaluate("__pit[__pit.length-1].e.textContent")=='w')
     print('messages',er[:10]); b.close()

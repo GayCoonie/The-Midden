@@ -3,7 +3,7 @@
 set -e; cd "$(dirname "$0")"; O=/home/claude/w/out/duployan; F=${1:-/home/claude/w/fonts}; PY=${PY:-python3.12}; mkdir -p $O; go(){ PYTHONPATH=$FF $PY program.py "$@" > $1.txt 2>&1 || { tail -5 $1.txt; exit 1; }; tail -1 $1.txt; }
 python3 port.py $O/program
 go $O/plain.otf                                   # his letters, with his pen
-python3 trace.py                                  # our drawings of them
-for s in W R; do python3 ink.py $s & done; wait
-go $O/W.otf $O/W.ink & a=$!; go $O/R.otf $O/R.ink & b=$!; wait $a; wait $b      # his rules, around our drawings
-python3 finish.py W $F/WodewoseDuployan-Regular.ttf; python3 finish.py R $F/RingmendDuployan-Regular.ttf
+python3 trace.py                                  # our drawings of them, with the pens of all three families
+for f in Wodewose Wuduwasa Ringmend; do python3 ink.py $f & done; wait
+for f in Wodewose Wuduwasa Ringmend; do (PYTHONPATH=$FF $PY program.py $O/$f.otf $O/$f.ink > $f.txt 2>&1; tail -1 $f.txt) & done; wait      # his rules, around our drawings
+for f in Wodewose Wuduwasa Ringmend; do python3 finish.py $f $F/$f-Regular.ttf $F/${f}Duployan-Regular.ttf; done

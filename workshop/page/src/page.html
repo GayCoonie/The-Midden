@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Midden: Wodewose and Ringmend</title>
-<meta name="description" content="A rubbish heap of letters: play with two typefaces that each hold every graphic character in Unicode 18.">
+<title>The Midden: Wodewose, Ringmend and Wuduwasa</title>
+<meta name="description" content="A rubbish heap of letters: play with three typefaces that each hold every graphic character in Unicode 18, and 15,186 that Unicode left out.">
 <style id="faces">/*FACES*/</style>
 <script type="text/plain" id="gradient">/*GRADIENT*/</script>
 <script type="text/plain" id="flat">/*FLAT*/</script>
@@ -30,7 +30,7 @@ window.MIDDEN_KIND = (async () => {
 <header class="lay sky" id="top">
   <div class="wall w" aria-hidden="true" data-wall="✶ ☾ ✧ ❦ ☄ ✦ ☽ ✷ "></div>
   <h1 class="title"><small class="wc alive" data-alive="W" data-pal="w4">The</small> <span class="rc alive" data-alive="R" data-pal="r1">Midden</span></h1>
-  <p class="lead">A midden is an old rubbish heap. Archaeologists love them and so do raccoons. This one is stocked with two typefaces, and each of them holds all 172,636 graphic characters in Unicode 18.</p>
+  <p class="lead">A midden is an old rubbish heap. Archaeologists love them and so do raccoons. This one is stocked with three typefaces. Each of them holds all 172,636 graphic characters in Unicode 18, and 15,186 more that Unicode has no place for.</p>
   <p class="lead">The letters are alive, so poke them. The rubbish is loose, so throw it.</p>
   <nav class="go" aria-label="Parts of the heap"><a class="btn hot" href="#mess">Make a mess</a><a class="btn" href="#paint">Paint with a tail</a><a class="btn" href="#tongues">Say it older</a><a class="btn" href="#heap">Dig through the heap</a><a class="btn" href="#guide">Learn their habits</a><button class="btn tip" type="button" id="tip">Tip out another bin</button></nav>
   <div class="scene" id="scene"></div>
@@ -74,8 +74,8 @@ window.MIDDEN_KIND = (async () => {
 
 <section class="lay tongues" id="tongues">
   <div class="wall" aria-hidden="true" data-wall="ᚠᛟᚱᚦᚹᚨᛉᛗ𐌲𐌿𐍄𐌰ⰰⰱⰲ𐀀𐀁𐀂"></div>
-  <h2 data-alive="W" class="alive wc" data-pal="w4">Say it older</h2>
-  <p class="lead">Every script in Unicode, dead or alive. Tap a line to put it on the bench.</p>
+  <h2 data-alive="I" class="alive ic" data-pal="i3">Say it older</h2>
+  <p class="lead">Every script in Unicode, dead or alive, and some that somebody made up. Tap a line to put it on the bench.</p>
   <div class="picks" id="tonguepick"></div>
   <div id="tongue"></div>
 </section>
@@ -83,10 +83,10 @@ window.MIDDEN_KIND = (async () => {
 <section class="lay heap" id="heap">
   <div class="wall" aria-hidden="true" data-wall="𓀀𓂀𓆣𓃭𓅓𓋹𓊹𓆏𓃠𓄿𓆓𓇳𒀀𒀭𒂗𒈗"></div>
   <h2 data-alive="R" class="alive rc" data-pal="r3">The whole heap</h2>
-  <p class="lead">All 172,636 of them. Search by name or code point, or paste a character to find out what it is.</p>
+  <p class="lead">All 172,636 of them, and at the bottom the 15,186 from outside Unicode: Tengwar, Klingon, sitelen pona and their neighbors. Search by name or code point, or paste a character to find out what it is.</p>
   <div class="find"><label class="gone" for="q">Search</label><input id="q" type="search" placeholder="raccoon, U+1F99D, thorn"><label class="gone" for="blk">Block</label><select id="blk"></select><button class="btn hot" id="lucky">Pull one out at random</button></div>
   <p class="say" id="found" role="status" style="color:var(--plum);margin:.7rem 0 0"></p>
-  <div class="dig"><div class="look" id="look"><div class="pair"><div class="w" id="lw"></div><div style="font-variation-settings:'MEND' 0" id="lr"></div></div><h3 id="lname"></h3><p id="lmeta"></p><p id="lsrc"></p><div class="row"><button class="btn hot" id="tobench">Put it on the bench</button><button class="btn" id="copychar">Copy it</button></div></div>
+  <div class="dig"><div class="look" id="look"><div class="pair"><div class="w" id="lw"></div><div class="i" id="li"></div><div style="font-variation-settings:'MEND' 0" id="lr"></div></div><h3 id="lname"></h3><p id="lmeta"></p><p id="lsrc"></p><div class="row"><button class="btn hot" id="tobench">Put it on the bench</button><button class="btn" id="copychar">Copy it</button></div></div>
   <div class="grid" id="grid" tabindex="0" aria-label="Characters"><div class="in" id="in"></div></div></div>
   <div class="picks" id="gridfont" style="margin-top:1rem"></div>
 </section>
@@ -95,7 +95,8 @@ window.MIDDEN_KIND = (async () => {
   <div class="wall w" aria-hidden="true" data-wall="þȝæſꝛ⁊ꝑꝓꝯꝰꝝꝭƿðꝥꝗ"></div>
   <h2 data-alive="W" class="alive wc" data-pal="w3">Their habits</h2>
   <p class="lead">Each font carries OpenType features. In an app that supports them they live under stylistic sets, ligatures or typography settings. Flip them here to see what they do.</p>
-  <h3 class="w">Wodewose behaves like a scribe</h3><ul class="demos" id="demoW"></ul>
+  <h3 class="w">Wodewose behaves like a scribe with a deadline</h3><ul class="demos" id="demoW"></ul>
+  <h3 class="i">Wuduwasa behaves like a scribe in a cold monastery</h3><ul class="demos" id="demoI"></ul>
   <h3 style="font-variation-settings:'MEND' 0">Ringmend behaves like a raccoon</h3><ul class="demos" id="demoR"></ul>
 </section>
 
@@ -103,10 +104,10 @@ window.MIDDEN_KIND = (async () => {
   <div class="wall" aria-hidden="true" data-wall="🦴💀🐚🦷🪨⚱🏺🪦⚙🔩"></div>
   <h2 data-alive="R" class="alive rc" data-pal="r2">Bedrock</h2>
   <div class="bed"><div>
-  <p class="lead">A program with two brushes inked every glyph. The nib that made Wodewose is wide, flat and tilted at 40 degrees, and it runs dry. The brush that made Ringmend is a raccoon’s tail.</p>
-  <p>The brushes need something to trace, so each character has a pen path. Some were drawn for these fonts. Most came from people who gave their drawings away.</p>
-  <p>Both families are free. Take them under the SIL Open Font License 1.1, CC BY 4.0, MIT or Apache 2.0, as you like. <a href="https://github.com/GayCoonie/The-Midden/blob/main/LICENSING.md">LICENSING.md</a> says more. The joining rules of Duployan shorthand are by <a href="https://github.com/dscorbett/duployan-font">David Corbett</a> and Google LLC, under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The fonts, the manuals, the charts of every glyph, the source code and the full list of credits are <a href="https://github.com/GayCoonie/The-Midden">on GitHub</a>.</p>
-  <p class="w" style="font-size:1.7rem;line-height:1.25">Wodewose is Middle English for the wild man of the woods.</p><p>Ringmend takes its name from a line of Coonie’s about the rings they mend.</p>
+  <p class="lead">A program inked every glyph. The nib that made Wodewose is wide, flat and tilted at 40 degrees, and it breaks every curve into strokes. Wuduwasa is written with a softer quill, in the hand of an English scribe of about the year 1000. The brush that made Ringmend is a raccoon’s tail.</p>
+  <p>The pens need something to trace, so each character has a pen path. Some were drawn for these fonts. Most came from people who gave their drawings away.</p>
+  <p>All three families are free. Take them under the SIL Open Font License 1.1, CC BY 4.0, MIT or Apache 2.0, as you like. <a href="https://github.com/GayCoonie/The-Midden/blob/main/LICENSING.md">LICENSING.md</a> says more. The joining rules of Duployan shorthand are by <a href="https://github.com/dscorbett/duployan-font">David Corbett</a> and Google LLC, under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The fonts, the manuals, the charts of every glyph, the source code and the full list of credits are <a href="https://github.com/GayCoonie/The-Midden">on GitHub</a>.</p>
+  <p class="w" style="font-size:1.7rem;line-height:1.25">Wodewose is Middle English for the wild man of the woods.</p><p class="i" style="font-size:1.7rem;line-height:1.3">Wuduwasa is what he was called some 300 years earlier.</p><p>Ringmend takes its name from a line of Coonie’s about the rings they mend.</p>
   <a class="btn" href="#top">Climb back out</a></div>
   <ul class="tally" id="tally"></ul></div>
   <div class="fossils wc alive" data-alive="W" id="fossils">🦕🐚🦴🦖🐌🦷🐢</div>

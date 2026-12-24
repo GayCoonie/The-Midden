@@ -28,7 +28,7 @@ class Face:
 def say(ok,what,*a):
     global bad; bad+=not ok; print('  ','ok   ' if ok else 'WRONG',what,*a,flush=True)
 hexes=lambda L: ' '.join(L[:8])+(' ...' if len(L)>8 else '')
-for fam in('Wodewose','Ringmend'):
+for fam in('Wodewose','Wuduwasa','Ringmend'):
     print(fam); A,M,C=Face(fam+'HanA-Regular.ttf'),Face(fam+'-Regular.ttf'),Face(fam+'HanC-Regular.ttf')
     # Korean fillers
     f=[c for c in oldko.FILLER if c not in A.cm or A.box(A.shape(chr(c))[0][0][0]) or c in M.cm]; say(not f,'Korean fillers are blank and only in Han A',[hex(c) for c in f])

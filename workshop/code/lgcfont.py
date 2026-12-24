@@ -178,7 +178,7 @@ def build(st,fam):
             for q in g.s: q.fl|=NOLIM
         for k,(a,r) in RE.FACE.items(): G['face_'+k]=(Gl(a,nl(r)),'LAT')
         G['o_o.coon']=(Gl(RE.OO[0],nl(RE.OO[1])),'LAT'); ORN=RE.ORN
-    pua=0xE000
+    pua=0x10FF80      # E000 is Tengwar in every other font
     for k,(a,r) in ORN.items(): G['orn.'+k]=(Gl(a,nl(r)),'LAT'); UNI[pua]='orn.'+k; pua+=1
     # ink
     names=list(G); out={}

@@ -1,4 +1,4 @@
-"""webfonts.py - cuts both families into WOFF2 slices a page can load as it needs them, and writes the stylesheet that ties each family back together."""
+"""webfonts.py - cuts the three families into WOFF2 slices a page can load as it needs them, and writes the stylesheet that ties each family back together."""
 import os,re,sys,subprocess,json,time,shutil
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
@@ -19,15 +19,18 @@ def rng(cps):
         if R and c<=R[-1][1]+1: R[-1][1]=c
         else: R.append([c,c])
     return ','.join('U+%X'%a if a==b else 'U+%X-%X'%(a,b) for a,b in R)
-KEY={'Wodewose':'wode','Ringmend':'ring'}
+KEY={'Wodewose':'wode','Wuduwasa':'wudu','Ringmend':'ring'}
+priv=lambda c: 0xe000<=c<0xf900 or c>=0xf0000      # private use: scripts that Unicode has no place for
 def plan(fam):
     """every slice of a family: (source font, characters, name of the slice, kind)"""
     k=KEY[fam]; jobs=[]; var=cm(f'{fam}-Variable.ttf'); m=cm(f'{fam}-Regular.ttf')
     sym={c for c in m if CAT.get(c,'')[:1]in('S','N') and block(c) in SYMB or block(c) in SYMB}
     zw={0x200c,0x200d,0x25cc,0x20,0xa0,0x34f}
-    scr=(m-var-sym)|zw|(ACC&m)|BASE; jobs+=[(f'{fam}-Variable.ttf',var,k+'-core','core'),(f'{fam}-Color.ttf',cm(f'{fam}-Color.ttf'),k+'-color','color'),(f'{fam}-ColorFlat.ttf',cm(f'{fam}-ColorFlat.ttf'),k+'-flat','flat'),(f'{fam}-Regular.ttf',scr,k+'-scripts','x'),(f'{fam}-Regular.ttf',(sym-var)|{0x20,0xfe0f,0x200d},k+'-symbols','x'),(f'{fam}Old-Regular.ttf',cm(f'{fam}Old-Regular.ttf'),k+'-old','x'),(f'{fam}Signs-Regular.ttf',cm(f'{fam}Signs-Regular.ttf'),k+'-signs','x'),(f'{fam}Duployan-Regular.ttf',cm(f'{fam}Duployan-Regular.ttf'),k+'-duployan','x')]
+    P=sorted(c for c in m-var if priv(c)); q=len(P)//3+1; m2={c for c in m if not priv(c)}
+    scr=(m2-var-sym)|zw|(ACC&m)|BASE; jobs+=[(f'{fam}-Variable.ttf',var,k+'-core','core'),(f'{fam}-Color.ttf',cm(f'{fam}-Color.ttf'),k+'-color','color'),(f'{fam}-ColorFlat.ttf',cm(f'{fam}-ColorFlat.ttf'),k+'-flat','flat'),(f'{fam}-Regular.ttf',scr,k+'-scripts','x'),(f'{fam}-Regular.ttf',(sym-var)|{0x20,0xfe0f,0x200d},k+'-symbols','x'),(f'{fam}Old-Regular.ttf',cm(f'{fam}Old-Regular.ttf'),k+'-old','x'),(f'{fam}Signs-Regular.ttf',cm(f'{fam}Signs-Regular.ttf'),k+'-signs','x'),(f'{fam}Duployan-Regular.ttf',cm(f'{fam}Duployan-Regular.ttf'),k+'-duployan','x')]
+    jobs+=[(f'{fam}-Regular.ttf',set(P[i*q:(i+1)*q])|(zw&m),f'{k}-private{i+1}','x') for i in range(3)]
     for v,n in (('HanA',6),('HanB',8),('HanC',5)):
-        c=sorted(cm(f'{fam}{v}-Regular.ttf')-{0x20}); 
+        c=sorted(x for x in cm(f'{fam}{v}-Regular.ttf')-{0x20} if x in TONE|ACC|JOIN or not(x in m and (x<0x2e80 or 0xff00<=x<0xfff0)))      # the Han files also carry letters and signs for programs that use one font at a time. The page has those already
         if v=='HanA':   # kana, punctuation and jamo travel with the commonest ideographs; Hangul syllables keep together
             hg=[x for x in c if 0xac00<=x<0xd7a4 or 0x1100<=x<0x1200 or 0xa960<=x<0xa980 or 0xd7b0<=x<0xd800]; a=[x for x in c if 0x3400<=x<0x4dc0]; u=[x for x in c if 0x4e00<=x<0xa000]; hs=set(hg+a+u); o=[x for x in c if x not in hs]; q=len(u)//3+1; L=[x+sorted(TONE&set(c)-set(x)) for x in(o+u[:q],u[q:2*q],u[2*q:],a,hg)]
         else: q=len(c)//n+1; L=[c[i:i+q] for i in range(0,len(c),q)]

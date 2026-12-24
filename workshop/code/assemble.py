@@ -36,7 +36,7 @@ def volume(c,src):
     if b in('Archaic Cuneiform Numerals','Egyptian Hieroglyph Format Controls','Cuneiform Numbers and Punctuation','Sidetic','Tulu-Tigalari','Ancient Greek Musical Notation','Glagolitic','Kawi') and s!='core' and s!='liv': return 2
     return 1
 FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:' Old',3:' Han A',4:' Han B',5:' Han C',6:' Signs'}
-VERSION={1:'1.320',3:'1.320',5:'1.320'}      # a file keeps its number until something in it changes
+VERSION={v:'1.410' if v<3 else '1.400' for v in range(1,7)}      # a file keeps its number until something in it changes
 COPY={'W':'Copyright 2026 The Wodewose Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.','R':'Copyright 2026 The Ringmend Project Authors (Coonie). Made from Noto fonts (Copyright 2022 The Noto Project Authors), GlyphWiki drawings and other open sources named in PROVENANCE.md.'}
 DESC={'W':'A brush blackletter for all of Unicode 18: wide nib, torn edges, scribal habits. Middle English wodewose, wild man of the woods.','R':'A plush brush for all of Unicode 18: every stroke is a ringed raccoon tail, and the eye closes the gaps.'}
 NOTE="Some glyph shapes were derived from rendered images of OFL fonts, not from their font code. We offer the non-OFL licenses on the understanding that US law does not protect letter shapes. Elsewhere, the original designers may hold rights that we can't license, so OFL is the safe choice there."      # Coonie's wording
@@ -173,7 +173,7 @@ def build(st,v):
     if v in(1,2):
         extras.scripts(base,v); subs=extras.stacks(base,B) if v==2 else None
         if 'GPOS' in base: M=extras.marks(st,v,base,B,W)
-        if v==1: extras.znamenny(base,B,joinfeature); extras.hebrew(base,B); extras.music(base,B,gd,joinfeature); more=extras.general(st,base,B,gd,joinfeature,parts)
+        if v==1: extras.znamenny(base,B,joinfeature); extras.hebrew(base,B); import repair; log(' vowels spelled in parts',repair.spelled(base,B)); extras.music(base,B,gd,joinfeature); more=extras.general(st,base,B,gd,joinfeature,parts)
         for c,n in B.cm.items():
             if CAT.get(c) in('Mn','Me') and not re.match(r'n\d+\.',n): gd[n]=3
         for n in M: gd[n]=3

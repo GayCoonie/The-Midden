@@ -1,4 +1,4 @@
-/* The Midden. Everything on this page is type: two fonts, no pictures. */
+/* The Midden. Everything on this page is type: three fonts, no pictures. */
 (() => {
 'use strict';
 const D = window.MIDDEN, POCKET = window.POCKET || null;
@@ -14,7 +14,7 @@ const pick = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const keep = { get(k) { try { return JSON.parse(localStorage.getItem('midden.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('midden.' + k, JSON.stringify(v)); } catch { /* private window: nothing to keep */ } } };
 
-/* ---------- the two fonts ---------- */
+/* ---------- the three fonts ---------- */
 const FONT = {
   R: { name: 'Ringmend', axis: 'MEND', axname: 'Mend', pre: 'r', dash: '--r',
     pals: [['Trash panda', '#2a2230', '#7e6a8c', '#f4e9d8'], ['Candy undeath', '#ff4fa3', '#9b5de5', '#00c2a8'], ['Dumpster slime', '#1e6b2e', '#a3e635', '#0f7a4a'], ['Moon party', '#3a0ca3', '#4361ee', '#f72585'], ['Pride', '#e40303', '#e0b400', '#24408e'], ['Campfire', '#6a040f', '#f48c06', '#ffba08']],
@@ -23,16 +23,22 @@ const FONT = {
   W: { name: 'Wodewose', axis: 'BLED', axname: 'Bleed', pre: 'w', dash: '--w',
     pals: [['Iron gall', '#2b1a10', '#6b4326', '#d9be94'], ['Rubric', '#7e1511', '#d23b2a', '#1f3a93'], ['Moss', '#16301c', '#4f7a3a', '#cfe3b4'], ['Gilt', '#ffe08a', '#b8860b', '#7a4a00'], ['Moonwood', '#f1f5ff', '#8fb3e8', '#1e3a5f'], ['Bog body', '#8a5a34', '#2e1a12', '#6e9a0e']],
     feats: [['ss08', 'Eyes in the wood'], ['ss01', 'Scribal letters'], ['ss02', 'Thorn, yogh and ash'], ['ss03', 'Scribal abbreviations'], ['ss04', 'Lombardic capitals'], ['ss05', 'Word-end flourishes'], ['ss06', 'Bramble'], ['ss07', 'Plain modern shapes'], ['ss09', 'Other old shapes'], ['dlig', 'Old ligatures'], ['onum', 'Old-style figures'], ['smcp', 'Small capitals'], ['frac', 'Fractions'], ['zero', 'Slashed zero']],
-    moods: ['"ss08"', '"ss04"', '"ss08","ss04"', '"ss06"', '"ss05"', '"ss06","ss08"', ''] }
+    moods: ['"ss08"', '"ss04"', '"ss08","ss04"', '"ss06"', '"ss05"', '"ss06","ss08"', ''] },
+  I: { name: 'Wuduwasa', axis: 'BLED', axname: 'Bleed', pre: 'i', dash: '--i',
+    pals: [['Oak gall', '#3a2313', '#7a4e2a', '#e3cfa0'], ['Red lead', '#a82f12', '#e4702f', '#2b1a10'], ['Verdigris', '#0f4a3c', '#2f8f73', '#cde8da'], ['Orpiment', '#ffe27a', '#d98e04', '#4a2e00'], ['Woad', '#16305e', '#4f7fbf', '#b3261e'], ['Purple codex', '#f6efdc', '#c9b27c', '#4a1747']],
+    feats: [['ss01', 'Old English shapes'], ['ss08', 'Eyes in the wood'], ['ss02', 'Thorn, yogh and ash'], ['ss03', 'Scribal abbreviations'], ['ss04', 'Dotted initials'], ['ss05', 'Word-end flourishes'], ['ss06', 'Scribal letters'], ['ss07', 'Straight capitals'], ['ss09', 'Other old shapes'], ['dlig', 'Old ligatures'], ['onum', 'Old-style figures'], ['smcp', 'Small capitals'], ['frac', 'Fractions'], ['zero', 'Slashed zero']],
+    moods: ['"ss08"', '"ss01"', '"ss04"', '"ss08","ss01"', '"ss05"', ''] }
 };
+const ALLF = ['R', 'W', 'I'], CLS = { R: 'rc', W: 'wc', I: 'ic' }, STILL = '"MEND" 0,"BLED" 0';
 /* the light and dark grounds each palette sits well on */
-const GROUNDS = { r0: ['#ece6ff', '#f4b53a', '#ff8cc3', '#9ff0d0'], r1: ['#fff3fa', '#1d1129', '#ffe06b'], r2: ['#f6ffd9', '#1d1129', '#ffd1ea'], r3: ['#fff3fa', '#ffe06b', '#9ff0d0'], r4: ['#ffffff', '#1d1129', '#ece6ff'], r5: ['#fff1d0', '#1d1129', '#ffc6d9'], w0: ['#f3dfba', '#ece6ff', '#f4b53a'], w1: ['#fff1e0', '#f4b53a', '#ffd1ea'], w2: ['#e9f5cf', '#ffc6d9', '#f4b53a'], w3: ['#5b0f1f', '#1d1129', '#0f4a3c', '#262a86'], w4: ['#262a86', '#0b1626', '#5b2a86'], w5: ['#ead9b8', '#d7e58a', '#ffd1ea'] };
+const GROUNDS = { r0: ['#ece6ff', '#f4b53a', '#ff8cc3', '#9ff0d0'], r1: ['#fff3fa', '#1d1129', '#ffe06b'], r2: ['#f6ffd9', '#1d1129', '#ffd1ea'], r3: ['#fff3fa', '#ffe06b', '#9ff0d0'], r4: ['#ffffff', '#1d1129', '#ece6ff'], r5: ['#fff1d0', '#1d1129', '#ffc6d9'], w0: ['#f3dfba', '#ece6ff', '#f4b53a'], w1: ['#fff1e0', '#f4b53a', '#ffd1ea'], w2: ['#e9f5cf', '#ffc6d9', '#f4b53a'], w3: ['#5b0f1f', '#1d1129', '#0f4a3c', '#262a86'], w4: ['#262a86', '#0b1626', '#5b2a86'], w5: ['#ead9b8', '#d7e58a', '#ffd1ea'], i0: ['#f0dfb4', '#ece6ff', '#f4b53a'], i1: ['#fff1e0', '#ffe06b', '#ffd1ea'], i2: ['#eaf6ee', '#ffc6d9', '#f3dfba'], i3: ['#3b1f0a', '#1d1129', '#0f4a3c'], i4: ['#eef3ff', '#f3dfba', '#ffd1ea'], i5: ['#4a1747', '#1d1129', '#262a86'] };
 const INKS = [['#1d1129', '#ece6ff'], ['#ece6ff', '#262a86'], ['#b8163a', '#fff1e6'], ['#fff1e6', '#b8163a'], ['#1d1129', '#f4b53a'], ['#f4b53a', '#5b0f1f'], ['#0f4a3c', '#9ff0d0'], ['#e9ffe9', '#0f4a3c'], ['#5b2a86', '#ffe06b'], ['#1d1129', '#ff8cc3'], ['#ff8cc3', '#1d1129']];
 const PHRASES = [
   ['R', 'the raccoon has unionized the bins', ['ss03']], ['R', 'undead but make it cosy', ['ss05', 'ss04']], ['W', 'Hwæt! Who ate my soup', ['ss08']], ['R', 'possession is nine tenths of the dumpster', ['ss01']], ['W', 'ben zi bena, bluot zi bluoda', ['ss01']], ['R', 'every sock has a soul', ['ss03']],
   ['W', 'Kiss me, I am mostly moss', ['ss04', 'ss05']], ['R', 'we buried him twice and he still came to dinner', ['ss05']], ['W', 'Þe wodewose woneþ in þe wode', ['ss01', 'ss08']], ['R', 'love is two tails in one bin <3', ['dlig', 'ss01']], ['R', 'the teddy bear saw everything 🧸', ['ss03']], ['W', 'Here lieth the last slice of pizza', ['ss04', 'ss03']],
   ['R', 'uwu owo xwx :3', ['dlig']], ['W', 'Beware of the bog', ['ss06', 'ss08']], ['R', 'hold my paw, the bin lorry is coming', ['ss02', 'ss04']], ['W', 'And with the king and his men went the bear', ['ss03', 'ss01']], ['R', 'dead is just a phase', ['ss05']], ['W', 'Fee fi fo fungus 🍄', ['ss06']], ['R', '3 1/2 pies, 0 regrets', ['frac', 'zero', 'ss04']],
-  ['W', 'The moon owes me five dollars 🌙', ['ss05']], ['R', 'Husband, wife, and the ghost in the kettle', ['ss06', 'ss05']], ['W', 'ᚠᛁᛋᚳ ᚠᛚᚩᛞᚢ ᚪᚻᚩᚠ', ['ss08']], ['R', 'Ich liebe Müll', ['ss03', 'ss04']], ['R', 'енот стирает луну', ['ss03']], ['W', '山中有鬼，鬼愛垃圾', ['ss08']], ['R', '쓰레기는 보물이다', ['ss04', 'ss03']], ['W', 'राकून को चाँद चाहिए', ['ss08']]
+  ['W', 'The moon owes me five dollars 🌙', ['ss05']], ['R', 'Husband, wife, and the ghost in the kettle', ['ss06', 'ss05']], ['W', 'ᚠᛁᛋᚳ ᚠᛚᚩᛞᚢ ᚪᚻᚩᚠ', ['ss08']], ['R', 'Ich liebe Müll', ['ss03', 'ss04']], ['R', 'енот стирает луну', ['ss03']], ['W', '山中有鬼，鬼愛垃圾', ['ss08']], ['R', '쓰레기는 보물이다', ['ss04', 'ss03']], ['W', 'राकून को चाँद चाहिए', ['ss08']],
+  ['I', 'Hwæt! We Gardena in geardagum', ['ss01']], ['I', 'the cat walked across my gospel', ['ss08']], ['I', 'nu scylun hergan hefaenricaes uard', ['ss01', 'ss04']], ['I', 'My goose wants its feathers back', ['ss04']], ['I', 'the ink froze again and so did I', ['ss05']], ['I', 'მთვარე და ნაგავი', ['ss08']]
 ];
 
 /* ---------- letters that can be poked one at a time ---------- */
@@ -75,9 +81,9 @@ for (const h of $$('[data-pal]')) h.style.fontPalette = '--' + h.dataset.pal;
 const mixed = $('#palettes').appendChild(document.createTextNode(''));
 let flat = false;      /* true in Safari and on iPhones, which cannot draw gradients inside letters */
 const blend = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-function mixRule(cols) {      /* the flat Wodewose has a see-through halo and two more shades between the top and the foot of the ink */
+function mixRule(cols) {      /* flat Wodewose and Wuduwasa have a see-through halo and two more shades between the top and the foot of the ink */
   const w = flat ? [cols.w[0] + '8c', ...cols.w.slice(1), blend(cols.w[1], cols.w[2], 1 / 3), blend(cols.w[1], cols.w[2], 2 / 3)] : cols.w, list = a => a.map((c, i) => i + ' ' + c).join(',');
-  mixed.data = '@font-palette-values --rx{font-family:"Ringmend Color";base-palette:0;override-colors:' + list(cols.r) + '}\n@font-palette-values --wx{font-family:"Wodewose Color";base-palette:0;override-colors:' + list(w) + '}';
+  mixed.data = '@font-palette-values --rx{font-family:"Ringmend Color";base-palette:0;override-colors:' + list(cols.r) + '}\n@font-palette-values --wx{font-family:"Wodewose Color";base-palette:0;override-colors:' + list(w) + '}\n@font-palette-values --ix{font-family:"Wuduwasa Color";base-palette:0;override-colors:' + list(w) + '}';
 }
 const hex = (h, s, l) => { l /= 100; const a = s / 100 * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
 function newMix() {
@@ -99,8 +105,8 @@ function newMix() {
   function measure() { const r = pit.getBoundingClientRect(); W = r.width; H = r.height; R = clamp(W / 34, 23, 46); }
   function add(g, x, y, vx = 0) {
     if (B.length > 92) { const o = B.shift(); o.e.remove(); }
-    const f = pick(['R', 'R', 'W']), letter = g.length < 2 && /[\p{L}\p{N}\p{P}]/u.test(g), r = R * (.8 + Math.random() * .5), pal = f === 'R' ? pick([1, 1, 2, 4, 5, 5]) : pick([3, 3, 4]);
-    const e = el('button', { type: 'button', tabIndex: -1, class: 'bit alive ' + (f === 'R' ? 'rc' : 'wc'), style: `width:${2 * r}px;height:${2 * r}px;font-size:${2 * r * (letter ? 1.45 : 1.08)}px;font-palette:--${FONT[f].pre}${pal}` }, el('span', { class: 'c' }, g)); e.dataset.alive = f;
+    const f = pick(['R', 'R', 'W', 'I']), letter = g.length < 2 && /[\p{L}\p{N}\p{P}]/u.test(g), r = R * (.8 + Math.random() * .5), pal = f === 'R' ? pick([1, 1, 2, 4, 5, 5]) : f === 'W' ? pick([3, 3, 4]) : pick([3, 5]);
+    const e = el('button', { type: 'button', tabIndex: -1, class: 'bit alive ' + CLS[f], style: `width:${2 * r}px;height:${2 * r}px;font-size:${2 * r * (letter ? 1.45 : 1.08)}px;font-palette:--${FONT[f].pre}${pal}` }, el('span', { class: 'c' }, g)); e.dataset.alive = f;
     const b = { e, r, x, y, px: x - vx, py: y, a: Math.random() * 60 - 30, w: 0 }; B.push(b); pit.append(e); e._b = b; return b;
   }
   function step() {
@@ -172,7 +178,7 @@ function draw() {
 }
 function controls() {      /* rebuilt when the typeface changes, because each has habits of its own */
   const F = FONT[S.f];
-  $('#fontpick').replaceChildren(...['R', 'W'].map(f => radio('font', f, S.f === f, [FONT[f].name], () => setFont(f), `font-family:"${FONT[f].name}";font-variation-settings:"MEND" 0,"BLED" 0`)));
+  $('#fontpick').replaceChildren(...ALLF.map(f => radio('font', f, S.f === f, [FONT[f].name], () => setFont(f), `font-family:"${FONT[f].name}";font-variation-settings:"MEND" 0,"BLED" 0`)));
   $('#palpick').replaceChildren(radio('pal', '-1', S.c === -1, [swatch('var(--milk)'), 'Plain ink'], () => { plain(); draw(); }), ...F.pals.map((p, i) => radio('pal', i, S.c === i, [swatch(`conic-gradient(${p[1]} 0 33%,${p[2]} 0 66%,${p[3]} 0)`), p[0]], () => { S.c = i; stopBreathing(); if (!GROUNDS[F.pre + i].includes(S.g)) S.g = GROUNDS[F.pre + i][0]; draw(); })), radio('pal', 'x', S.c === 'x', [swatch('conic-gradient(red,yellow,lime,aqua,blue,magenta,red)'), 'Mix me a new one'], mix, '', mix));
   $('#feats').replaceChildren(...F.feats.map(([t, n]) => check(n, S.o.includes(t), on => { S.o = on ? [...S.o, t] : S.o.filter(x => x !== t); draw(); })));
 }
@@ -193,7 +199,7 @@ $('#inkcol').addEventListener('input', e => { S.i = e.target.value; if (S.c !== 
 $('#ground').addEventListener('input', e => { S.g = e.target.value; draw(); });
 $('#throw').onclick = () => { let p; do p = pick(POCKET ? PHRASES.filter(q => !/[一-鿿가-힯ऀ-ॿ]/.test(q[1])) : PHRASES); while (p[1] === S.t); S.t = p[1]; S.f = p[0]; S.o = [...p[2]]; if (S.c >= 0) S.g = pick(GROUNDS[FONT[S.f].pre + S.c]); S.s = roomy(); controls(); draw(); };
 $('#shuffle').onclick = () => {
-  S.f = pick(['R', 'W']); const F = FONT[S.f]; S.o = F.feats.filter(() => Math.random() < .28).map(f => f[0]).filter((f, i, a) => !(f === 'ss05' && S.f === 'R' && a.includes('ss03')) && !(f === 'ss07'));
+  S.f = pick(ALLF); const F = FONT[S.f]; S.o = F.feats.filter(() => Math.random() < .28).map(f => f[0]).filter((f, i, a) => !(f === 'ss05' && S.f === 'R' && a.includes('ss03')) && !(f === 'ss07'));
   if (Math.random() < .3) { S.c = -1; [S.i, S.g] = pick(INKS); S.a = Math.random() * 101 | 0; } else { S.c = Math.random() * 6 | 0; S.g = pick(GROUNDS[F.pre + S.c]); S.a = 0; stopBreathing(); }
   S.k = pick([0, 0, 0, -3, 4, 10]); S.l = pick([92, 100, 108, 108, 124]); S.s = clamp(Math.round(roomy() * (.6 + Math.random() * .7)), 24, 420); controls(); draw();
 };
@@ -210,7 +216,7 @@ async function clip(t, done) { try { await navigator.clipboard.writeText(t); say
 $('#css').onclick = () => {
   const F = FONT[S.f], o = css(), file = F.name + (S.c === -1 ? '-Variable.ttf' : flat ? '-ColorFlat.ttf' : '-Color.ttf');
   let t = `@font-face{font-family:"${F.name}${S.c === -1 ? '' : ' Color'}";src:url("${file}")}\n` + (S.c === -1 ? '' : flat ? `/* ${F.name}-Color.ttf has gradients, for Chrome and Firefox */\n` : `/* Safari and iPhones need ${F.name}-ColorFlat.ttf instead */\n`);
-  if (S.c === 'x') t += `@font-palette-values ${F.dash}x{font-family:"${F.name} Color";override-colors:${S.m[F.pre].map((c, i) => i + ' ' + c).join(',')}}\n`; else if (S.c >= 0) t += `@font-palette-values ${F.dash}${S.c}{font-family:"${F.name} Color";base-palette:${S.c}} /* ${F.pals[S.c][0]} */\n`;
+  if (S.c === 'x') t += `@font-palette-values ${F.dash}x{font-family:"${F.name} Color";override-colors:${S.m[F.pre === 'r' ? 'r' : 'w'].map((c, i) => i + ' ' + c).join(',')}}\n`; else if (S.c >= 0) t += `@font-palette-values ${F.dash}${S.c}{font-family:"${F.name} Color";base-palette:${S.c}} /* ${F.pals[S.c][0]} */\n`;
   t += '.mess{\n' + Object.entries(o).map(([k, v]) => `  ${k}:${v};`).join('\n') + `\n  background:${S.g};\n}`; clip(t, 'CSS copied. It names the font file it needs.');
 };
 const pack = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unpack = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
@@ -301,7 +307,7 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
       const a = p[Math.max(0, n - 6)], b = p[n - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; c.fillStyle = C[2]; for (let k = 0; k < s.speck; k++) { const d = h * (1.1 + 2.6 * noise(s.seed, 80 + k)), r = (noise(s.seed, 90 + k) - .5) * 1.6, dx = (b[0] - a[0]) / l, dy = (b[1] - a[1]) / l; c.beginPath(); c.ellipse(b[0] + (dx * Math.cos(r) - dy * Math.sin(r)) * d, b[1] + (dy * Math.cos(r) + dx * Math.sin(r)) * d, h * .05 + h * .16 * noise(s.seed, 100 + k), h * .05 + h * .1 * noise(s.seed, 110 + k), Math.atan2(dy, dx), 0, 7); c.fill(); } }
   }
   function eyes(c, s) { const p = even(s.p, s.fat * 2.5); p.forEach(([x, y], i) => { const r = s.fat * .42, C = RAMP[s.pal], tilt = (noise(s.seed, i) - .5) * .7, look = noise(s.seed, i + 40) * 6.28; c.save(); c.translate(x, y); c.rotate(tilt); for (const k of [-1, 1]) { c.fillStyle = '#fff'; c.strokeStyle = C[1]; c.lineWidth = r * .22; c.beginPath(); c.arc(k * r * 1.05, 0, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#120d17'; c.beginPath(); c.arc(k * r * 1.05 + Math.cos(look) * r * .36, Math.sin(look) * r * .36, r * .48, 0, 7); c.fill(); } c.restore(); }); }
-  function stamp(c, s) { const p = even(s.p, s.fat * 2.4); p.forEach(([x, y], i) => { const C = RAMP[s.pal]; c.save(); c.translate(x, y); c.rotate((noise(s.seed, i) - .5) * .9); c.font = `${s.fat * 2.4}px "${s.seed * 7 % 2 < 1 ? 'Ringmend' : 'Wodewose'}"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = C[1 + (noise(s.seed, i + 9) * (C.length - 1) | 0)]; c.fillText(STAMPS[(noise(s.seed, i + 20) * STAMPS.length) | 0], 0, 0); c.restore(); }); }
+  function stamp(c, s) { const p = even(s.p, s.fat * 2.4); p.forEach(([x, y], i) => { const C = RAMP[s.pal]; c.save(); c.translate(x, y); c.rotate((noise(s.seed, i) - .5) * .9); c.font = `${s.fat * 2.4}px "${FONT[ALLF[s.seed * 7 % 3 | 0]].name}"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = C[1 + (noise(s.seed, i + 9) * (C.length - 1) | 0)]; c.fillText(STAMPS[(noise(s.seed, i + 20) * STAMPS.length) | 0], 0, 0); c.restore(); }); }
   const INK = { tail, nib, eyes, stamp };
   function lay(c, s) { if (s.b === 'nib') { q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, wet.width, wet.height); q.setTransform(dpr, 0, 0, dpr, 0, 0); nib(q, s); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(wet, 0, 0); c.restore(); } else INK[s.b](c, s); }
   function base() { u.setTransform(1, 0, 0, 1, 0, 0); u.fillStyle = PAPER; u.fillRect(0, 0, under.width, under.height); u.setTransform(dpr, 0, 0, dpr, 0, 0); for (const s of strokes) lay(u, s); }
@@ -326,14 +332,14 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
 {
   const lim = t => !POCKET || [...t].every(c => c <= ' ' || inRanges(c.codePointAt(0), POCKET.ranges)), rtl = /[\u0590-\u08ff\ufb1d-\ufefc]|[\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
   const COL = ['#ffe06b', '#ff8cc3', '#9ff0d0', '#ffffff', '#c9b8ff', '#ffb36b']; let set = 'rac', fnt = 'R';
-  const sets = { rac: ['Raccoon, forty times', D.raccoon], old: ['Old texts', D.old], aut: ['What languages call themselves', D.autonyms] };
-  const face = () => fnt === 'R' ? 'font-family:"Ringmend";font-variation-settings:"MEND" 0' : 'font-family:"Wodewose";font-variation-settings:"BLED" 0';
+  const sets = { rac: ['Raccoon, forty times', D.raccoon], old: ['Old texts', D.old], aut: ['What languages call themselves', D.autonyms], inv: ['Invented scripts', D.invented] };
+  const face = () => `font-family:"${FONT[fnt].name}";font-variation-settings:${STILL}`;
   function fill() {
     const box = $('#tongue');
-    if (set === 'old') box.replaceChildren(el('ul', { class: 'lines' }, ...D.old.filter(x => lim(x[2])).map(([n, l, t, note], i) => el('li', {}, el('button', { type: 'button', lang: l, dir: rtl.test(t) ? 'rtl' : 'ltr', style: `--c:${COL[i % 6]};${face()}`, onclick: () => toBench(t, fnt) }, t), el('span', {}, n + '. ' + note + '.')))));
+    if (set === 'old' || set === 'inv') box.replaceChildren(el('ul', { class: 'lines' }, ...sets[set][1].filter(x => lim(x[2])).map(([n, l, t, note], i) => el('li', {}, el('button', { type: 'button', lang: l, dir: rtl.test(t) ? 'rtl' : 'ltr', style: `--c:${COL[i % 6]};${face()}`, onclick: () => toBench(t, fnt) }, t), el('span', {}, n + '. ' + note + '.')))));
     else box.replaceChildren(el('div', { class: 'pile' }, ...sets[set][1].filter(x => lim(x[2])).map(([n, l, t], i) => { const k = [...t].length, s = clamp(5.4 - k * .22, 2, 4.8) * (.8 + .5 * ((i * 7919) % 13) / 13); return el('button', { type: 'button', lang: l || 'und', dir: rtl.test(t) ? 'rtl' : 'ltr', title: n, style: `--c:${COL[i * 5 % 6]};font-size:clamp(1.7rem,${(s * 2.1).toFixed(1)}vw,${s.toFixed(1)}rem);${face()};transform:rotate(${((i * 37) % 11 - 5) * .7}deg);${l === 'mn' ? 'writing-mode:vertical-lr' : ''}`, onclick: () => toBench(t, fnt) }, t, el('small', { lang: 'en', dir: 'ltr' }, n)); })));
   }
-  $('#tonguepick').append(...Object.entries(sets).map(([k, v]) => radio('tongue', k, k === set, [v[0]], () => { set = k; fill(); })), ...['R', 'W'].map(f => radio('tonguefont', f, f === fnt, ['in ' + FONT[f].name], () => { fnt = f; fill(); })));
+  $('#tonguepick').append(...Object.entries(sets).map(([k, v]) => radio('tongue', k, k === set, [v[0]], () => { set = k; fill(); })), ...ALLF.map(f => radio('tonguefont', f, f === fnt, ['in ' + FONT[f].name], () => { fnt = f; fill(); })));
   const t = $('#tongue'); t.style.minHeight = '20rem'; t.addEventListener('near', () => { t.style.minHeight = ''; fill(); }, { once: true }); near.observe(t);
 }
 
@@ -341,17 +347,17 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
 {
   const grid = $('#grid'), inn = $('#in'), found = $('#found'), sel = $('#blk'), qi = $('#q'); let names = null, src = null, view = [], cur = 0, cell = 64, cols = 8, gf = 'R', here = '';
   const okc = c => !POCKET || inRanges(c, POCKET.ranges), ALL = (() => { let n = 0; for (const [, r] of D.blocks) for (const [a, b] of r) n += b - a + 1; const o = new Uint32Array(n); let i = 0; for (const [, r] of D.blocks) for (const [a, b] of r) for (let c = a; c <= b; c++) o[i++] = c; return POCKET ? o.filter(okc) : o; })();
-  const blockOf = c => { for (const [n, r] of D.blocks) if (c >= r[0][0] && c <= r[r.length - 1][1]) return n; return ''; }, U = c => 'U+' + c.toString(16).toUpperCase().padStart(4, '0'), mark = c => inRanges(c, D.marks), shown = c => (mark(c) ? '◌' : '') + String.fromCodePoint(c);
+  const blockOf = c => { for (const [n, r] of D.blocks) if (c >= r[0][0] && c <= r[r.length - 1][1] && (!priv(c) || inRanges(c, r))) return n; return ''; }, U = c => 'U+' + c.toString(16).toUpperCase().padStart(4, '0'), priv = c => c >= 0xe000 && c <= 0xf8ff || c >= 0xf0000, mark = c => inRanges(c, D.marks), shown = c => (mark(c) ? '◌' : '') + String.fromCodePoint(c);
   const JL = 'G,GG,N,D,DD,R,M,B,BB,S,SS,,J,JJ,C,K,T,P,H'.split(','), JV = 'A,AE,YA,YAE,EO,E,YEO,YE,O,WA,WAE,OE,YO,U,WEO,WE,WI,YU,EU,YI,I'.split(','), JT = ',G,GG,GS,N,NJ,NH,D,L,LG,LM,LB,LS,LT,LP,LH,M,B,BS,S,SS,NG,J,C,K,T,P,H'.split(',');
   const madeUp = [[0x3400, 0x4dbf, 'CJK unified ideograph'], [0x4e00, 0x9fff, 'CJK unified ideograph'], [0xf900, 0xfaff, 'CJK compatibility ideograph'], [0x13000, 0x143ff, 'Egyptian hieroglyph'], [0x17000, 0x18aff, 'Tangut character'], [0x18b00, 0x18cff, 'Khitan small script character'], [0x18d00, 0x18dff, 'Tangut character'], [0x18e00, 0x1919f, 'Jurchen character'], [0x1b170, 0x1b2ff, 'Nüshu character'], [0x2f800, 0x2fa1f, 'CJK compatibility ideograph'], [0x3d000, 0x3fc3f, 'Seal character'], [0x20000, 0x3cfff, 'CJK unified ideograph']];
-  const nameOf = c => { const n = names?.get(c); if (n) return n[0] + n.slice(1).toLowerCase(); if (c >= 0xac00 && c < 0xd7a4) { const i = c - 0xac00; return 'Hangul syllable ' + (JL[i / 588 | 0] + JV[(i % 588) / 28 | 0] + JT[i % 28]).toLowerCase(); } const m = madeUp.find(([a, b]) => c >= a && c <= b); return m ? m[2] + ' ' + c.toString(16).toUpperCase() : blockOf(c) + ' ' + c.toString(16).toUpperCase(); };
+  const nameOf = c => { const n = names?.get(c); if (n) return priv(c) ? n : n[0] + n.slice(1).toLowerCase(); if (c >= 0xac00 && c < 0xd7a4) { const i = c - 0xac00; return 'Hangul syllable ' + (JL[i / 588 | 0] + JV[(i % 588) / 28 | 0] + JT[i % 28]).toLowerCase(); } const m = madeUp.find(([a, b]) => c >= a && c <= b); return m ? m[2] + ' ' + c.toString(16).toUpperCase() : blockOf(c) + ' ' + c.toString(16).toUpperCase(); };
   async function wake() {      /* 40,000 names, folded small */
     if (names) return; try { const b = Uint8Array.from(atob(window.MIDDEN_Z), c => c.charCodeAt(0)), j = JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); names = new Map(); let c = 0; for (const l of j.names.split('\n')) if (l[0] === '@') c = parseInt(l.slice(1), 16); else names.set(c++, l); src = j.src; } catch { names = new Map(); src = []; }
   }
   const srcOf = c => { let a = 0, b = src.length - 1; while (a <= b) { const m = (a + b) >> 1; if (c < src[m][0]) b = m - 1; else if (c > src[m][1]) a = m + 1; else return D.sources[src[m][2]]; } return ''; };
-  const HOW = { 'drawn by hand for this font': 'Drawn by hand for these fonts.', 'built from hand-drawn letters': 'Built from letters drawn by hand for these fonts.', 'drawn by rule': 'Drawn by rule, so that its neighbors join it.', 'original Hangul design': 'Put together from an original set of Hangul parts.', 'assembled from seal parts': 'Pieced together from the parts of other seals.', 'composed or drawn for this font': 'Composed or drawn for these fonts.', 'Unifont pixels': 'Pen path drawn through the pixels of GNU Unifont, so it is plainer than its neighbors.', 'blank by definition': 'Blank by definition.' };
+  const HOW = { 'drawn by hand for this font': 'Drawn by hand for these fonts.', 'built from hand-drawn letters': 'Built from letters drawn by hand for these fonts.', 'drawn by rule': 'Drawn by rule, so that its neighbors join it.', 'original Hangul design': 'Put together from an original set of Hangul parts.', 'assembled from seal parts': 'Pieced together from the parts of other seals.', 'composed or drawn for this font': 'Composed or drawn for these fonts.', 'Unifont pixels': 'Pen path drawn through the pixels of GNU Unifont, so it is plainer than its neighbors.', 'blank by definition': 'Blank by definition.', 'private use': 'Not in Unicode. It sits where other fonts with this set keep it, and PROVENANCE.md names the drawing it follows.' };
   function look(c) {
-    cur = c; const t = shown(c); for (const i of ['#lw', '#lr']) { const e = $(i); e.textContent = t; e.style.fontSize = ''; const k = Math.min(1, e.clientWidth * .92 / Math.max(1, e.scrollWidth)); if (k < 1) e.style.fontSize = 6.2 * k + 'rem'; }
+    cur = c; const t = shown(c); for (const i of ['#lw', '#li', '#lr']) { const e = $(i); e.textContent = t; e.style.fontSize = ''; const k = Math.min(1, e.clientWidth * .92 / Math.max(1, e.scrollWidth)); if (k < 1) e.style.fontSize = 5 * k + 'rem'; }
     $('#lname').textContent = nameOf(c); $('#lmeta').textContent = U(c) + ', ' + blockOf(c); const s = src ? srcOf(c) : ''; $('#lsrc').textContent = s ? HOW[s] || 'Pen path taken from ' + s + '.' : ''; for (const b of $$('.cell', inn)) b.setAttribute('aria-current', +b.dataset.c === c);
   }
   function paint() {
@@ -367,9 +373,9 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
   async function search() {
     await wake(); const t = qi.value.trim(); sel.value = ''; if (!t) { lay(ALL, 'All ' + commas(ALL.length) + ' of them.'); return; }
     const m = t.match(/^(?:u\+|0x|\\u\{?)([0-9a-f]{2,6})\}?(?:\s*(?:-|to|\.\.)\s*(?:u\+)?([0-9a-f]{2,6}))?$/i) || (/[0-9]/.test(t) && t.match(/^([0-9a-f]{4,6})$/i));
-    if (m) { const a = parseInt(m[1], 16), b = m[2] ? parseInt(m[2], 16) : a; if (a === b) { lay(ALL, ''); if (view.includes(a)) { jump(a); found.textContent = U(a) + ' is ' + nameOf(a) + '.'; } else found.textContent = POCKET ? U(a) + ' is not in this pocket copy.' : U(a) + ' is not a graphic character in Unicode 18.'; return; } const r = ALL.filter(c => c >= a && c <= b); lay(r, commas(r.length) + ' between ' + U(a) + ' and ' + U(b) + '.'); if (r.length) look(r[0]); return; }
+    if (m) { const a = parseInt(m[1], 16), b = m[2] ? parseInt(m[2], 16) : a; if (a === b) { lay(ALL, ''); if (view.includes(a)) { jump(a); found.textContent = U(a) + ' is ' + nameOf(a) + '.'; } else found.textContent = POCKET ? U(a) + ' is not in this pocket copy.' : U(a) + ' is empty in Unicode 18, and in these fonts too.'; return; } const r = ALL.filter(c => c >= a && c <= b); lay(r, commas(r.length) + ' between ' + U(a) + ' and ' + U(b) + '.'); if (r.length) look(r[0]); return; }
     const cs = [...new Set([...t].map(c => c.codePointAt(0)).filter(c => c > 32))]; if ([...t].length === 1 || (/[^\x00-\x7f]/.test(t) && !/[a-z]/i.test(t))) { const r = cs.filter(c => okc(c) && blockOf(c)); if (r.length) { lay(r, r.length === 1 ? 'That is ' + nameOf(r[0]) + '.' : 'The ' + r.length + ' different characters you pasted.'); look(r[0]); return; } }
-    const w = t.toUpperCase().split(/\s+/), r = []; for (const [c, n] of names) if (okc(c) && w.every(x => n.includes(x))) r.push(c); const score = c => { const n = names.get(c); return n === t.toUpperCase() ? 0 : w.every(x => new RegExp('\\b' + x.replace(/[^\w]/g, '.') + '\\b').test(n)) ? 1 : 2; }; r.sort((a, b) => score(a) - score(b) || a - b);
+    const w = t.toUpperCase().split(/\s+/), r = []; for (const [c, n0] of names) { const n = n0.toUpperCase(); if (okc(c) && w.every(x => n.includes(x))) r.push(c); } const score = c => { const n = names.get(c).toUpperCase(); return n === t.toUpperCase() ? 0 : w.every(x => new RegExp('\\b' + x.replace(/[^\w]/g, '.') + '\\b').test(n)) ? 1 : 2; }; r.sort((a, b) => score(a) - score(b) || a - b);
     lay(r, r.length ? commas(r.length) + (r.length === 1 ? ' character has “' : ' characters have “') + t.toLowerCase() + '” in the name.' : 'Nothing in the heap is called “' + t + '”. Han, Hangul and seals have no words in their names, so paste one instead.'); if (r.length) look(r[0]);
   }
   sel.append(el('option', { value: '' }, 'Every block, one after another'), ...D.blocks.map(([n, r], i) => { let k = 0; for (const [a, b] of r) { if (POCKET) { for (let c = a; c <= b; c++) k += okc(c); } else k += b - a + 1; } return k ? el('option', { value: i }, `${n} (${commas(k)})`) : null; }).filter(Boolean));
@@ -378,18 +384,19 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
   grid.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); inn.addEventListener('click', e => { const b = e.target.closest('.cell'); if (b) look(+b.dataset.c); });
   grid.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols, PageDown: cols * 6, PageUp: -cols * 6 }[e.key]; if (d) { e.preventDefault(); const i = clamp(view.indexOf(cur) + d, 0, view.length - 1), y = (i / cols | 0) * cell; if (y < grid.scrollTop) grid.scrollTop = y; else if (y + cell > grid.scrollTop + grid.clientHeight) grid.scrollTop = y + cell - grid.clientHeight; paint(); look(view[i]); } else if (e.key === 'Enter' && cur) toBench(shown(cur), null, true); });
   $('#tobench').onclick = () => toBench(shown(cur), null, true); $('#copychar').onclick = async () => { try { await navigator.clipboard.writeText(String.fromCodePoint(cur)); found.textContent = 'Copied ' + U(cur) + '.'; } catch { found.textContent = 'This browser would not copy.'; } };
-  $('#gridfont').append(...['R', 'W'].map(f => radio('gridfont', f, f === gf, ['Show the heap in ' + FONT[f].name], () => { gf = f; facet(); }))); facet();
+  $('#gridfont').append(...ALLF.map(f => radio('gridfont', f, f === gf, ['Show the heap in ' + FONT[f].name], () => { gf = f; facet(); }))); facet();
   grid.addEventListener('near', async () => { qi.placeholder = 'raccoon, U+1F99D, 狸, thorn'; await wake(); lay(ALL, 'All ' + commas(ALL.length) + ' of them. Scroll, or search.'); look(ALL.includes(0x1f99d) ? 0x1f99d : ALL[0]); let w = grid.clientWidth; addEventListener('resize', () => { if (grid.clientWidth !== w) { w = grid.clientWidth; const c = cur; lay(view); jump(c); } }); }, { once: true }); near.observe(grid);
-  if (POCKET) { $('#heap .lead').textContent = `This pocket copy carries ${commas(ALL.length)} characters, enough to play with. The full page beside it has all 172,636. Search by name or code point, or paste a character.`; }
+  if (POCKET) { $('#heap .lead').textContent = `This pocket copy carries ${commas(ALL.length)} characters, enough to play with. The full page beside it has every one. Search by name or code point, or paste a character.`; }
 }
 
 /* ---------- habits ---------- */
 {
   const DEMO = {
     W: [['ss01', 'Scribal letters', 'the wisest of vs all', 'Long s and round r go where a scribe would put them, and u and v trade places.'], ['ss02', 'Thorn, yogh and ash', 'that knight thought of the night', 'Swaps th for þ, and gh for ȝ.'], ['ss03', 'Scribal abbreviations', 'and with per and pro and quod', 'Common words shrink to the signs that saved a scribe’s vellum.'], ['ss04', 'Lombardic capitals', 'ABCDEGHMRT', 'Fat round painted capitals, for the start of a chapter.'], ['ss05', 'Word-end flourishes', 'then the king went under the hill', 'The last letter of a word trails off.'], ['ss06', 'Bramble', 'mind the thorns', 'Prickles along every stem.'], ['ss07', 'Plain modern shapes', 'NIGHT AND THE WOLVES howl', 'Eight letters give up their medieval shape, for readers in a hurry.'], ['ss09', 'Other old shapes', 'greasy lynx & lazy frogs', 'Eight more take a different one.'], ['ss08', 'Eyes in the wood', 'something is in here with us', 'Every glyph in the font can look back at you, in any script: ᚹ 夜 ཀ ش'], ['BLED', 'The Bleed axis', 'blood and ink', 'A slider in the variable font. The dry pen fills up until the letters drown.']],
+    I: [['ss01', 'Old English shapes', 'the wise girl got fed first', 'Nine modern letters and the ampersand turn into the ones an English scribe knew. Those have code points of their own as well.'], ['ss04', 'Dotted initials', 'ABCDEGHMRT', 'Rows of red dots around the capitals, as in the great gospel books.'], ['ss02', 'Thorn, yogh and ash', 'that knight thought of the night', 'Swaps th for þ, and gh for ȝ.'], ['ss03', 'Scribal abbreviations', 'and with per and pro and quod', 'Fewer strokes, less calfskin.'], ['ss05', 'Word-end flourishes', 'then the king went under the hill', 'The last letter of a word trails off.'], ['ss06', 'Scribal letters', 'the wisest of vs all', 'Long s and round r, with u and v changing places.'], ['ss07', 'Straight capitals', 'A MAN AND A NEWT', 'Four capitals stand up straight.'], ['ss09', 'Other old shapes', 'every happy yak & Hat Tree', 'Six letters and the ampersand take another form.'], ['ss08', 'Eyes in the wood', 'something is in here with us', 'On every glyph in the font, whatever the script: ᚹ 夜 ქ ش'], ['BLED', 'The Bleed axis', 'too much ink', 'A slider in the variable font, from a careful pen to a wet one.']],
     R: [['ss03', 'Eyes', 'we live here now', 'On every glyph in the font, whatever the script: 熊 ᚦ क ش'], ['ss04', 'Ears', 'listen to the bins', 'Also on every glyph. With the eyes you get a face.'], ['ss05', 'Undead eyes', 'still got it', 'For letters that came back.'], ['ss01', 'Long tails', 'my mum taught many a raccoon', 'Letters that end in a stroke let it hang out.'], ['ss02', 'Muddy paws', 'i jiggled in it: a bin...', 'Every dot turns into a paw print.'], ['ss06', 'Sitting capitals', 'Big Fat Raccoon Party', 'Capitals sit on their own tails.'], ['dlig', 'Faces and kisses', 'uwu owo xwx :3 <3', 'Type the face and it turns into one.'], ['MEND', 'The Mend axis', 'the rings close up', 'A slider in the variable font. Your eye closes the gaps between the rings, or the axis does it for you.']]
   };
-  for (const f of ['W', 'R']) $('#demo' + f).append(...DEMO[f].map(([t, n, text, note]) => {
+  for (const f of ['W', 'I', 'R']) $('#demo' + f).append(...DEMO[f].map(([t, n, text, note]) => {
     const ax = t.length === 4 && t === FONT[f].axis, show = el('div', { class: 'show', style: `font-family:"${FONT[f].name}";font-variation-settings:"${FONT[f].axis}" ${ax ? 100 : 0}${ax ? '' : `;font-feature-settings:"${t}"`}` }, text);
     const ctl = ax ? el('label', { class: 'slide', style: 'grid-template-columns:auto 1fr' }, el('span', {}, n), el('input', { type: 'range', min: 0, max: 100, value: 100, oninput: e => show.style.fontVariationSettings = `"${t}" ${e.target.value}` })) : check(n, true, on => show.style.fontFeatureSettings = on ? `"${t}"` : 'normal');
     const [say1, rare] = note.split(/(?<=script: )/);      /* rare letters wait until they come near the screen, and so do their fonts */

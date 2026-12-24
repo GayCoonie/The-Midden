@@ -17,7 +17,7 @@ def raw(p):
     return {c:(get(gid[n]).rstrip(b'\0'),hm[n][0]) for c,n in f.getBestCmap().items() if c in GSET}
 if __name__=='__main__':
     old=sys.argv[1]; new=sys.argv[2] if len(sys.argv)>2 else '/home/claude/w/fonts'; from where import table; W,_=table(); R={}
-    for fam in ('Wodewose','Ringmend'):
+    for fam in ('Wodewose','Wuduwasa','Ringmend'):
         L=[]; n=0
         for v in VN:
             a,b=raw(f'{old}/{fam}{v}-Regular.ttf'),raw(f'{new}/{fam}{v}-Regular.ttf'); n+=len(b); L+=[c for c in b if a.get(c)!=b[c]]

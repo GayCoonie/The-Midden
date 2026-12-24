@@ -7,7 +7,8 @@ button,input,select,textarea{font:inherit;font-variation-settings:inherit;color:
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.12em}
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 .w{font-family:"Wodewose";font-variation-settings:"BLED" var(--bleed)}
-.wc{font-family:"Wodewose Color","Wodewose"}.rc{font-family:"Ringmend Color","Ringmend"}
+.i{font-family:"Wuduwasa";font-variation-settings:"BLED" var(--bleed)}
+.wc{font-family:"Wodewose Color","Wodewose"}.ic{font-family:"Wuduwasa Color","Wuduwasa"}.rc{font-family:"Ringmend Color","Ringmend"}
 .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* layers of the heap: each one is torn along the top and overlaps the one above */
@@ -109,9 +110,9 @@ canvas{display:block;width:100%;height:min(66vh,34rem);touch-action:none;cursor:
 .find input,.find select{border:4px solid var(--ink);background:#fff;border-radius:18px 12px 20px 13px;padding:.42em .7em .5em;min-width:0}
 .find input{flex:1 1 16rem}.find select{flex:0 1 22rem;max-width:100%}
 .look{background:var(--ink);color:var(--milk);border-radius:26px 18px 30px 20px;padding:1.1rem 1.2rem 1.3rem;overflow:hidden}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.pair div{background:var(--milk);color:var(--ink);border-radius:16px 22px 18px 24px;height:10.5rem;display:grid;place-items:center;overflow:hidden;font-size:6.2rem;line-height:1;text-align:center}
-.pair div:first-child{background:var(--gilt)}.pair div:last-child{background:var(--pink)}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.pair div{background:var(--milk);color:var(--ink);border-radius:16px 22px 18px 24px;height:9rem;display:grid;place-items:center;overflow:hidden;font-size:5rem;line-height:1;text-align:center}
+.pair div:first-child{background:var(--gilt)}.pair div:nth-child(2){background:var(--mint)}.pair div:last-child{background:var(--pink)}
 .look h3{font-size:1.45rem;margin:.9rem 0 .3rem;overflow-wrap:anywhere;line-height:1.15}
 .look p{margin:0 0 .5rem}
 .grid{height:min(70vh,40rem);overflow:hidden scroll;border:6px solid var(--ink);border-radius:22px 34px 20px 30px;background:#fff;position:relative;overscroll-behavior:contain}

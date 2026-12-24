@@ -26,6 +26,10 @@ def job(a):
     if CLASS[s]=='GEO':
         K={int(c):{'sign':'SYM','people':'SYM','letter':'SCR'}.get(v,'LEG') for c,v in json.load(open(O+'geo_kind.json')).items()}; new={}
         for c in sorted({K[k] for k in ch}): new|=ink(st,[sk[k] for k in ch if K[k]==c],P[c+st]+' AXIS=0',s+c)
+    elif len(ch)>20000:      # the big store in four parts at a time
+        from concurrent.futures import ThreadPoolExecutor as T; new={}
+        with T(4) as pool:
+            for r in pool.map(lambda i: ink(st,[sk[k] for k in ch[i::4]],P[CLASS[s]+st]+' AXIS=0',f'{s}{i}'),range(4)): new|=r
     else: new=ink(st,[sk[k] for k in ch],P[CLASS[s]+st]+' AXIS=0',s)
     assert set(new)==set(ch),(st,s,len(new),len(ch)); n=splice(O+f'{st}_{s}.oub',new,set(sk))
     if s in COLOR: splice(O+f'{st}_{COLOR[s]}.oub',ink(st,[sk[k] for k in ch],P[CLASS[s]+st],s+'ax'),set(sk))
@@ -39,10 +43,10 @@ if __name__=='__main__':
     for s in want:
         now[s]=digests(O+f'sk_{s}.skb'); old=pickle.load(open(M+s+'.md5','rb')) if os.path.exists(M+s+'.md5') else {}; ch=[k for k,d in now[s].items() if old.get(k)!=d]
         if not ch and set(old)==set(now[s]): continue
-        J+=[(st,s,ch) for st in 'WR']; print(s,CLASS[s],'changed',len(ch),'of',len(now[s]),flush=True)
+        J+=[(st,s,ch) for st in 'R']; print(s,CLASS[s],'changed',len(ch),'of',len(now[s]),flush=True)
     J.sort(key=lambda j:-len(j[2])*{'HAN':1,'SEA':1}.get(CLASS[j[1]],1.6)); done={}
     with Pool(4) as p:
         for st,s,c,n,t in p.imap_unordered(job,J,chunksize=1):
             print(f'{st} {s}: {c} inked, {n} in the file, {t} s',flush=True); done.setdefault(s,set()).add(st)
-            if done[s]=={'W','R'}: pickle.dump(now[s],open(M+s+'.md5','wb'))
+            if done[s]=={'R'}: pickle.dump(now[s],open(M+s+'.md5','wb'))
     print('INKED',len(J),flush=True)

@@ -65,3 +65,7 @@ The programs expect to lie in `/home/claude/w/rules`, beside the workspace that 
 
 - Kerning. The source fonts move some pairs of letters closer together, in Arabic for example. These rules leave that out.
 - `aalt`, the list of every alternate for apps with a glyph panel, and a few optional sets that could not be told from texts: `dlig` in Palmyrene, Old Hungarian, Old Uyghur and Sinhala, `ss01` in Kharoshthi, `ss02` in Kaithi, `ss03` in Dives Akuru and `ss04` in Siddham.
+
+## Repairs since version 1.500
+
+`fixrules.py` repairs some stored rules while a font is being built, and leaves the files in `sol` alone: vowel signs in Lao that counted as letters, vowels beside a tone in Miao, and 1,708 pairs of a letter and a sign, most of them in Telugu, that no lesson had contained. Its lists are in `repairs`. `rooms.py` in `workshop/code` gives letters that hang from a line enough room below it, which Punjabi, Newa and Modi needed.

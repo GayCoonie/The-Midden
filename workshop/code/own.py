@@ -11,7 +11,7 @@ from ucd import *
 from spacing import sets
 RULES='/home/claude/w/rules/'; SOL=os.environ.get('SOL',RULES+'sol/'); O='/home/claude/w/out/'
 if RULES not in sys.path: sys.path.append(RULES)
-import book
+import book,fixrules,rooms; fixrules.install()      # repairs to the stored rules, made when they are read
 HEAD={'Deva','Beng','Gong','Guru','Modi','Sylo','Tirh','Gukh','Newa','Ogam'}      # letters hang from one line, or stand on it
 JOINED={'Arab','Syrc','Mong','Nkoo','Phag','Mand','Mani','Phlp','Adlm','Rohg','Sogd','Chrs','Ougr'}|HEAD
 def scr(c): return UD.script(chr(c))
@@ -96,7 +96,7 @@ def add(st,v,B,want,oub):
         P=Part(i,name,[c for c in cps if c not in B.cm]); sw=seen_widths(P); ids={g:k for k,g in enumerate(P.order)}; inv={ids[g]:g for g in P.seen}; art={}
         for k,g in oub(st,name):
             if k in inv: art[inv[k]]=g
-        box={n:(int(g.x.min()),int(g.x.max())) for n,g in art.items() if len(g.x)}; W,how=widths(st,P,box,sw); tiles=sets({c:box[g] for c,g in P.chars.items() if g in box},40); W.update({P.chars[c]:w for c,w in tiles.items()}); P.nm={}; P.dx={}; rev=defaultdict(list)
+        box={n:(int(g.x.min()),int(g.x.max())) for n,g in art.items() if len(g.x)}; W,how=rooms.widen(widths(st,P,box,sw),st,P,art,sw); tiles=sets({c:box[g] for c,g in P.chars.items() if g in box},40); W.update({P.chars[c]:w for c,w in tiles.items()}); P.nm={}; P.dx={}; rev=defaultdict(list)
         for c,g in P.chars.items(): rev[g].append(c)
         for c,g in list(P.chars.items())+list(P.cm.items()):      # what the rules look at and the font already has
             if c in B.cm: P.nm.setdefault(g,B.cm[c])

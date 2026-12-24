@@ -6,7 +6,7 @@ from where import isproc
 O='/home/claude/w/out/'
 PR=dict(l.strip().split('=',1) for l in open('params.sh') if '=' in l and l[0]!='#'); PR={k:v.strip('"') for k,v in PR.items()}
 cs=[c for c in GRAPHIC if isproc(c)]; print(len(cs))
-for st in 'WR':
+for st in 'R':
     F=cov.FW if st=='W' else cov.FR; A=[];B=[];bad=[]
     for c in cs:
         g=proc.build(c,F)

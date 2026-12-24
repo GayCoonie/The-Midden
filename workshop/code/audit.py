@@ -1,4 +1,4 @@
-"""audit.py - does every graphic character of Unicode 18 have ink, in both families, and is any drawing standing in for many characters?"""
+"""audit.py - does every graphic character of Unicode 18 have ink, in every family, and is any drawing standing in for many characters?"""
 if __name__!='__main__': raise ImportError('this file does its work when it runs, so run it as a script instead of importing it')
 import sys,json,hashlib,struct,pickle
 from collections import defaultdict,Counter
@@ -7,7 +7,7 @@ from ucd import *; from store import *; from where import table
 D='/home/claude/w/fonts/'; VN=['','Old','HanA','HanB','HanC','Signs','Duployan']; res={}
 OKBLANK={c for c in GRAPHIC if CAT[c]=="Zs" and c!=0x1680}|{0x2800,0x13441,0x13442,0x115f,0x1160,0x3164,0xffa0}
 print('Unicode 18 graphic characters',len(GRAPHIC),'| blank by definition',len(OKBLANK))
-for fam in ('Wodewose','Ringmend'):
+for fam in ('Wodewose','Wuduwasa','Ringmend'):
     seen={}; best=Counter(); dup=0; tot=0; notdef=0
     for v in VN:
         f=TTFont(D+f'{fam}{v}-Regular.ttf',lazy=True); cm=f.getBestCmap(); loca=f['loca']; gid={g:i for i,g in enumerate(f.getGlyphOrder())}; n=0; tot+=len(gid)

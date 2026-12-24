@@ -1,9 +1,9 @@
-"""flatcheck.py STYLE - every glyph of the two color fonts, drawn piece by piece: do the pieces together make the ink of the plain glyph, and is every color in use?"""
+"""flatcheck.py FAMILY - every glyph of the two color fonts, drawn piece by piece: do the pieces together make the ink of the plain glyph, and is every color in use?"""
 if __name__!='__main__': raise ImportError('this file does its work when it runs, so run it as a script instead of importing it')
 import sys,freetype,numpy as np
 from collections import Counter
 from fontTools.ttLib import TTFont
-st=sys.argv[1]; N={'W':'Wodewose','R':'Ringmend'}[st]; D='/home/claude/w/fonts/'; PX=160
+N=sys.argv[1]; st='R' if N=='Ringmend' else 'W'; D='/home/claude/w/fonts/'; PX=160
 a=TTFont(D+N+'-Color.ttf',lazy=True); b=TTFont(D+N+'-ColorFlat.ttf',lazy=True); fa,fb=(freetype.Face(D+N+x) for x in('-Color.ttf','-ColorFlat.ttf'))
 for f in (fa,fb): f.set_pixel_sizes(0,PX)
 ga={n:i for i,n in enumerate(a.getGlyphOrder())}; gb={n:i for i,n in enumerate(b.getGlyphOrder())}

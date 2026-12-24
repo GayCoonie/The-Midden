@@ -4,7 +4,7 @@ import sys,json,freetype,numpy as np,cv2
 from fontTools.ttLib import TTFont
 from unicheck import *; from ucd import *; from where import table
 WT,_=table(); L=[c for c in GRAPHIC if WT.get(c,('',))[0]=='core']; R=[]; F={}
-for fam in ('Ringmend','Wodewose'):
+for fam in ('Ringmend','Wodewose','Wuduwasa'):
     p=f'/home/claude/w/fonts/{fam}-Regular.ttf'; f=freetype.Face(p); f.set_pixel_sizes(0,130); t=TTFont(p,lazy=True); go={n:j for j,n in enumerate(t.getGlyphOrder())}; cm=t.getBestCmap(); F[fam]=(f,go,cm)
 def pic(fam,c):
     f,go,cm=F[fam]; f.load_glyph(go[cm[c]],freetype.FT_LOAD_RENDER|freetype.FT_LOAD_NO_HINTING); b=f.glyph.bitmap

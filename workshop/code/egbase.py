@@ -18,7 +18,7 @@ def records(p):
         s=o; h=struct.unpack_from('<IhhhhhHHh',d,o); nc,npt,ax=h[6],h[7],h[8]; o+=20+2*nc+npt+4*npt+(4*npt if ax>0 else 0); out.append((h[0],d[s:o]))
     assert o==len(d),(o,len(d)); return d[:4],out
 if __name__=='__main__':
-    for st in 'WR':
+    for st in 'R':
         subprocess.run(['./brush',st,O+'sk_egbase.skb',O+f'{st}_egbase.oub']+P['HIS'+st]+['WEDGE=40','PCT=0.60','RHO=0.24','KAP=1.5','AXIS=0'],check=True)
         new=dict(records(O+f'{st}_egbase.oub')[1]); m,old=records(O+f'{st}_his.oub'); rec=[new.get(k,b) for k,b in old]
         open(O+f'{st}_his.oub.tmp','wb').write(m+struct.pack('<I',len(rec))+b''.join(rec)); subprocess.run(['mv',O+f'{st}_his.oub.tmp',O+f'{st}_his.oub']); print(st,'spliced',sum(k in new for k,_ in old),'of',len(new))

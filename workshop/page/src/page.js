@@ -239,6 +239,13 @@ async function download(blob, name) {
 }
 const inRanges = (c, r) => r.some(([a, b]) => c >= a && c <= b);
 const sliced = () => [...$('#faces').textContent.matchAll(/font-family:\s*['"]([^'"]+)['"][^}]*?(?:url\(fonts\/([\w-]+)\.woff2\)|url\(data:[^)]*\))[^}]*?unicode-range:([^}]+)\}/g)].map(m => ({ family: m[1], file: m[2] || null, r: m[3].split(',').map(x => { const [a, b] = x.trim().slice(2).split('-').map(y => parseInt(y, 16)); return [a, b ?? a]; }) }));
+/* A sign on a dotted circle would make the browser try one slice after another, because nearly every slice has that circle. So this names the slice that the sign is in */
+let slices = null; const asked = new Set();
+function slot(f, c) {
+  const n = FONT[f].name, q = POCKET ? null : (slices ??= sliced()).filter(q => q.family === n && inRanges(c, q.r)).pop(); if (!q?.file || q.file.endsWith('-core')) return `"${n}"`;
+  if (!asked.has(q.file)) { asked.add(q.file); document.head.append(el('style', {}, `@font-face{font-family:"${q.file}";src:url(fonts/${q.file}.woff2) format("woff2");font-display:swap}`)); }
+  return `"${q.file}","${n}"`;
+}
 $('#save').onclick = async e => {
   const btn = e.target, F = FONT[S.f]; btn.disabled = true; say('Setting the type for your picture. This takes a few seconds.');
   try {
@@ -357,18 +364,18 @@ load(); addEventListener('resize', fit); window.MIDDEN_KIND?.then(k => { flat = 
   const srcOf = c => { let a = 0, b = src.length - 1; while (a <= b) { const m = (a + b) >> 1; if (c < src[m][0]) b = m - 1; else if (c > src[m][1]) a = m + 1; else return D.sources[src[m][2]]; } return ''; };
   const HOW = { 'drawn by hand for this font': 'Drawn by hand for these fonts.', 'built from hand-drawn letters': 'Built from letters drawn by hand for these fonts.', 'drawn by rule': 'Drawn by rule, so that its neighbors join it.', 'original Hangul design': 'Put together from an original set of Hangul parts.', 'assembled from seal parts': 'Pieced together from the parts of other seals.', 'composed or drawn for this font': 'Composed or drawn for these fonts.', 'Unifont pixels': 'Pen path drawn through the pixels of GNU Unifont, so it is plainer than its neighbors.', 'blank by definition': 'Blank by definition.', 'private use': 'Not in Unicode. It sits where other fonts with this set keep it, and PROVENANCE.md names the drawing it follows.' };
   function look(c) {
-    cur = c; const t = shown(c); for (const i of ['#lw', '#li', '#lr']) { const e = $(i); e.textContent = t; e.style.fontSize = ''; const k = Math.min(1, e.clientWidth * .92 / Math.max(1, e.scrollWidth)); if (k < 1) e.style.fontSize = 5 * k + 'rem'; }
+    cur = c; const t = shown(c); for (const [i, f] of [['#lw', 'W'], ['#li', 'I'], ['#lr', 'R']]) { const e = $(i); e.textContent = t; e.style.fontSize = ''; e.style.fontFamily = mark(c) ? slot(f, c) : ''; const k = Math.min(1, e.clientWidth * .92 / Math.max(1, e.scrollWidth)); if (k < 1) e.style.fontSize = 5 * k + 'rem'; }
     $('#lname').textContent = nameOf(c); $('#lmeta').textContent = U(c) + ', ' + blockOf(c); const s = src ? srcOf(c) : ''; $('#lsrc').textContent = s ? HOW[s] || 'Pen path taken from ' + s + '.' : ''; for (const b of $$('.cell', inn)) b.setAttribute('aria-current', +b.dataset.c === c);
   }
   function paint() {
     const top = grid.scrollTop, a = Math.max(0, (top / cell | 0) - 3), b = Math.ceil((top + grid.clientHeight) / cell) + 3, f = document.createDocumentFragment(), have = new Map($$('.cell', inn).map(e => [+e.dataset.i, e]));
-    for (let i = a * cols; i < Math.min(view.length, b * cols); i++) { if (have.has(i)) { have.delete(i); continue; } const c = view[i]; f.append(el('button', { type: 'button', class: 'cell', tabindex: '-1', 'data-c': c, 'data-i': i, 'aria-label': U(c), 'aria-current': c === cur, style: `left:${(i % cols) * cell}px;top:${(i / cols | 0) * cell}px;width:${cell}px;height:${cell}px` }, shown(c))); }
+    for (let i = a * cols; i < Math.min(view.length, b * cols); i++) { if (have.has(i)) { have.delete(i); continue; } const c = view[i]; f.append(el('button', { type: 'button', class: 'cell', tabindex: '-1', 'data-c': c, 'data-i': i, 'aria-label': U(c), 'aria-current': c === cur, style: `left:${(i % cols) * cell}px;top:${(i / cols | 0) * cell}px;width:${cell}px;height:${cell}px${mark(c) ? `;font-family:${slot(gf, c)}` : ''}` }, shown(c))); }
     for (const e of have.values()) e.remove(); inn.append(f);
     if (view.length === ALL.length) { const n = blockOf(view[Math.min(view.length - 1, Math.ceil(top / cell) * cols)]); if (n !== here) { here = n; found.textContent = 'You are in ' + n + '.'; } }
   }
   function lay(v, say_) { view = v; cols = Math.max(4, Math.floor((grid.clientWidth || 320) / (innerWidth < 600 ? 58 : 72))); cell = (grid.clientWidth || 320) / cols; inn.style.height = Math.ceil(v.length / cols) * cell + 'px'; inn.style.fontSize = cell * .58 + 'px'; inn.replaceChildren(); grid.scrollTop = 0; here = ''; paint(); if (say_ != null) found.textContent = say_; }
   function jump(c) { const i = view.indexOf(c); if (i < 0) return; grid.scrollTop = Math.max(0, (i / cols | 0) * cell - grid.clientHeight / 2 + cell / 2); paint(); look(c); }
-  const facet = () => { inn.style.fontFamily = `"${FONT[gf].name}"`; inn.style.fontVariationSettings = '"MEND" 0,"BLED" 0'; };
+  const facet = () => { inn.style.fontFamily = `"${FONT[gf].name}"`; inn.style.fontVariationSettings = '"MEND" 0,"BLED" 0'; if (view.length) { inn.replaceChildren(); paint(); } };
   const commas = n => n.toLocaleString('en-US');
   async function search() {
     await wake(); const t = qi.value.trim(); sel.value = ''; if (!t) { lay(ALL, 'All ' + commas(ALL.length) + ' of them.'); return; }

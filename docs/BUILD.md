@@ -210,7 +210,7 @@ python3 pocket.py               # page/pocket.html, everything in one file
 python3 build_artifact.py       # the copy for claude.ai, in up/artifact
 ```
 
-Edit the page in `page/src`, not in `page/index.html`. `webfonts.py` only cuts the slices that are older than their font, which takes up to a quarter of an hour.
+Edit the page in `page/src`, not in `page/index.html`. `webfonts.py` only cuts the slices that are older than their font, which takes up to a quarter of an hour. Don't put several scripts into one slice again, because HarfBuzz then leaves out rules without a word. [CHECKS.md](CHECKS.md#the-playground) tells how that went, and `slicecheck.py` finds it.
 
 ## 7. Print the books
 
@@ -237,6 +237,7 @@ python3 flatcheck.py Wodewose && python3 flatcheck.py Wuduwasa && python3 flatch
 python3 ../rules/final.py W 1 && python3 ../rules/final.py W 2 && python3 ../rules/final.py W 6      # texts against the source fonts; the same for R
 python3 ../rules/audit_main.py W 1                                  # leftover widths and points of the source fonts; the same for 2, 6 and R
 python3 corecheck.py && python3 unicheck.py && python3 eastcheck.py && python3 hancheck.py     # drawings against other people's drawings
+python3 slicecheck.py && python3 slicecheck.py pocket                # does the page join letters as the font files do?
 python3 pagetest.py file:///home/claude/w/page/index.html /tmp/shot       # ENGINE=webkit or ENGINE=firefox in front tries another browser
 python3 kindtest.py && python3 savetest.py                          # gradient or flat color, and saved pictures, in three browsers
 ```

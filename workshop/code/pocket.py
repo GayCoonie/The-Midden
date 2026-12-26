@@ -11,12 +11,12 @@ txt=''.join(r[2] for k in ('raccoon','old','autonyms','invented') for r in DATA[
 EMOJI={'Miscellaneous Symbols and Pictographs','Emoticons','Supplemental Symbols and Pictographs','Symbols and Pictographs Extended-A','Transport and Map Symbols','Miscellaneous Symbols','Dingbats','Playing Cards','Ornamental Dingbats'}
 LET={'Basic Latin','Latin-1 Supplement','Latin Extended-A','General Punctuation','Greek and Coptic'}
 def b64(p): return base64.b64encode(open(p,'rb').read()).decode()
-def face(fam,path,cps): return "@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2');font-display:swap;unicode-range:%s}"%(fam,b64(path),rng(cps))
+def facep(fam,path,cps): return "@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2');font-display:swap;unicode-range:%s}"%(fam,b64(path),rng(cps))
 faces=[]; gradient=[]; flat=[]; have=None; tot={}
 for fam,k in KEY.items():
-    core=cm(f'{fam}-Variable.ttf'); faces.append(face(fam,P+f'fonts/{k}-core.woff2',core)); tot[k+'-core']=os.path.getsize(P+f'fonts/{k}-core.woff2'); mine=set(core)
+    core=cm(f'{fam}-Variable.ttf'); faces.append(facep(fam,P+f'fonts/{k}-core.woff2',core)); tot[k+'-core']=os.path.getsize(P+f'fonts/{k}-core.woff2'); mine=set(core)
     col={c for c in cm(f'{fam}-Color.ttf') if block(c) in EMOJI|LET or 0x400<=c<0x460 or c in need or 0x10ff80<=c<0x10ff90 or c in(0x200d,0xfe0f,0x1e9e,0x18f,0x292,0x21d)}
-    for f,n,L in (('-Color.ttf','-pcolor',gradient),('-ColorFlat.ttf','-pflat',flat)): cut(fam+f,col,k+n); L.append(face(fam+' Color',OUT+k+n+'.woff2',col)); tot[k+n]=os.path.getsize(OUT+k+n+'.woff2')
+    for f,n,L in (('-Color.ttf','-pcolor',gradient),('-ColorFlat.ttf','-pflat',flat)): cut(fam+f,col,k+n); L.append(facep(fam+' Color',OUT+k+n+'.woff2',col)); tot[k+n]=os.path.getsize(OUT+k+n+'.woff2')
     for v in ('-Regular','Old-Regular','HanA-Regular','HanB-Regular','HanC-Regular','Signs-Regular','Duployan-Regular'):
         m=cm(f'{fam}{v}.ttf'); g={c for c in need if c in m and c not in mine}
         if v=='-Regular': g|={c for c in m if c not in mine and (block(c) in EMOJI or block(c) in('Arrows','Geometric Shapes','Miscellaneous Symbols and Arrows'))}
@@ -24,7 +24,11 @@ for fam,k in KEY.items():
         if v=='Old-Regular': g|={c for c in m if c not in mine and block(c) in('Runic','Ogham','Gothic','Old Italic')}
         if v=='-Regular': g|={c for c in m if c not in mine and block(c) in('Runic','Ogham','Gothic','Old Italic')}
         if not g: continue
-        w=g|({0x200c,0x200d,0x25cc,0x20,0xa0} & m); n=k+'-p'+v[:-8].strip('-').lower(); cut(f'{fam}{v}.ttf',w,n); faces.append(face(fam,OUT+n+'.woff2',g)); tot[n]=os.path.getsize(OUT+n+'.woff2'); mine|=g
+        w=g|({0x200c,0x200d,0x25cc,0x20,0xa0} & m); n=k+'-p'+v[:-8].strip('-').lower()
+        for sub,q,sc in split(f'{fam}{v}.ttf',w,'rest') if v in('-Regular','Old-Regular') else [('',w,None)]:      # a piece for each script, or HarfBuzz loses a part of the rules (see cut)
+            if not q&g: continue
+            x=n+('-'+sub if sub else ''); q&=g|JOIN|{0x20}; cut(f'{fam}{v}.ttf',q,x,sc); faces.append(facep(fam,OUT+x+'.woff2',q&g|(q&JOIN if sub else set()))); tot[n]=tot.get(n,0)+os.path.getsize(OUT+x+'.woff2')
+        mine|=g
     have=mine if have is None else have&mine
 G={c for n,r in DATA['blocks'] for a,b in r for c in range(a,b+1)}; ok=sorted(have&G); missing=sorted(c for c in need if c not in have and c in G)
 R=[]

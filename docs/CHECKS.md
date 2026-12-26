@@ -385,6 +385,19 @@ For version 1.100 I unpacked the archives from the Workshop folder in a place wh
 
 The page loads each font in slices, and a sign can only sit on a letter from the same slice. A test page with the mended signs showed that this went wrong for arrows and rings on Latin letters and for tone dots beside Korean syllables, although the installed fonts had them right. The slices with those signs now carry the letters, too.
 
+**Joined letters.** Until the afternoon of 26 December 2026 the page set 48 scripts wrong now and then, Mongolian, Tamil, N'Ko, Syriac, Telugu, Kannada, Meitei, Tibetan and Burmese most of all. Version 1.500 had the same fault. The font files were right all the time. HarfBuzz follows about 35,000 rule steps when it cuts a slice out of a font. Then it stops and leaves out the rules it hasn't seen, and it doesn't say so. The slices that held all scripts together needed more steps than that. Now each script has a slice of its own, with only its own rules. For the four scripts that still need more, Sinhala, Tibetan, Newa and Odia, `closure.py` works out which glyphs belong in the slice.
+
+`slicecheck.py` looks for this. It reads the stylesheet as Chromium does, sets made-up syllables with the slices and with the font files, and compares the size, width and place of each glyph.
+
+| In each family | Before (Wodewose) | Now (all three) |
+| --- | ---: | ---: |
+| 274,804 syllables of 174 scripts that differ | 11,296 | 0 |
+| 372,449 more with a stray joiner, accent or dotted circle that differ | 11,374 | 1,858 |
+
+Of the 1,858, 1,595 are an accent on Braille, on SignWriting or on a Greek numeral, where the page has no accent to put. 239 are a Cyrillic sign on a dotted circle, which is a hair wider in one font file than in the other. The other 24 are strings that no language writes, such as a Thai letter, a joiner and then a tone. In the pocket file 15,815 syllables were compared, and none differs.
+
+I also set 165 words and lines in Chromium twice, once with the page's stylesheet and once with the font files, and compared the pictures dot by dot. All 165 are the same in the three families. With the old slices, 21 of the lines in Wodewose were not.
+
 Version 1.100 passed the same steps in Firefox 155 and WebKit 26.6, too, and `savetest.py` saved a picture of the bench in all three browsers. I did not have those two at hand for the versions since then.
 
 WebKit is the engine inside Safari, but I only had its Linux build, which sets text without Apple's help. It showed the first palette and no other. It also ignores how high a font wants an accent to sit, so the eyes ended up at the foot of each letter. The accents of Noto Sans go wrong there in the same way, so the fault is not in these fonts.

@@ -19,7 +19,7 @@ Three typefaces, each with all 172,636 graphic characters of Unicode 18 and 15,1
 
 Open **[gaycoonie.github.io/The-Midden](https://gaycoonie.github.io/The-Midden/)**, on a phone or a computer.
 
-Without a connection, download [`The-Midden-pocket.html`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-pocket.html) and open it in a browser. It is one file of about 45 MB and carries around 7,700 characters. To have every character offline, unpack [`The-Midden-offline.zip`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-offline.zip) and open `index.html`. The `fonts` folder has to stay beside it.
+Without a connection, download [`The-Midden-pocket.html`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-pocket.html) and open it in a browser. It is one file of about 49 MB and carries around 7,700 characters. To have every character offline, unpack [`The-Midden-offline.zip`](https://github.com/GayCoonie/The-Midden/releases/latest/download/The-Midden-offline.zip) and open `index.html`. The `fonts` folder has to stay beside it.
 
 ## Install
 

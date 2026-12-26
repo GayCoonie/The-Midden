@@ -2,7 +2,7 @@
 The same repository always gives the same names and contents. Every zip carries the licences, because the fonts have to travel with them."""
 import hashlib,os,shutil,sys,zipfile
 LEGAL=['LICENSING.md','THIRD_PARTY_NOTICES.md','AI-AUTHORSHIP.md','LICENSES','docs/licences','docs/licence-by-range.csv','docs/private-use-characters.csv','docs/PROVENANCE.md','docs/KNOWN-BUGS.md']
-VERSION={'Wodewose':'1.500','Wuduwasa':'1.000','Ringmend':'1.500'}
+VERSION={'Wodewose':'1.510','Wuduwasa':'1.010','Ringmend':'1.510'}
 FONTS='''{0}, version {1}
 
 Install {0}-Regular.ttf first. It holds Latin, Greek, Cyrillic, the living scripts,
@@ -45,7 +45,7 @@ def walk(p):
 def pack(out,top,files,readme):
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         def add(name,data):
-            i=zipfile.ZipInfo(top+'/'+name,(2026,12,24,12,0,0)); i.external_attr=0o644<<16; i.compress_type=zipfile.ZIP_STORED if name.endswith(('.woff2','.pdf','.png')) else zipfile.ZIP_DEFLATED; z.writestr(i,data)
+            i=zipfile.ZipInfo(top+'/'+name,(2026,12,26,12,0,0)); i.external_attr=0o644<<16; i.compress_type=zipfile.ZIP_STORED if name.endswith(('.woff2','.pdf','.png')) else zipfile.ZIP_DEFLATED; z.writestr(i,data)
         add('README.txt',readme.replace('\n','\r\n'))
         for src,name in files: add(name,open(src,'rb').read())
         for p in LEGAL:

@@ -16183,60 +16183,60 @@ Music,U+E043,repeatDots,"Staves, bar lines and repeats","pen path drawn for four
 Music,U+E044,repeatDot,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E045,dalSegno,"Staves, bar lines and repeats",the font's own letters and figures,
 Music,U+E046,daCapo,"Staves, bar lines and repeats",the font's own letters and figures,
-Music,U+E047,segno,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E048,coda,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E049,codaSquare,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E047,segno,"Staves, bar lines and repeats","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E048,coda,"Staves, bar lines and repeats","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E049,codaSquare,"Staves, bar lines and repeats","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E04A,segnoSerpent1,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E04B,segnoSerpent2,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E04C,leftRepeatSmall,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E04D,rightRepeatSmall,"Staves, bar lines and repeats","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E050,gClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E051,gClef15mb,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E052,gClef8vb,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E053,gClef8va,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E054,gClef15ma,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E055,gClef8vbOld,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E056,gClef8vbCClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E057,gClef8vbParens,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E058,gClefLigatedNumberBelow,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E059,gClefLigatedNumberAbove,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05A,gClefArrowUp,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05B,gClefArrowDown,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05C,cClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05D,cClef8vb,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05E,cClefArrowUp,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E05F,cClefArrowDown,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E060,cClefSquare,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E061,cClefCombining,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E062,fClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E063,fClef15mb,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E064,fClef8vb,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E065,fClef8va,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E066,fClef15ma,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E067,fClefArrowUp,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E068,fClefArrowDown,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E069,unpitchedPercussionClef1,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E06A,unpitchedPercussionClef2,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E050,gClef,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E051,gClef15mb,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E052,gClef8vb,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E053,gClef8va,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E054,gClef15ma,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E055,gClef8vbOld,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E056,gClef8vbCClef,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E057,gClef8vbParens,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E058,gClefLigatedNumberBelow,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E059,gClefLigatedNumberAbove,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05A,gClefArrowUp,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05B,gClefArrowDown,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05C,cClef,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05D,cClef8vb,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05E,cClefArrowUp,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E05F,cClefArrowDown,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E060,cClefSquare,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E061,cClefCombining,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E062,fClef,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E063,fClef15mb,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E064,fClef8vb,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E065,fClef8va,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E066,fClef15ma,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E067,fClefArrowUp,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E068,fClefArrowDown,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E069,unpitchedPercussionClef1,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E06A,unpitchedPercussionClef2,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E06B,semipitchedPercussionClef1,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E06C,semipitchedPercussionClef2,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E06C,semipitchedPercussionClef2,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E06D,6stringTabClef,Clefs and time,the font's own letters and figures,
 Music,U+E06E,4stringTabClef,Clefs and time,the font's own letters and figures,
 Music,U+E06F,schaefferClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E070,schaefferPreviousClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E071,schaefferGClefToFClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E072,schaefferFClefToGClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E073,gClefReversed,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E074,gClefTurned,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E075,cClefReversed,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E076,fClefReversed,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E077,fClefTurned,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E073,gClefReversed,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E074,gClefTurned,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E075,cClefReversed,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E076,fClefReversed,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E077,fClefTurned,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E078,bridgeClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E079,accdnDiatonicClef,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E07A,gClefChange,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E07B,cClefChange,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E07C,fClefChange,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E07D,clef8,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E07E,clef15,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E07A,gClefChange,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E07B,cClefChange,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E07C,fClefChange,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E07D,clef8,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E07E,clef15,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E07F,clefChangeCombining,Clefs and time,"moves the next sign up or down, or blank",
 Music,U+E080,timeSig0,Clefs and time,the font's own letters and figures,
 Music,U+E081,timeSig1,Clefs and time,the font's own letters and figures,
@@ -16248,14 +16248,14 @@ Music,U+E086,timeSig6,Clefs and time,the font's own letters and figures,
 Music,U+E087,timeSig7,Clefs and time,the font's own letters and figures,
 Music,U+E088,timeSig8,Clefs and time,the font's own letters and figures,
 Music,U+E089,timeSig9,Clefs and time,the font's own letters and figures,
-Music,U+E08A,timeSigCommon,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E08B,timeSigCutCommon,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E08C,timeSigPlus,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E08D,timeSigPlusSmall,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E08A,timeSigCommon,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E08B,timeSigCutCommon,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E08C,timeSigPlus,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E08D,timeSigPlusSmall,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E08E,timeSigFractionalSlash,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E08F,timeSigEquals,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E090,timeSigMinus,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E091,timeSigMultiply,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E08F,timeSigEquals,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E090,timeSigMinus,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E091,timeSigMultiply,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E092,timeSigParensLeftSmall,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E093,timeSigParensRightSmall,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E094,timeSigParensLeft,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -16266,22 +16266,22 @@ Music,U+E098,timeSigFractionHalf,Clefs and time,the font's own letters and figur
 Music,U+E099,timeSigFractionThreeQuarters,Clefs and time,the font's own letters and figures,
 Music,U+E09A,timeSigFractionOneThird,Clefs and time,the font's own letters and figures,
 Music,U+E09B,timeSigFractionTwoThirds,Clefs and time,the font's own letters and figures,
-Music,U+E09C,timeSigX,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E09C,timeSigX,Clefs and time,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E09D,timeSigOpenPenderecki,Clefs and time,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E09E,timeSigCombNumerator,Clefs and time,"moves the next sign up or down, or blank",
 Music,U+E09F,timeSigCombDenominator,Clefs and time,"moves the next sign up or down, or blank",
-Music,U+E0A0,noteheadDoubleWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E0A0,noteheadDoubleWhole,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E0A1,noteheadDoubleWholeSquare,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E0A2,noteheadWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E0A3,noteheadHalf,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E0A4,noteheadBlack,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E0A2,noteheadWhole,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E0A3,noteheadHalf,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E0A4,noteheadBlack,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E0A5,noteheadNull,"Notes, heads and flags","moves the next sign up or down, or blank",
 Music,U+E0A6,noteheadXDoubleWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E0A7,noteheadXWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E0A8,noteheadXHalf,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E0A9,noteheadXBlack,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E0AA,noteheadXOrnate,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E0AB,noteheadXOrnateEllipse,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E0AA,noteheadXOrnate,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E0AB,noteheadXOrnateEllipse,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E0AC,noteheadPlusDoubleWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E0AD,noteheadPlusWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E0AE,noteheadPlusHalf,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -16552,37 +16552,37 @@ Music,U+E1C8,noteShapeArrowheadLeftWhite,"Notes, heads and flags","pen path draw
 Music,U+E1C9,noteShapeArrowheadLeftBlack,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E1CA,noteShapeTriangleRoundLeftWhite,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E1CB,noteShapeTriangleRoundLeftBlack,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D0,noteDoubleWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D1,noteDoubleWholeSquare,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D2,noteWhole,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D3,noteHalfUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D4,noteHalfDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D5,noteQuarterUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D6,noteQuarterDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D7,note8thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D8,note8thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1D9,note16thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DA,note16thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DB,note32ndUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DC,note32ndDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DD,note64thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DE,note64thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1DF,note128thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E0,note128thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E1,note256thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E2,note256thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E3,note512thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E4,note512thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E5,note1024thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1E6,note1024thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E1D0,noteDoubleWhole,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D1,noteDoubleWholeSquare,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D2,noteWhole,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D3,noteHalfUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D4,noteHalfDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D5,noteQuarterUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D6,noteQuarterDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D7,note8thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D8,note8thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1D9,note16thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DA,note16thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DB,note32ndUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DC,note32ndDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DD,note64thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DE,note64thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1DF,note128thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E0,note128thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E1,note256thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E2,note256thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E3,note512thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E4,note512thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E5,note1024thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1E6,note1024thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E1E7,augmentationDot,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F0,textBlackNoteShortStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F1,textBlackNoteLongStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F2,textBlackNoteFrac8thShortStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F3,textBlackNoteFrac8thLongStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F4,textBlackNoteFrac16thShortStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F5,textBlackNoteFrac16thLongStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E1F6,textBlackNoteFrac32ndLongStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E1F0,textBlackNoteShortStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F1,textBlackNoteLongStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F2,textBlackNoteFrac8thShortStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F3,textBlackNoteFrac8thLongStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F4,textBlackNoteFrac16thShortStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F5,textBlackNoteFrac16thLongStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E1F6,textBlackNoteFrac32ndLongStem,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E1F7,textCont8thBeamShortStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E1F8,textCont8thBeamLongStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E1F9,textCont16thBeamShortStem,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -16640,69 +16640,69 @@ Music,U+E231,tremoloDivisiDots6,"Notes, heads and flags","pen path drawn for fou
 Music,U+E232,stockhausenTremolo,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E233,oneHandedRollStevens,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E234,doubleLateralRollStevens,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E240,flag8thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E241,flag8thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E242,flag16thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E243,flag16thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E244,flag32ndUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E245,flag32ndDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E246,flag64thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E247,flag64thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E248,flag128thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E249,flag128thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24A,flag256thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24B,flag256thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24C,flag512thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24D,flag512thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24E,flag1024thUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E24F,flag1024thDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E240,flag8thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E241,flag8thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E242,flag16thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E243,flag16thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E244,flag32ndUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E245,flag32ndDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E246,flag64thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E247,flag64thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E248,flag128thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E249,flag128thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24A,flag256thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24B,flag256thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24C,flag512thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24D,flag512thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24E,flag1024thUp,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E24F,flag1024thDown,"Notes, heads and flags","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E250,flagInternalUp,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E251,flagInternalDown,"Notes, heads and flags","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E260,accidentalFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E261,accidentalNatural,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E262,accidentalSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E263,accidentalDoubleSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E264,accidentalDoubleFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E265,accidentalTripleSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E266,accidentalTripleFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E267,accidentalNaturalFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E268,accidentalNaturalSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E269,accidentalSharpSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E260,accidentalFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E261,accidentalNatural,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E262,accidentalSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E263,accidentalDoubleSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E264,accidentalDoubleFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E265,accidentalTripleSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E266,accidentalTripleFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E267,accidentalNaturalFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E268,accidentalNaturalSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E269,accidentalSharpSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E26A,accidentalParensLeft,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E26B,accidentalParensRight,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E26C,accidentalBracketLeft,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E26D,accidentalBracketRight,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E270,accidentalQuarterToneFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E271,accidentalThreeQuarterTonesFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E272,accidentalQuarterToneSharpNaturalArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E273,accidentalQuarterToneFlatNaturalArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E274,accidentalThreeQuarterTonesSharpArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E275,accidentalQuarterToneSharpArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E276,accidentalFiveQuarterTonesSharpArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E277,accidentalThreeQuarterTonesSharpArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E278,accidentalThreeQuarterTonesFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E279,accidentalFiveQuarterTonesFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E27A,accidentalArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E27B,accidentalArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E280,accidentalQuarterToneFlatStein,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E281,accidentalThreeQuarterTonesFlatZimmermann,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E282,accidentalQuarterToneSharpStein,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E283,accidentalThreeQuarterTonesSharpStein,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E284,accidentalNarrowReversedFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E285,accidentalNarrowReversedFlatAndFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E290,accidentalReversedFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E291,accidentalReversedFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E292,accidentalFilledReversedFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E293,accidentalFilledReversedFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E294,accidentalReversedFlatAndFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E295,accidentalReversedFlatAndFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E296,accidentalFilledReversedFlatAndFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E297,accidentalFilledReversedFlatAndFlatArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E298,accidentalFilledReversedFlatAndFlatArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E299,accidentalHalfSharpArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E29A,accidentalHalfSharpArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E29B,accidentalOneAndAHalfSharpsArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E29C,accidentalOneAndAHalfSharpsArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E270,accidentalQuarterToneFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E271,accidentalThreeQuarterTonesFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E272,accidentalQuarterToneSharpNaturalArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E273,accidentalQuarterToneFlatNaturalArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E274,accidentalThreeQuarterTonesSharpArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E275,accidentalQuarterToneSharpArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E276,accidentalFiveQuarterTonesSharpArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E277,accidentalThreeQuarterTonesSharpArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E278,accidentalThreeQuarterTonesFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E279,accidentalFiveQuarterTonesFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E27A,accidentalArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E27B,accidentalArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E280,accidentalQuarterToneFlatStein,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E281,accidentalThreeQuarterTonesFlatZimmermann,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E282,accidentalQuarterToneSharpStein,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E283,accidentalThreeQuarterTonesSharpStein,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E284,accidentalNarrowReversedFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E285,accidentalNarrowReversedFlatAndFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E290,accidentalReversedFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E291,accidentalReversedFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E292,accidentalFilledReversedFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E293,accidentalFilledReversedFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E294,accidentalReversedFlatAndFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E295,accidentalReversedFlatAndFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E296,accidentalFilledReversedFlatAndFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E297,accidentalFilledReversedFlatAndFlatArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E298,accidentalFilledReversedFlatAndFlatArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E299,accidentalHalfSharpArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E29A,accidentalHalfSharpArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E29B,accidentalOneAndAHalfSharpsArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E29C,accidentalOneAndAHalfSharpsArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2A0,accidentalSims12Down,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2A1,accidentalSims6Down,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2A2,accidentalSims4Down,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -16711,50 +16711,50 @@ Music,U+E2A4,accidentalSims6Up,Accidentals,"pen path drawn for four brush fonts,
 Music,U+E2A5,accidentalSims4Up,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2B0,accidentalJohnstonPlus,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2B1,accidentalJohnstonMinus,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2B2,accidentalJohnstonEl,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2B3,accidentalJohnstonSeven,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E2B2,accidentalJohnstonEl,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2B3,accidentalJohnstonSeven,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2B4,accidentalJohnstonUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2B5,accidentalJohnstonDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2B6,accidentalJohnston13,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2B7,accidentalJohnston31,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C0,accidentalDoubleFlatOneArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C1,accidentalFlatOneArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C2,accidentalNaturalOneArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C3,accidentalSharpOneArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C4,accidentalDoubleSharpOneArrowDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C5,accidentalDoubleFlatOneArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C6,accidentalFlatOneArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C7,accidentalNaturalOneArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C8,accidentalSharpOneArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2C9,accidentalDoubleSharpOneArrowUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CA,accidentalDoubleFlatTwoArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CB,accidentalFlatTwoArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CC,accidentalNaturalTwoArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CD,accidentalSharpTwoArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CE,accidentalDoubleSharpTwoArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2CF,accidentalDoubleFlatTwoArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D0,accidentalFlatTwoArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D1,accidentalNaturalTwoArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D2,accidentalSharpTwoArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D3,accidentalDoubleSharpTwoArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D4,accidentalDoubleFlatThreeArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D5,accidentalFlatThreeArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D6,accidentalNaturalThreeArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D7,accidentalSharpThreeArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D8,accidentalDoubleSharpThreeArrowsDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2D9,accidentalDoubleFlatThreeArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2DA,accidentalFlatThreeArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2DB,accidentalNaturalThreeArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2DC,accidentalSharpThreeArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2DD,accidentalDoubleSharpThreeArrowsUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E2B6,accidentalJohnston13,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2B7,accidentalJohnston31,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C0,accidentalDoubleFlatOneArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C1,accidentalFlatOneArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C2,accidentalNaturalOneArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C3,accidentalSharpOneArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C4,accidentalDoubleSharpOneArrowDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C5,accidentalDoubleFlatOneArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C6,accidentalFlatOneArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C7,accidentalNaturalOneArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C8,accidentalSharpOneArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2C9,accidentalDoubleSharpOneArrowUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CA,accidentalDoubleFlatTwoArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CB,accidentalFlatTwoArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CC,accidentalNaturalTwoArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CD,accidentalSharpTwoArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CE,accidentalDoubleSharpTwoArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2CF,accidentalDoubleFlatTwoArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D0,accidentalFlatTwoArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D1,accidentalNaturalTwoArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D2,accidentalSharpTwoArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D3,accidentalDoubleSharpTwoArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D4,accidentalDoubleFlatThreeArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D5,accidentalFlatThreeArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D6,accidentalNaturalThreeArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D7,accidentalSharpThreeArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D8,accidentalDoubleSharpThreeArrowsDown,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2D9,accidentalDoubleFlatThreeArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2DA,accidentalFlatThreeArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2DB,accidentalNaturalThreeArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2DC,accidentalSharpThreeArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2DD,accidentalDoubleSharpThreeArrowsUp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2DE,accidentalLowerOneSeptimalComma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2DF,accidentalRaiseOneSeptimalComma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2E0,accidentalLowerTwoSeptimalCommas,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2E1,accidentalRaiseTwoSeptimalCommas,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2E2,accidentalLowerOneUndecimalQuartertone,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2E3,accidentalRaiseOneUndecimalQuartertone,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E2E3,accidentalRaiseOneUndecimalQuartertone,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2E4,accidentalLowerOneTridecimalQuartertone,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2E5,accidentalRaiseOneTridecimalQuartertone,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E2E5,accidentalRaiseOneTridecimalQuartertone,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2E6,accidentalCombiningLower17Schisma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2E7,accidentalCombiningRaise17Schisma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2E8,accidentalCombiningLower19Schisma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -16765,13 +16765,13 @@ Music,U+E2EC,accidentalCombiningLower31Schisma,Accidentals,"pen path drawn for f
 Music,U+E2ED,accidentalCombiningRaise31Schisma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2EE,accidentalCombiningOpenCurlyBrace,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2EF,accidentalCombiningCloseCurlyBrace,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F0,accidentalDoubleFlatEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F1,accidentalFlatEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F2,accidentalNaturalEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F3,accidentalSharpEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F4,accidentalDoubleSharpEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F5,accidentalQuarterFlatEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E2F6,accidentalQuarterSharpEqualTempered,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E2F0,accidentalDoubleFlatEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F1,accidentalFlatEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F2,accidentalNaturalEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F3,accidentalSharpEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F4,accidentalDoubleSharpEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F5,accidentalQuarterFlatEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E2F6,accidentalQuarterSharpEqualTempered,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E2F7,accidentalCombiningLower53LimitComma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2F8,accidentalCombiningRaise53LimitComma,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E2F9,accidentalEnharmonicTilde,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17013,78 +17013,78 @@ Music,U+E408,accSagittal9TinasUp,Accidentals,"pen path drawn for four brush font
 Music,U+E409,accSagittal9TinasDown,Accidentals,"pen path drawn for four brush fonts, from its name",
 Music,U+E40A,accSagittalFractionalTinaUp,Accidentals,"pen path drawn for four brush fonts, from its name",
 Music,U+E40B,accSagittalFractionalTinaDown,Accidentals,"pen path drawn for four brush fonts, from its name",
-Music,U+E420,accidentalWyschnegradsky1TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E421,accidentalWyschnegradsky2TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E422,accidentalWyschnegradsky3TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E423,accidentalWyschnegradsky4TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E424,accidentalWyschnegradsky5TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E425,accidentalWyschnegradsky6TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E426,accidentalWyschnegradsky7TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E427,accidentalWyschnegradsky8TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E428,accidentalWyschnegradsky9TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E429,accidentalWyschnegradsky10TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E42A,accidentalWyschnegradsky11TwelfthsSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E420,accidentalWyschnegradsky1TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E421,accidentalWyschnegradsky2TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E422,accidentalWyschnegradsky3TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E423,accidentalWyschnegradsky4TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E424,accidentalWyschnegradsky5TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E425,accidentalWyschnegradsky6TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E426,accidentalWyschnegradsky7TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E427,accidentalWyschnegradsky8TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E428,accidentalWyschnegradsky9TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E429,accidentalWyschnegradsky10TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E42A,accidentalWyschnegradsky11TwelfthsSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E42B,accidentalWyschnegradsky1TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E42C,accidentalWyschnegradsky2TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E42D,accidentalWyschnegradsky3TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E42E,accidentalWyschnegradsky4TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E42F,accidentalWyschnegradsky5TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E430,accidentalWyschnegradsky6TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E430,accidentalWyschnegradsky6TwelfthsFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E431,accidentalWyschnegradsky7TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E432,accidentalWyschnegradsky8TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E433,accidentalWyschnegradsky9TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E434,accidentalWyschnegradsky10TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E435,accidentalWyschnegradsky11TwelfthsFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E440,accidentalBuyukMucennebFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E441,accidentalKucukMucennebFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E442,accidentalBakiyeFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E443,accidentalKomaFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E444,accidentalKomaSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E445,accidentalBakiyeSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E446,accidentalKucukMucennebSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E447,accidentalBuyukMucennebSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E450,accidental1CommaSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E451,accidental2CommaSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E452,accidental3CommaSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E453,accidental5CommaSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E454,accidental1CommaFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E455,accidental2CommaFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E456,accidental3CommaFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E457,accidental4CommaFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E460,accidentalKoron,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E461,accidentalSori,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E440,accidentalBuyukMucennebFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E441,accidentalKucukMucennebFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E442,accidentalBakiyeFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E443,accidentalKomaFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E444,accidentalKomaSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E445,accidentalBakiyeSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E446,accidentalKucukMucennebSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E447,accidentalBuyukMucennebSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E450,accidental1CommaSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E451,accidental2CommaSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E452,accidental3CommaSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E453,accidental5CommaSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E454,accidental1CommaFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E455,accidental2CommaFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E456,accidental3CommaFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E457,accidental4CommaFlat,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E460,accidentalKoron,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E461,accidentalSori,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E470,accidentalXenakisOneThirdToneSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E471,accidentalXenakisTwoThirdTonesSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E472,accidentalQuarterToneSharpBusotti,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E473,accidentalSharpOneHorizontalStroke,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E474,accidentalThreeQuarterTonesSharpBusotti,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E472,accidentalQuarterToneSharpBusotti,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E473,accidentalSharpOneHorizontalStroke,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E474,accidentalThreeQuarterTonesSharpBusotti,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E475,accidentalQuarterToneSharpWiggle,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E476,accidentalTavenerSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E477,accidentalTavenerFlat,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E478,accidentalQuarterToneFlatPenderecki,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E478,accidentalQuarterToneFlatPenderecki,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E479,accidentalCommaSlashUp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E47A,accidentalCommaSlashDown,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E47B,accidentalWilsonPlus,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E47C,accidentalWilsonMinus,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E47D,accidentalLargeDoubleSharp,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E47E,accidentalQuarterToneSharp4,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E47F,accidentalQuarterToneFlat4,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E480,accidentalQuarterToneFlatFilledReversed,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E481,accidentalSharpReversed,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E482,accidentalNaturalReversed,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E483,accidentalDoubleFlatReversed,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E484,accidentalFlatTurned,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E485,accidentalDoubleFlatTurned,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E486,accidentalThreeQuarterTonesFlatGrisey,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E47D,accidentalLargeDoubleSharp,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E47E,accidentalQuarterToneSharp4,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E47F,accidentalQuarterToneFlat4,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E480,accidentalQuarterToneFlatFilledReversed,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E481,accidentalSharpReversed,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E482,accidentalNaturalReversed,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E483,accidentalDoubleFlatReversed,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E484,accidentalFlatTurned,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E485,accidentalDoubleFlatTurned,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E486,accidentalThreeQuarterTonesFlatGrisey,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E487,accidentalThreeQuarterTonesFlatTartini,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E488,accidentalQuarterToneFlatVanBlankenburg,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E489,accidentalThreeQuarterTonesFlatCouper,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48A,accidentalOneThirdToneSharpFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48B,accidentalOneThirdToneFlatFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48C,accidentalTwoThirdTonesSharpFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48D,accidentalTwoThirdTonesFlatFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48E,accidentalOneQuarterToneSharpFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E48F,accidentalOneQuarterToneFlatFerneyhough,Accidentals,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E48A,accidentalOneThirdToneSharpFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E48B,accidentalOneThirdToneFlatFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E48C,accidentalTwoThirdTonesSharpFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E48D,accidentalTwoThirdTonesFlatFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E48E,accidentalOneQuarterToneSharpFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E48F,accidentalOneQuarterToneFlatFerneyhough,Accidentals,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4A0,articAccentAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4A1,articAccentBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4A2,articStaccatoAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17097,8 +17097,8 @@ Music,U+E4A8,articStaccatissimoWedgeAbove,"Articulation, holds and rests","pen p
 Music,U+E4A9,articStaccatissimoWedgeBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4AA,articStaccatissimoStrokeAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4AB,articStaccatissimoStrokeBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4AC,articMarcatoAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4AD,articMarcatoBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4AC,articMarcatoAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4AD,articMarcatoBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4AE,articMarcatoStaccatoAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4AF,articMarcatoStaccatoBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4B0,articAccentStaccatoAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17115,59 +17115,59 @@ Music,U+E4BA,articLaissezVibrerAbove,"Articulation, holds and rests","pen path d
 Music,U+E4BB,articLaissezVibrerBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4BC,articMarcatoTenutoAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4BD,articMarcatoTenutoBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C0,fermataAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C1,fermataBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C2,fermataVeryShortAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C3,fermataVeryShortBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C4,fermataShortAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C5,fermataShortBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C6,fermataLongAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C7,fermataLongBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C8,fermataVeryLongAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4C9,fermataVeryLongBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4C0,fermataAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C1,fermataBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C2,fermataVeryShortAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C3,fermataVeryShortBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C4,fermataShortAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C5,fermataShortBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C6,fermataLongAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C7,fermataLongBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C8,fermataVeryLongAbove,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4C9,fermataVeryLongBelow,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4CA,fermataLongHenzeAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4CB,fermataLongHenzeBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4CC,fermataShortHenzeAbove,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4CD,fermataShortHenzeBelow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4CE,breathMarkComma,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4CF,breathMarkTick,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4CE,breathMarkComma,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4CF,breathMarkTick,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4D0,breathMarkUpbow,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4D1,caesura,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4D2,caesuraThick,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4D2,caesuraThick,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4D3,caesuraShort,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4D4,caesuraCurved,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4D5,breathMarkSalzedo,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4D6,curlewSign,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4D7,caesuraSingleStroke,"Articulation, holds and rests","pen path drawn for four brush fonts, from its name",
-Music,U+E4E0,restMaxima,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E1,restLonga,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E2,restDoubleWhole,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E3,restWhole,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E4,restHalf,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E5,restQuarter,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E6,rest8th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E7,rest16th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E8,rest32nd,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4E9,rest64th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4EA,rest128th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4EB,rest256th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4EC,rest512th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4ED,rest1024th,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4E0,restMaxima,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E1,restLonga,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E2,restDoubleWhole,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E3,restWhole,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E4,restHalf,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E5,restQuarter,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E6,rest8th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E7,rest16th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E8,rest32nd,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4E9,rest64th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4EA,rest128th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4EB,rest256th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4EC,rest512th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4ED,rest1024th,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4EE,restHBar,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4EF,restHBarLeft,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4F0,restHBarMiddle,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E4F1,restHBarRight,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4F2,restQuarterOld,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4F3,restDoubleWholeLegerLine,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4F4,restWholeLegerLine,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E4F5,restHalfLegerLine,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E4F2,restQuarterOld,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4F3,restDoubleWholeLegerLine,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4F4,restWholeLegerLine,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E4F5,restHalfLegerLine,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E4F6,restQuarterZ,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E500,repeat1Bar,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E501,repeat2Bars,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E502,repeat4Bars,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E503,repeatBarUpperDot,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E504,repeatBarSlash,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E505,repeatBarLowerDot,"Articulation, holds and rests","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E500,repeat1Bar,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E501,repeat2Bars,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E502,repeat4Bars,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E503,repeatBarUpperDot,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E504,repeatBarSlash,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E505,repeatBarLowerDot,"Articulation, holds and rests","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E510,ottava,"Octaves, loudness and lyrics",the font's own letters and figures,
 Music,U+E511,ottavaAlta,"Octaves, loudness and lyrics",the font's own letters and figures,
 Music,U+E512,ottavaBassa,"Octaves, loudness and lyrics",the font's own letters and figures,
@@ -17232,21 +17232,21 @@ Music,U+E552,lyricsElisionWide,"Octaves, loudness and lyrics","pen path drawn fo
 Music,U+E553,lyricsHyphenBaseline,"Octaves, loudness and lyrics","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E554,lyricsHyphenBaselineNonBreaking,"Octaves, loudness and lyrics","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E555,lyricsTextRepeat,"Octaves, loudness and lyrics","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E560,graceNoteAcciaccaturaStemUp,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E561,graceNoteAcciaccaturaStemDown,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E562,graceNoteAppoggiaturaStemUp,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E563,graceNoteAppoggiaturaStemDown,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E560,graceNoteAcciaccaturaStemUp,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E561,graceNoteAcciaccaturaStemDown,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E562,graceNoteAppoggiaturaStemUp,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E563,graceNoteAppoggiaturaStemDown,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E564,graceNoteSlashStemUp,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E565,graceNoteSlashStemDown,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E566,ornamentTrill,Ornaments,the font's own letters and figures,
-Music,U+E567,ornamentTurn,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E567,ornamentTurn,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E568,ornamentTurnInverted,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E569,ornamentTurnSlash,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E569,ornamentTurnSlash,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E56A,ornamentTurnUp,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E56B,ornamentTurnUpS,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E56C,ornamentShortTrill,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E56D,ornamentMordent,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E56E,ornamentTremblement,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E56C,ornamentShortTrill,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E56D,ornamentMordent,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E56E,ornamentTremblement,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E56F,ornamentHaydn,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E570,ornamentPortDeVoixV,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E571,ornamentRightFacingHalfCircle,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17265,7 +17265,7 @@ Music,U+E57D,ornamentDoubleObliqueLinesBeforeNote,Ornaments,"pen path drawn for 
 Music,U+E57E,ornamentDoubleObliqueLinesAfterNote,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E57F,ornamentObliqueLineHorizBeforeNote,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E580,ornamentObliqueLineHorizAfterNote,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E581,ornamentComma,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E581,ornamentComma,Ornaments,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E582,ornamentShake3,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E583,ornamentVerticalLine,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E584,ornamentShakeMuffat1,Ornaments,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17384,8 +17384,8 @@ Music,U+E608,windMultiphonicsWhiteStem,Ways of playing,"pen path drawn for four 
 Music,U+E609,windMultiphonicsBlackWhiteStem,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E60A,windMouthpiecePop,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E60B,windRimOnly,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E610,stringsDownBow,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E611,stringsDownBowTurned,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E610,stringsDownBow,Ways of playing,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E611,stringsDownBowTurned,Ways of playing,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E612,stringsUpBow,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E613,stringsUpBowTurned,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E614,stringsHarmonic,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17441,7 +17441,7 @@ Music,U+E651,keyboardPedalP,Ways of playing,the font's own letters and figures,
 Music,U+E652,keyboardPedalE,Ways of playing,the font's own letters and figures,
 Music,U+E653,keyboardPedalD,Ways of playing,the font's own letters and figures,
 Music,U+E654,keyboardPedalDot,Ways of playing,the font's own letters and figures,
-Music,U+E655,keyboardPedalUp,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E655,keyboardPedalUp,Ways of playing,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E656,keyboardPedalHalf,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E657,keyboardPedalUpNotch,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E658,keyboardPedalHyphen,Ways of playing,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17826,8 +17826,8 @@ Music,U+E844,guitarFadeOut,"Handbells, guitar, tuplets, conducting, accordion","
 Music,U+E845,guitarVolumeSwell,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E846,guitarStrumUp,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E847,guitarStrumDown,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E848,guitarBarreFull,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E849,guitarBarreHalf,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E848,guitarBarreFull,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E849,guitarBarreHalf,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E84A,guitarString10,"Handbells, guitar, tuplets, conducting, accordion",the font's own letters and figures,
 Music,U+E84B,guitarString11,"Handbells, guitar, tuplets, conducting, accordion",the font's own letters and figures,
 Music,U+E84C,guitarString12,"Handbells, guitar, tuplets, conducting, accordion",the font's own letters and figures,
@@ -17843,18 +17843,18 @@ Music,U+E857,fretboard6StringNut,"Handbells, guitar, tuplets, conducting, accord
 Music,U+E858,fretboardFilledCircle,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E859,fretboardX,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E85A,fretboardO,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E860,analyticsHauptstimme,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E861,analyticsNebenstimme,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E862,analyticsStartStimme,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E863,analyticsEndStimme,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E864,analyticsTheme,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E865,analyticsThemeRetrograde,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E866,analyticsThemeRetrogradeInversion,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E867,analyticsThemeInversion,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E868,analyticsTheme1,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E869,analyticsInversion1,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E86A,analyticsChoralmelodie,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E86B,analyticsHauptrhythmus,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E860,analyticsHauptstimme,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E861,analyticsNebenstimme,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E862,analyticsStartStimme,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E863,analyticsEndStimme,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E864,analyticsTheme,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E865,analyticsThemeRetrograde,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E866,analyticsThemeRetrogradeInversion,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E867,analyticsThemeInversion,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E868,analyticsTheme1,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E869,analyticsInversion1,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E86A,analyticsChoralmelodie,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E86B,analyticsHauptrhythmus,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E870,csymDiminished,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E871,csymHalfDiminished,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E872,csymAugmented,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17935,11 +17935,11 @@ Music,U+E8C9,accdnCombLH3RanksEmptySquare,"Handbells, guitar, tuplets, conductin
 Music,U+E8CA,accdnCombDot,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8CB,accdnPush,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8CC,accdnPull,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E8CD,accdnRicochet2,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E8CE,accdnRicochet3,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E8CF,accdnRicochet4,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E8D0,accdnRicochet5,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E8D1,accdnRicochet6,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E8CD,accdnRicochet2,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E8CE,accdnRicochet3,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E8CF,accdnRicochet4,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E8D0,accdnRicochet5,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
+Music,U+E8D1,accdnRicochet6,"Handbells, guitar, tuplets, conducting, accordion","written the way a hand copies music, for this font and Fieldhand",
 Music,U+E8D2,accdnRicochetStem2,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8D3,accdnRicochetStem3,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8D4,accdnRicochetStem4,"Handbells, guitar, tuplets, conducting, accordion","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -17962,8 +17962,8 @@ Music,U+E8F5,chantDivisioMaxima,Old notation,"pen path drawn for four brush font
 Music,U+E8F6,chantDivisioFinalis,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8F7,chantVirgula,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E8F8,chantCaesura,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E900,mensuralGclef,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E901,mensuralGclefPetrucci,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E900,mensuralGclef,Old notation,"written the way a hand copies music, for this font and Fieldhand",
+Music,U+E901,mensuralGclefPetrucci,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E902,chantFclef,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E903,mensuralFclef,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E904,mensuralFclefPetrucci,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18136,7 +18136,7 @@ Music,U+E9D6,chantAccentusAbove,Old notation,"pen path drawn for four brush font
 Music,U+E9D7,chantAccentusBelow,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E9D8,chantEpisema,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E9D9,chantAugmentum,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+E9E0,medRenFlatSoftB,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+E9E0,medRenFlatSoftB,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+E9E1,medRenFlatHardB,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E9E2,medRenNatural,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+E9E3,medRenSharpCroix,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18172,7 +18172,7 @@ Music,U+EA20,ornamentQuilisma,Old notation,"pen path drawn for four brush fonts,
 Music,U+EA21,ornamentOriscus,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA22,medRenLiquescenceCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA23,medRenPlicaCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA24,medRenGClefCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EA24,medRenGClefCMN,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+EA25,medRenPunctumCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA26,medRenLiquescentAscCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA27,medRenLiquescentDescCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18181,11 +18181,11 @@ Music,U+EA29,medRenStrophicusCMN,Old notation,"pen path drawn for four brush fon
 Music,U+EA2A,medRenOriscusCMN,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA30,daseianGraves1,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA31,daseianGraves2,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA32,daseianGraves3,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EA32,daseianGraves3,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+EA33,daseianGraves4,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA34,daseianFinales1,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA35,daseianFinales2,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA36,daseianFinales3,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EA36,daseianFinales3,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+EA37,daseianFinales4,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA38,daseianSuperiores1,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA39,daseianSuperiores2,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18193,7 +18193,7 @@ Music,U+EA3A,daseianSuperiores3,Old notation,"pen path drawn for four brush font
 Music,U+EA3B,daseianSuperiores4,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA3C,daseianExcellentes1,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA3D,daseianExcellentes2,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA3E,daseianExcellentes3,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EA3E,daseianExcellentes3,Old notation,"written the way a hand copies music, for this font and Fieldhand",
 Music,U+EA3F,daseianExcellentes4,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA40,daseianResidua1,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA41,daseianResidua2,Old notation,"pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18216,11 +18216,11 @@ Music,U+EA5F,figbass7Raised2,"Figured bass, functions and wavy lines",the font's
 Music,U+EA60,figbass8,"Figured bass, functions and wavy lines",the font's own letters and figures,
 Music,U+EA61,figbass9,"Figured bass, functions and wavy lines",the font's own letters and figures,
 Music,U+EA62,figbass9Raised,"Figured bass, functions and wavy lines",the font's own letters and figures,
-Music,U+EA63,figbassDoubleFlat,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA64,figbassFlat,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA65,figbassNatural,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA66,figbassSharp,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EA67,figbassDoubleSharp,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EA63,figbassDoubleFlat,"Figured bass, functions and wavy lines","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EA64,figbassFlat,"Figured bass, functions and wavy lines","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EA65,figbassNatural,"Figured bass, functions and wavy lines","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EA66,figbassSharp,"Figured bass, functions and wavy lines","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EA67,figbassDoubleSharp,"Figured bass, functions and wavy lines","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EA68,figbassBracketLeft,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA69,figbassBracketRight,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EA6A,figbassParensLeft,"Figured bass, functions and wavy lines","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18458,14 +18458,14 @@ Music,U+EB6C,arrowWhiteDown,"Newer signs: electronic music, lutes, dance steps, 
 Music,U+EB6D,arrowWhiteDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB6E,arrowWhiteLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB6F,arrowWhiteUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EB70,arrowOpenUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB71,arrowOpenUpRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB72,arrowOpenRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB73,arrowOpenDownRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB74,arrowOpenDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB75,arrowOpenDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB76,arrowOpenLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB77,arrowOpenUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
+Music,U+EB70,arrowOpenUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB71,arrowOpenUpRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB72,arrowOpenRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB73,arrowOpenDownRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB74,arrowOpenDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB75,arrowOpenDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB76,arrowOpenLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB77,arrowOpenUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EB78,arrowheadBlackUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB79,arrowheadBlackUpRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB7A,arrowheadBlackRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18482,14 +18482,14 @@ Music,U+EB84,arrowheadWhiteDown,"Newer signs: electronic music, lutes, dance ste
 Music,U+EB85,arrowheadWhiteDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB86,arrowheadWhiteLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EB87,arrowheadWhiteUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EB88,arrowheadOpenUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB89,arrowheadOpenUpRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8A,arrowheadOpenRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8B,arrowheadOpenDownRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8C,arrowheadOpenDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8D,arrowheadOpenDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8E,arrowheadOpenLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
-Music,U+EB8F,arrowheadOpenUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","drawn for this file, from its name",
+Music,U+EB88,arrowheadOpenUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB89,arrowheadOpenUpRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8A,arrowheadOpenRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8B,arrowheadOpenDownRight,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8C,arrowheadOpenDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8D,arrowheadOpenDownLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8E,arrowheadOpenLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EB8F,arrowheadOpenUpLeft,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EB90,staffPosRaise1,"Newer signs: electronic music, lutes, dance steps, more accidentals","moves the next sign up or down, or blank",
 Music,U+EB91,staffPosRaise2,"Newer signs: electronic music, lutes, dance steps, more accidentals","moves the next sign up or down, or blank",
 Music,U+EB92,staffPosRaise3,"Newer signs: electronic music, lutes, dance steps, more accidentals","moves the next sign up or down, or blank",
@@ -18555,12 +18555,12 @@ Music,U+EBE6,luteItalianFret6,"Newer signs: electronic music, lutes, dance steps
 Music,U+EBE7,luteItalianFret7,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+EBE8,luteItalianFret8,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+EBE9,luteItalianFret9,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
-Music,U+EBEA,luteItalianTempoFast,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EBEA,luteItalianTempoFast,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EBEB,luteItalianTempoSomewhatFast,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EBEC,luteItalianTempoNeitherFastNorSlow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EBED,luteItalianTempoSlow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EBEC,luteItalianTempoNeitherFastNorSlow,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EBED,luteItalianTempoSlow,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EBEE,luteItalianTempoVerySlow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EBEF,luteItalianTimeTriple,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EBEF,luteItalianTimeTriple,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EBF0,luteItalianClefFFaUt,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EBF1,luteItalianClefCSolFaUt,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EBF2,luteItalianTremolo,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18634,7 +18634,7 @@ Music,U+EC54,smnHistorySharp,"Newer signs: electronic music, lutes, dance steps,
 Music,U+EC55,smnHistoryDoubleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EC56,smnHistoryFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EC57,smnHistoryDoubleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EC58,smnNatural,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EC58,smnNatural,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EC59,smnSharpDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EC5A,smnSharpWhiteDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EC60,miscDoNotPhotocopy,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18658,33 +18658,33 @@ Music,U+EC95,octaveBaselineM,"Newer signs: electronic music, lutes, dance steps,
 Music,U+EC96,octaveSuperscriptM,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+EC97,octaveBaselineV,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+EC98,octaveSuperscriptV,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
-Music,U+ECA0,metNoteDoubleWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA1,metNoteDoubleWholeSquare,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA2,metNoteWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA3,metNoteHalfUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA4,metNoteHalfDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA5,metNoteQuarterUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA6,metNoteQuarterDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA7,metNote8thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA8,metNote8thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECA9,metNote16thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAA,metNote16thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAB,metNote32ndUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAC,metNote32ndDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAD,metNote64thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAE,metNote64thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECAF,metNote128thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB0,metNote128thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB1,metNote256thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB2,metNote256thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB3,metNote512thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB4,metNote512thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB5,metNote1024thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECB6,metNote1024thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+ECA0,metNoteDoubleWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA1,metNoteDoubleWholeSquare,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA2,metNoteWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA3,metNoteHalfUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA4,metNoteHalfDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA5,metNoteQuarterUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA6,metNoteQuarterDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA7,metNote8thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA8,metNote8thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECA9,metNote16thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAA,metNote16thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAB,metNote32ndUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAC,metNote32ndDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAD,metNote64thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAE,metNote64thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECAF,metNote128thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB0,metNote128thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB1,metNote256thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB2,metNote256thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB3,metNote512thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB4,metNote512thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB5,metNote1024thUp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECB6,metNote1024thDown,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ECB7,metAugmentationDot,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ECC0,figbass7Diminished,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
-Music,U+ECC1,figbassTripleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, from its name",
-Music,U+ECC2,figbassTripleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, from its name",
+Music,U+ECC1,figbassTripleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECC2,figbassTripleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ECD0,noteShapeRoundDoubleWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ECD1,noteShapeSquareDoubleWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ECD2,noteShapeTriangleRightDoubleWhole,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18709,8 +18709,8 @@ Music,U+ECE6,timeSig6Turned,"Newer signs: electronic music, lutes, dance steps, 
 Music,U+ECE7,timeSig7Turned,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECE8,timeSig8Turned,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECE9,timeSig9Turned,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
-Music,U+ECEA,timeSigCommonTurned,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECEB,timeSigCutCommonTurned,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+ECEA,timeSigCommonTurned,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECEB,timeSigCutCommonTurned,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ECF0,timeSig0Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECF1,timeSig1Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECF2,timeSig2Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
@@ -18721,8 +18721,8 @@ Music,U+ECF6,timeSig6Reversed,"Newer signs: electronic music, lutes, dance steps
 Music,U+ECF7,timeSig7Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECF8,timeSig8Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ECF9,timeSig9Reversed,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
-Music,U+ECFA,timeSigCommonReversed,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ECFB,timeSigCutCommonReversed,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+ECFA,timeSigCommonReversed,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ECFB,timeSigCutCommonReversed,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ED00,functionMUpper,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ED01,functionMLower,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ED02,functionNUpperSuperscript,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
@@ -18758,15 +18758,15 @@ Music,U+ED2B,fingeringRightBracket,"Newer signs: electronic music, lutes, dance 
 Music,U+ED2C,fingeringSeparatorMiddleDot,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED2D,fingeringSeparatorMiddleDotWhite,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED2E,fingeringSeparatorSlash,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED30,accidentalDoubleFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED31,accidentalThreeQuarterTonesFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED32,accidentalFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED33,accidentalQuarterToneFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED34,accidentalNaturalArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED35,accidentalQuarterToneSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED36,accidentalSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED37,accidentalThreeQuarterTonesSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED38,accidentalDoubleSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+ED30,accidentalDoubleFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED31,accidentalThreeQuarterTonesFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED32,accidentalFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED33,accidentalQuarterToneFlatArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED34,accidentalNaturalArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED35,accidentalQuarterToneSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED36,accidentalSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED37,accidentalThreeQuarterTonesSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED38,accidentalDoubleSharpArabic,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ED40,articSoftAccentAbove,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED41,articSoftAccentBelow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED42,articSoftAccentStaccatoAbove,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18775,29 +18775,29 @@ Music,U+ED44,articSoftAccentTenutoAbove,"Newer signs: electronic music, lutes, d
 Music,U+ED45,articSoftAccentTenutoBelow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED46,articSoftAccentTenutoStaccatoAbove,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+ED47,articSoftAccentTenutoStaccatoBelow,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED50,accidentalRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED51,accidentalLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED52,accidentalFlatRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED53,accidentalFlatLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED54,accidentalNaturalRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED55,accidentalNaturalLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED56,accidentalSharpRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED57,accidentalSharpLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED58,accidentalOneQuarterToneSharpStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED59,accidentalOneQuarterToneFlatStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED5A,accidentalThreeQuarterTonesSharpStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED5B,accidentalFlatRepeatedSpaceStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED5C,accidentalFlatRepeatedLineStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED5D,accidentalSharpRepeatedSpaceStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED5E,accidentalSharpRepeatedLineStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED60,csymAccidentalFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED61,csymAccidentalNatural,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED62,csymAccidentalSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED63,csymAccidentalDoubleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED64,csymAccidentalDoubleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED65,csymAccidentalTripleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED66,csymAccidentalTripleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+ED70,indianDrumClef,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+ED50,accidentalRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED51,accidentalLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED52,accidentalFlatRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED53,accidentalFlatLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED54,accidentalNaturalRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED55,accidentalNaturalLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED56,accidentalSharpRaisedStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED57,accidentalSharpLoweredStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED58,accidentalOneQuarterToneSharpStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED59,accidentalOneQuarterToneFlatStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED5A,accidentalThreeQuarterTonesSharpStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED5B,accidentalFlatRepeatedSpaceStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED5C,accidentalFlatRepeatedLineStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED5D,accidentalSharpRepeatedSpaceStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED5E,accidentalSharpRepeatedLineStockhausen,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED60,csymAccidentalFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED61,csymAccidentalNatural,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED62,csymAccidentalSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED63,csymAccidentalDoubleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED64,csymAccidentalDoubleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED65,csymAccidentalTripleSharp,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED66,csymAccidentalTripleFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+ED70,indianDrumClef,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+ED80,fingering0Italic,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ED81,fingering1Italic,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
 Music,U+ED82,fingering2Italic,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,
@@ -18822,8 +18822,8 @@ Music,U+EDA4,kahnJumpTogether,"Newer signs: electronic music, lutes, dance steps
 Music,U+EDA5,kahnJumpApart,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDA6,kahnBrushForward,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDA7,kahnBrushBackward,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EDA8,kahnGraceTap,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EDA9,kahnFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EDA8,kahnGraceTap,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EDA9,kahnFlat,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EDAA,kahnHeel,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDAB,kahnToe,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDAC,kahnKneeOutward,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
@@ -18892,8 +18892,8 @@ Music,U+EDEA,kahnWingChange,"Newer signs: electronic music, lutes, dance steps, 
 Music,U+EDEB,kahnDoubleWing,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDEC,kahnOverTheTop,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDED,kahnOverTheTopTap,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EDEE,kahnLeftFoot,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
-Music,U+EDEF,kahnRightFoot,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
+Music,U+EDEE,kahnLeftFoot,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
+Music,U+EDEF,kahnRightFoot,"Newer signs: electronic music, lutes, dance steps, more accidentals","written the way a hand copies music, for this font and Fieldhand",
 Music,U+EDF0,kahnLeftTurn,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EDF1,kahnRightTurn,"Newer signs: electronic music, lutes, dance steps, more accidentals","pen path drawn for four brush fonts, after a printed picture of Bravura",yes
 Music,U+EE00,organGermanCUpper,"Newer signs: electronic music, lutes, dance steps, more accidentals",the font's own letters and figures,

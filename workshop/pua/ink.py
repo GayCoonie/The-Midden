@@ -5,7 +5,7 @@ import letters as L
 PR=dict(re.findall(r'^(\w+)="([^"]*)"',open(__import__('os').environ.get('WS','/home/claude/w')+'/code/params.sh').read(),re.M))
 SX={'W':1.0,'R':1.12}; HAND=os.environ.get('HAND','')      # goth or insular
 if HAND: import hands
-NOHAND={*range(0xE770,0xE780),*range(0xF1990,0xF19A0)}      # signs that meet end to end
+NOHAND={*range(0xE770,0xE780),*range(0xF1990,0xF19A0),0xED3A}      # signs that meet end to end
 def ink(st,cs,cls='SCR'):
     recs=[]
     for c in cs:

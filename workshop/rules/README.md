@@ -53,7 +53,8 @@ The programs expect to lie in `/home/claude/w/rules`, beside the workspace that 
 | `rescore.py`, `errs.py SOURCE:SCRIPT N` | The same with words and longer random texts, and the commonest mistakes |
 | `dicttest.py DIRECTORY/test.json` | The same with the words that `dicts.py` kept back from the lessons |
 | `everyword.py WORDS.json DIRECTORY` | Every word of the dictionaries, one by one. It writes down the ones that come out wrong |
-| `final.py W 1` | Compares a finished font with all its sources, shapes and places. Volume 1 is `Regular`, 2 is `Old`, 6 is `Signs`. `report.py` turns the results into the table in CHECKS.md |
+| `final.py W 1` | Compares a finished font with all its sources, shapes and places. Volume 1 is `Regular`, 2 is `Old`, 6 is `Signs`. `report.py` turns the results into the table in CHECKS.md. Since version 1.510 it also takes apart the syllables that `rulefix.py` put together as one glyph, and prints the counts |
+| `gridall.py`, `dictwords.py` | Give a finished font every short syllable of 32 scripts, or the words of a JSON file (`WORDS`), and count the forms that differ |
 | `sheet.py W 1 OUT.png` | A picture of the old and the new font side by side |
 | `audit_main.py W 1`, `audit_rebuilt.py` | Look for widths and outline points of the source fonts in the finished files |
 | `widthcheck.py W 1` | Lists letters whose cell came out far narrower or wider than in the source |
@@ -69,3 +70,5 @@ The programs expect to lie in `/home/claude/w/rules`, beside the workspace that 
 ## Repairs since version 1.500
 
 `fixrules.py` repairs some stored rules while a font is being built, and leaves the files in `sol` alone: vowel signs in Lao that counted as letters, vowels beside a tone in Miao, and 1,708 pairs of a letter and a sign, most of them in Telugu, that no lesson had contained. Its lists are in `repairs`. `rooms.py` in `workshop/code` gives letters that hang from a line enough room below it, which Punjabi, Newa and Modi needed.
+
+For version 1.510, `workshop/pua/places` mends what these rules still get wrong, in the finished font: tones and vowels in Miao, Batak and Phags-pa, and single syllables of 40 scripts. [BUILD.md](../../docs/BUILD.md#repairs-of-version-1510) says how.

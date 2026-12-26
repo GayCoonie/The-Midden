@@ -70,7 +70,12 @@ The whole branch `main` is about 1.6 GB. `git clone --depth 1 --single-branch ht
 
 ## Good to know
 
-- This is version 1.500 of Wodewose and Ringmend and version 1.000 of Wuduwasa. New since 1.320 are Wuduwasa, the private-use characters with their four files, and a new hand for Wodewose: until now only its Latin letters were blackletter, and every other script was plain. If you liked it better plain, [version 1.320](https://github.com/GayCoonie/The-Midden/releases/tag/v1.320) stays where it is. Letters that readers of the fonts had stumbled over were mended in all three.
+- This is version 1.510 of Wodewose and Ringmend and version 1.010 of Wuduwasa. It repairs what was wrong in [version 1.500](https://github.com/GayCoonie/The-Midden/releases/tag/v1.500), which stays where it is:
+  - Letters with a stroke that was missing or in the wrong place, in Yi, Vai, Bamum, Osage, Pahawh Hmong, cuneiform, Bopomofo and others, and C, S and Z of Standard Galactic.
+  - Letters that joined wrongly, above all in Miao, Batak and Phags-pa.
+  - Room between letters. Hindi words such as किंतु and चिंता fell apart in all versions until now, Persian noughts were too narrow, and a common Chakma sign ran into the next letter.
+  - Icons, emoji and music signs are written with strokes of the pen now. Until then many were filled areas that looked traced. Words on them, such as ATM, are in each font's own letters.
+- Until version 1.320 only the Latin letters of Wodewose were blackletter, and every other script was plain. If you liked it better that way, [version 1.320](https://github.com/GayCoonie/The-Midden/releases/tag/v1.320) stays where it is, too.
 - 894 characters follow the 16-pixel drawings of GNU Unifont, because no other free drawing of them turned up. 360 seals are pieced together from other seals.
 - [KNOWN-BUGS.md](docs/KNOWN-BUGS.md) lists what is still wrong.
 - No person who writes these scripts has proofread them yet, and nobody who uses the invented ones has. [CHECKS.md](docs/CHECKS.md) says what was tested and what was not.

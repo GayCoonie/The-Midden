@@ -3,7 +3,7 @@ import sys,os,json,re,pickle,hashlib; sys.path.insert(0,'/home/claude/w/code'); 
 from collections import Counter,OrderedDict,defaultdict
 from fontTools.ttLib import TTFont
 from ucd import *
-F='/home/claude/w/fonts/'; O='/home/claude/w/docs/'; S=json.load(open('/home/claude/w/out/sources.json')); n=lambda k:format(S[k],','); SIGNS=sum(v=='sign' for v in json.load(open('/home/claude/w/out/geo_kind.json')).values())
+F='/home/claude/w/fonts/'; O='/home/claude/w/docs/'; S=json.load(open('/home/claude/w/out/sources.json')); n=lambda k:format(S[k],','); SIGNS=sum(v=='sign' for v in json.load(open('/home/claude/w/out/geo_kind.json')).values())+len(json.load(open('/home/claude/w/out/redrawn1510.json')))
 FILES=['-Regular','Old-Regular','HanA-Regular','HanB-Regular','HanC-Regular','Signs-Regular','Duployan-Regular','-Variable','-Color','-ColorFlat']; VN={'-Regular':'(main)','Old-Regular':'Old','HanA-Regular':'Han A','HanB-Regular':'Han B','HanC-Regular':'Han C','Signs-Regular':'Signs','Duployan-Regular':'Duployan'}
 def w(name,t): open(O+name,'w',encoding='utf8').write(t.strip()+'\n'); print(name,len(t))
 COPY='''Copyright 2026 The Wodewose Project Authors (Coonie)
@@ -300,7 +300,7 @@ The private-use characters have pen paths that were drawn for the brush fonts of
 | [Fairfax HD](https://github.com/kreativekorp/open-relay) by Kreative Software | 5,219 in `Regular` | Lines, read from printed pictures of its signs for 49 invented scripts and other small sets, and its list of names | SIL OFL 1.1 |
 | Proposals to the [Under-ConScript Unicode Registry](https://www.kreativekorp.com/ucsur/) by jan Lepeka and Rebecca Bettencourt | 251 in `Regular` | Sitelen Pona and Titi Pula, drawn with pictures of the pages at hand, and their names | |
 | [Junicode](https://github.com/psb1558/Junicode-font) by Peter S. Baker | 61 in `Scholar`, 45 of them also in `Regular` | Drawn with pictures of the table in its manual at hand. The other signs of `Scholar` are our own letters with accents, hooks and strokes | SIL OFL 1.1 |
-| [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg | 2,335 in `Music` | Lines, read from printed pictures of its signs. The measurements in the `.json` file come from our finished drawings. The other 601 signs are our own letters and figures or were drawn from their names | SIL OFL 1.1 |
+| [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg | 1,949 in `Music` | Lines, read from printed pictures of its signs. The measurements in the `.json` file come from our finished drawings. The other 987 signs are our own letters and figures, were drawn from their names, or are written the way a hand copies music | SIL OFL 1.1 |
 | [Font Awesome Free](https://fontawesome.com) by Fonticons, Inc. | 445 logos, on 685 icons in `Code` and `CodeMono` | Brand logos, written again after printed pictures of its brand icons | CC BY 4.0 |
 | [Font Logos](https://github.com/lukas-w/font-logos) | 130 logos, on 149 icons in `Code` and `CodeMono` | The same | The Unlicense |
 | [Nerd Fonts](https://www.nerdfonts.com) 3 | 10,379 places in `Code` and `CodeMono` | The names and places of the icons. The other 9,545 icons were drawn from their names, about 550 of them logos drawn from memory. No icon font was opened | |
@@ -321,7 +321,7 @@ About 900 signs with thin or tiny details came out wrong that way. Those were pa
 
 ## How the rules and widths were made
 
-Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of each font. `workshop/rules` has the programs, the rules, and a README that says more. In version 1.100, those tables were taken over from the source fonts.
+Since version 1.200, the rules that join and stack letters, the places of accents and vowel signs, and the widths of letters are this project's own. A program gave texts to each source font, looked at which glyphs came out and where they stood, and fitted rules and places to that. It did not open the tables of the source fonts that hold these things. Letter widths come from the ink of each font. `workshop/rules` has the programs, the rules, and a README that says more. For version 1.510, syllables that still came out wrong were typed in the source font and in ours, and `workshop/pua/places` mends them with the glyphs of our own font. 81 forms of signs that no text had shown got the room that they take in a line of the source font. In version 1.100, those tables were taken over from the source fonts.
 
 Duployan shorthand is the exception. In version 1.300 its two files had rules that were found the same way, and 1 of 40 random words came out wrong. Since version 1.310 the program that David Corbett wrote for his own Duployan fonts makes the rules for ours. It is under the Apache License 2.0, and it measures our ink, not his. `workshop/duployan` has his files, ours, and a README.
 
@@ -330,7 +330,7 @@ Duployan shorthand is the exception. In version 1.300 its two files had rules th
 | What | Characters |
 | --- | ---: |
 | Latin, Greek and Cyrillic letters, figures and punctuation, typed out as point recipes | %s |
-| Symbols drawn stroke by stroke, such as the asteroids and the signs of alchemy | %d |
+| Symbols drawn stroke by stroke, such as the asteroids, the signs of alchemy and the clefs | %d |
 | Accented letters, small capitals, letterlike symbols and the like, built from those | %s |
 | Hangul syllables and jamo, from an original set of parts | %s |
 | Box drawing, blocks, braille, tally marks and other shapes that follow a rule | %s |
@@ -350,7 +350,7 @@ Alternates, ornaments, eyes, ears, faces, Lombardic capitals and everything else
 - The Baravu Tulu font, because its repository has no licence.
 - The JSesh and Unicodia hieroglyphs, because their licences do not fit the OFL.
 - The Tifinagh in the merged Noto font. It has a Tuareg variant in which two pairs of letters look the same, so these fonts follow Noto Sans Tifinagh.
-- The font file of Fieldhand, the brush font in progress in Coonie's Font Workshop. It gave this project the idea of a brush engine. Since version 1.500 the two projects share the pen paths of the private-use characters and tell each other about mistakes, but each font has its own letters and its own ink.
+- The font file of Fieldhand, the brush font in progress in Coonie's Font Workshop. It gave this project the idea of a brush engine. Since version 1.500 the two projects share the pen paths of the private-use characters, since 1.510 also the lines of the common music signs and the programs that mend syllables, and they tell each other about mistakes. Each font has its own letters and its own ink.
 
 ## The licence of the result
 

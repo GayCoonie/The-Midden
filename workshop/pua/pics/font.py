@@ -90,12 +90,20 @@ def strokes(res,st,k=U,y0=342,x0=0,small=250):
 def lay(st,text,**kw):
     h=Hook(st); kit.HOOK['T']=h.text; kit.HOOK['U']=h.pic; r=resolve(scene(text)); return strokes(r,st,**kw)
 MORE={'W':' R='+os.environ.get('NIB','12.5'),'R':''}      # a somewhat thicker nib, so that lines that run along it stay visible
+def byhand(L,st,amount=1.15):
+    """large solid areas are written with strokes of the pen (written/written.py), not painted up to a clean edge"""
+    import zlib
+    if '/home/claude/w/pua/written' not in sys.path: sys.path.append('/home/claude/w/pua/written')
+    import written
+    if not written.big(L): return L
+    return written.rewrite(L,zlib.crc32(repr([(round(q.p[0][0]),round(q.p[0][1]),len(q.p)) for q in L[:6]]).encode())&0xffffff,st,amount)
 def inkall(st,D,tag='pc',cls='SYM'):
     """{key: strokes} -> {key: outline}"""
     if st=='R':      # Ringmend's bands would cut a small letter or a thin line to pieces: lines under 50 units stay whole
         for L in D.values():
             for q in L:
                 if q.kind==STROKE and np.mean([p[2] for p in q.p])*HS[st]<25 or q.kind==DOT and q.p[0][2]<17: q.fl|=PLAIN
+    if not os.environ.get('PAINTED'): D={c:byhand(L,st) for c,L in D.items()}
     ks=list(D); return dict(zip(ks,[None]*len(ks)))|run(st,[pack(c,D[c],1000) for c in ks],PR[cls+st]+MORE[st]+' AXIS=0',f'/tmp/{tag}{st}{HAND}{os.getpid()}')
 def flat(text,ctx,x,y,s):
     """a quick view in colour, without ink"""

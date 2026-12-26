@@ -9,14 +9,14 @@ For single characters, see `coverage-by-character.csv`, which has a row for each
 | Where the pen path came from | Characters |
 | --- | ---: |
 | GlyphWiki | 112,571 |
-| Noto | 26,973 |
+| Noto | 26,929 |
 | Original Hangul design | 11,620 |
 | Kaiyuan Small Seal | 10,968 |
 | New Gardiner | 3,430 |
 | Built from hand-drawn letters | 2,214 |
 | Drawn by rule | 1,394 |
 | Unifont pixels | 894 |
-| Drawn by hand for this font | 682 |
+| Drawn by hand for this font | 726 |
 | Aegyptus | 549 |
 | Fairfax HD | 548 |
 | Assembled from seal parts | 360 |
@@ -267,7 +267,7 @@ The names and places follow the chart of [Catrinity](https://catrinity-font.de) 
 | Box Drawing | U+2500 | 128 | (main) | drawn by rule |
 | Block Elements | U+2580 | 32 | (main) | drawn by rule |
 | Geometric Shapes | U+25A0 | 96 | (main) | Noto |
-| Miscellaneous Symbols | U+2600 | 256 | (main) | Noto 255, composed or drawn for this font 1 |
+| Miscellaneous Symbols | U+2600 | 256 | (main) | Noto 254, composed or drawn for this font 1, drawn by hand for this font 1 |
 | Dingbats | U+2700 | 192 | (main) | Noto 162, built from hand-drawn letters 30 |
 | Miscellaneous Mathematical Symbols-A | U+27C0 | 48 | (main) | Noto |
 | Supplemental Arrows-A | U+27F0 | 16 | (main) | Noto |
@@ -275,7 +275,7 @@ The names and places follow the chart of [Catrinity](https://catrinity-font.de) 
 | Supplemental Arrows-B | U+2900 | 128 | (main) | Noto |
 | Miscellaneous Mathematical Symbols-B | U+2980 | 128 | (main) | Noto |
 | Supplemental Mathematical Operators | U+2A00 | 256 | (main) | Noto 253, built from hand-drawn letters 3 |
-| Miscellaneous Symbols and Arrows | U+2B00 | 254 | (main) | Noto 253, drawn by hand for this font 1 |
+| Miscellaneous Symbols and Arrows | U+2B00 | 254 | (main) | Noto 251, drawn by hand for this font 3 |
 | Glagolitic | U+2C00 | 96 | Old | Noto 94, composed or drawn for this font 2 |
 | Latin Extended-C | U+2C60 | 32 | (main) | Noto 22, built from hand-drawn letters 10 |
 | Coptic | U+2C80 | 123 | (main) | Noto |
@@ -472,7 +472,7 @@ The names and places follow the chart of [Catrinity](https://catrinity-font.de) 
 | Miscellaneous Symbols Supplement | U+1CEC0 | 53 | (main) | drawn by hand for this font |
 | Znamenny Musical Notation | U+1CF00 | 185 | (main) | Noto |
 | Byzantine Musical Symbols | U+1D000 | 246 | (main) | Noto |
-| Musical Symbols | U+1D100 | 248 | (main) | Noto 225, composed or drawn for this font 12, built from hand-drawn letters 8, Bravura 3 |
+| Musical Symbols | U+1D100 | 248 | (main) | Noto 184, drawn by hand for this font 41, composed or drawn for this font 12, built from hand-drawn letters 8 |
 | Ancient Greek Musical Notation | U+1D200 | 70 | Old | Noto |
 | Musical Symbols Supplement | U+1D250 | 50 | (main) | Bravura 40, composed or drawn for this font 10 |
 | Kaktovik Numerals | U+1D2C0 | 20 | (main) | Noto |

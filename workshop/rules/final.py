@@ -1,13 +1,19 @@
 """final.py STYLE VOLUME [SOURCE:SCRIPT ...] - gives the same texts to a finished volume and to the source fonts, and compares the shapes and the places of the marks"""
 from place import *; import uharfbuzz as hb
 FAM={'W':'Wodewose','R':'Ringmend'}; VN={1:'',2:'Old',6:'Signs'}
+PARTS={}; HF=None; FD=os.environ.get('FDIR','/home/claude/w/fonts/')
 def shape(F,t):
     b=hb.Buffer(); b.cluster_level=hb.BufferClusterLevel.MONOTONE_CHARACTERS; b.flags=hb.BufferFlags.PRESERVE_DEFAULT_IGNORABLES; b.add_str(t); b.guess_segment_properties(); hb.shape(F,b,{}); x=0; r=[]
-    for i,p in zip(b.glyph_infos,b.glyph_positions): r.append((i.codepoint,i.cluster,x+p.x_offset,p.y_offset,p.x_advance)); x+=p.x_advance
+    for i,p in zip(b.glyph_infos,b.glyph_positions):
+        k=PARTS.get(i.codepoint) if F is HF else None      # a syllable that rulefix.py put together as one glyph: its parts
+        if k:
+            for g,dx,dy,w in k: r.append((g,i.cluster,x+p.x_offset+dx,p.y_offset+dy,w))
+        else: r.append((i.codepoint,i.cluster,x+p.x_offset,p.y_offset,p.x_advance))
+        x+=p.x_advance
     return r[::-1] if b.direction=='rtl' else r
 def signs(st,n=20000):
     """SignWriting: every sign with every fill and turn, and faces of a head and its features"""
-    s=Solver('NotoSansSignWriting','Sgnw'); O='/home/claude/w/out/'; A=pickle.load(open(O+f'asm_{st}6.pkl','rb')); nm,dx,_=pickle.load(open(O+f'own_names_{st}6.pkl','rb'))['NotoSansSignWriting']; order=A['order']; F=hb.Font(hb.Face(open(f'/home/claude/w/fonts/{FAM[st]}Signs-Regular.ttf','rb').read())); back={b:a for a,b in nm.items()}; R=random.Random(5)
+    s=Solver('NotoSansSignWriting','Sgnw'); O='/home/claude/w/out/'; A=pickle.load(open(O+f'asm_{st}6.pkl','rb')); nm,dx,_=pickle.load(open(O+f'own_names_{st}6.pkl','rb'))['NotoSansSignWriting']; order=A['order']; F=hb.Font(hb.Face(open(f'{FD}{FAM[st]}Signs-Regular.ttf','rb').read())); back={b:a for a,b in nm.items()}; R=random.Random(5)
     B=[chr(c) for c in s.cs if CAT[c]=='So']; M=[chr(c) for c in s.cs if CAT[c]=='Mn' and not 0x1da9b<=c<=0x1daaf]; fi=['']+[chr(x) for x in range(0x1da9b,0x1daa0)]; ro=['']+[chr(x) for x in range(0x1daa1,0x1dab0)]
     ink=lambda x: [q[0] for q in s.S.raw(x) if q[0] in s.ink]; H=[b+r for b in '\U0001d9ff\U0001da00' for r in ro if len(ink(b+r))==1]; V=[m+f+r for m in M for f in fi for r in ro if [q[4]>0 for q in s.S.raw('\U0001d9ff'+m+f+r) if q[0] in s.ink]==[True,False]]      # parts that the source has as one sign
     T=[('signs',b+f+r) for b in B for f in fi for r in ro]; T=R.sample(T,min(n,len(T)))+[('faces',R.choice(H)+''.join(R.choice(V) for _ in range(R.choice((1,2,2,3,3,4))))) for _ in range(n//2)]; o=Counter(); bad=[]
@@ -32,7 +38,14 @@ def signs(st,n=20000):
         for q in [q for q in bad if q[:2]==w_][:4]: print('  ',*q)
 def start(st,v):
     """what every worker needs: the finished font and the names of its glyphs"""
-    global A,NM,ORD,HF; O='/home/claude/w/out/'; A=pickle.load(open(O+f'asm_{st}{v}.pkl','rb')); NM=pickle.load(open(O+f'own_names_{st}{v}.pkl','rb')); ORD=A['order']; HF=hb.Font(hb.Face(open(f'/home/claude/w/fonts/{FAM[st]}{VN[v]}-Regular.ttf','rb').read()))
+    global A,NM,ORD,HF; O='/home/claude/w/out/'; A=pickle.load(open(O+f'asm_{st}{v}.pkl','rb')); NM=pickle.load(open(O+f'own_names_{st}{v}.pkl','rb')); ORD=A['order']; HF=hb.Font(hb.Face(open(f'{FD}{FAM[st]}{VN[v]}-Regular.ttf','rb').read()))
+    global PARTS; from fontTools.ttLib import TTFont; f=TTFont(f'{FD}{FAM[st]}{VN[v]}-Regular.ttf',lazy=True); go=f.getGlyphOrder(); gl=f['glyf']; hm=f['hmtx'].metrics; ix={n:i for i,n in enumerate(go)}; PARTS={}
+    for i in range(len(ORD),len(go)):
+        g=gl[go[i]]
+        if g.isComposite(): PARTS[i]=[(ix[c.glyphName],c.x,c.y,hm[c.glyphName][0]) for c in g.components]
+    for i in list(PARTS):
+        while any(g in PARTS for g,*_ in PARTS[i]): PARTS[i]=[q for g,x,y,w in PARTS[i] for q in ([(a,x+b,y+c,d) for a,b,c,d in PARTS[g]] if g in PARTS else [(g,x,y,w)])]
+    ORD=list(ORD)+['new']*(len(go)-len(ORD))
 def one(src_,sc,say,n=3000):
     """one script: real words, texts made like words, and wild ones, in both fonts"""
     nm,dx,_=NM[src_]; back=defaultdict(list); s=load(src_,sc); wide=book.load(SOLD+f'{src_}_{sc}.json').get('wide',{})      # a sign with a cell of its own stands where that cell puts it
@@ -62,6 +75,7 @@ def one(src_,sc,say,n=3000):
         if fine: o[k,'pl']+=1
         else: badp.append(t)
     r=f'{src_} {sc} '+'; '.join(f"{k} {o[k,'ok']/o[k]:.4f} placed {o[k,'pl']/max(1,o[k,'ok']):.4f}" for k in('word','syllable','ordinary','wild') if o[k])
+    r+=' | '+' '.join(f"{k}:{o[k]}:{o[k,'ok']}:{o[k,'pl']}" for k in('word','syllable','ordinary','wild') if o[k])
     if say:
         for t,x,y in bad[:8]: r+='\n   '+t.encode('unicode_escape').decode()+f' {x} {y}'
         for t in badp[:8]: r+='\n   placed '+t.encode('unicode_escape').decode()+f' {[(q[0],q[2],q[3]) for q in s.S.raw(t) if q[0] in s.ink]} {[(ORD[g],x,y,dx.get((back.get(ORD[g]) or [0])[0])) for g,c,x,y,w in shape(HF,t)]}'

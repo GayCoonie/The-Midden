@@ -1,7 +1,7 @@
 """collect.py - puts the variable and color files and Music beside the others and gives every file of a family the same version number"""
 import sys,re,os,shutil,json; from fontTools.ttLib import TTFont
 from concurrent.futures import ProcessPoolExecutor as P
-FAM={'Wodewose':('goth','1.500'),'Ringmend':('ringw','1.500'),'Wuduwasa':('ins','1.000')}
+FAM={'Wodewose':('goth','1.510'),'Ringmend':('ringw','1.510'),'Wuduwasa':('ins','1.010')}
 def ver(p,q,v):
     f=TTFont(p,recalcBBoxes=False,recalcTimestamp=False,lazy=True); f['head'].fontRevision=float(v)
     if 'CFF ' in f:
@@ -12,6 +12,7 @@ def ver(p,q,v):
 if __name__=='__main__':
     J=[]
     for n,(w,v) in FAM.items():
+        if sys.argv[1:] and n not in sys.argv[1:]: continue
         d=f'/home/claude/{w}/family/'
         for k in('Variable','Color','ColorFlat'): J.append((f'/home/claude/{w}/fonts/{n}-{k}.ttf',f'{d}{n}-{k}.ttf',v))
         J.append((f'/tmp/mus/out/{n} Music.otf',f'{d}{n}Music-Regular.otf',v)); shutil.copy(f'/tmp/mus/out/{n} Music.json',d+f'{n}Music.json')

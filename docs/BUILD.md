@@ -2,7 +2,7 @@
 
 These are the steps in order, for a person or an agent who wants to change something. The branch `archive` has the pen paths of all 172,636 characters, so for most changes you can start at step 4.
 
-Steps 1 to 8 tell how the fonts were built up to version 1.320, with one brush and one tail over the same paths. Version 1.500 has [three hands](#three-hands) and [private-use characters](#private-use-characters) on top of that. Read those two sections first if you want to build it.
+Steps 1 to 8 tell how the fonts were built up to version 1.320, with one brush and one tail over the same paths. Version 1.500 has [three hands](#three-hands) and [private-use characters](#private-use-characters) on top of that, and version 1.510 has [repairs](#repairs-of-version-1510). Read those three sections first if you want to build it.
 
 ## What you need
 
@@ -54,6 +54,18 @@ I built the workspaces step by step over a day and kept what had not changed, so
 They come after all of that, because they borrow letters from the finished font. The [README in `workshop/pua`](../workshop/pua/README.md) names the programs, and `workshop/pua/build` has the commands. `private.py` puts them into `Regular`, `hanadd.py` adds everyday signs to the Han files, `sch.py`, `mfont.py` and `codefont.py` make `Scholar`, `Music` and the two code files, and `collect.py` puts the finished family into the folder `family` of its workspace, with one version number.
 
 The page, the books and the checks of steps 6 to 8 want all 42 files and `Music.json` together in `/home/claude/w/fonts`.
+
+## Repairs of version 1.510
+
+They have three parts, all in `workshop/pua`. Give the fonts of version 1.500 the names of the folders that the scripts expect, or change the paths at their top.
+
+1. **Lines.** `repair` compares the ink with a picture of the source, sign by sign, and puts strokes back that were lost (`lost.py`, `mendbars.py`, `bars.py`). `signs.py` and `symbols.py` have the signs that were drawn anew.
+2. **Solid signs.** `written` turns painted areas into strokes of the pen, letters on signs into the font's own letters (`lettered.py`), and clefs, rests and notes into the lines in `music/hand` (`musicsigns.py`). `prep.py` does it while `reink.py` inks.
+3. **Rules.** `places` types letters, signs and syllables in the source font and in ours. `placecheck.py` finds the ones that differ, `rulefix.py` mends them, and `room.py` gives signs between words more room. `places/plain.py` makes the copy of the source font that they have to compare with. Without it ट्र counts as wrong. After that, `widths.py` gives the forms of a sign that no text had shown the width and the place that they have in the source font (किंतु), and mends the line over Coptic letters, the Persian nought and a Chakma sign. `gaps.py` measures the room from letter to letter.
+
+`workshop/pua/build` has the shell scripts in the order `hab.sh`, `asm3.sh`, `lane2.sh` (`rules.sh`, `priv.sh`, `vfc.sh`, `rest.sh`, `schol.sh`, `han.sh`, `music.sh`, `code.sh`) and `end.sh` (`collect.py`, `final.sh`). One family takes about 15 minutes after its ink is ready. The Duployan files are those of version 1.500 with a new number.
+
+After every change to the rules, run `workshop/rules/final.py` over all three families and compare it with the run before. It found faults that `placecheck.py` could not see.
 
 ## 1. Unpack
 
@@ -210,7 +222,7 @@ python3 chartbook.py Wodewose && python3 chartbook.py Wuduwasa && python3 chartb
 pdftoppm -r 137 -png "../Wodewose specimen sheets.pdf" Wodewose-sheet      # the sheets as pictures; the same for the other two
 ```
 
-`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. Since version 1.200 I have kept that page from the older PDF. For version 1.500 the whole book stays as it was. It tells how the fonts were made up to version 1.320.
+`making.py` compares old drawings with new ones on the page "The second look". For that it needs the fonts of version 1.000 in `out/fonts-before`, and without them the pale drawings come out wrong. Since version 1.200 I have kept that page from the older PDF. Since version 1.500 the whole book stays as it was. It tells how the fonts were made up to version 1.320.
 
 ## 8. Check
 

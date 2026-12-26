@@ -464,14 +464,18 @@ Wodewose,U+2460,U+24FF,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from 
 Wodewose,U+2500,U+259F,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wodewose,U+25A0,U+261F,128,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2620,U+2620,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
-Wodewose,U+2621,U+2775,341,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+2621,U+267A,90,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+267B,U+267B,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+267C,U+2775,250,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2776,U+2793,30,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
 Wodewose,U+2794,U+27FF,108,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2800,U+2800,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wodewose,U+2801,U+28FF,255,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wodewose,U+2900,U+2A73,372,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2A74,U+2A76,3,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
-Wodewose,U+2A77,U+2B95,285,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+2A77,U+2B7D,261,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+2B7E,U+2B7F,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+2B80,U+2B95,22,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2B96,U+2B96,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Wodewose,U+2B97,U+2C2E,152,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+2C2F,U+2C2F,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
@@ -2022,9 +2026,31 @@ Wodewose,U+1CE1A,U+1CE50,55,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD
 Wodewose,U+1CE51,U+1CE8F,63,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wodewose,U+1CE90,U+1CEBF,42,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD,yes
 Wodewose,U+1CEC0,U+1CEFD,53,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
-Wodewose,U+1CF00,U+1D126,470,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1CF00,U+1D10A,442,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D10B,U+1D10C,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D10D,U+1D10D,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D10E,U+1D112,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D113,U+1D11D,11,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D11E,U+1D124,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D125,U+1D126,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+1D127,U+1D128,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes
-Wodewose,U+1D129,U+1D1EA,186,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D129,U+1D129,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D12A,U+1D131,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D132,U+1D133,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D134,U+1D135,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D136,U+1D13C,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D13D,U+1D142,6,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D143,U+1D156,20,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D157,U+1D158,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D159,U+1D16D,21,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D16E,U+1D172,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D17B,U+1D193,25,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D194,U+1D195,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D196,U+1D196,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D197,U+1D197,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D198,U+1D1A9,18,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wodewose,U+1D1AA,U+1D1AA,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wodewose,U+1D1AB,U+1D1EA,64,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wodewose,U+1D1EB,U+1D1F6,12,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
 Wodewose,U+1D1F7,U+1D1FE,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,yes
 Wodewose,U+1D1FF,U+1D1FF,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes
@@ -3264,14 +3290,18 @@ Wuduwasa,U+2460,U+24FF,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from 
 Wuduwasa,U+2500,U+259F,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wuduwasa,U+25A0,U+261F,128,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2620,U+2620,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
-Wuduwasa,U+2621,U+2775,341,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+2621,U+267A,90,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+267B,U+267B,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+267C,U+2775,250,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2776,U+2793,30,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
 Wuduwasa,U+2794,U+27FF,108,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2800,U+2800,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Wuduwasa,U+2801,U+28FF,255,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wuduwasa,U+2900,U+2A73,372,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2A74,U+2A76,3,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
-Wuduwasa,U+2A77,U+2B95,285,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+2A77,U+2B7D,261,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+2B7E,U+2B7F,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+2B80,U+2B95,22,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2B96,U+2B96,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Wuduwasa,U+2B97,U+2C2E,152,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+2C2F,U+2C2F,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
@@ -4822,9 +4852,31 @@ Wuduwasa,U+1CE1A,U+1CE50,55,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD
 Wuduwasa,U+1CE51,U+1CE8F,63,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Wuduwasa,U+1CE90,U+1CEBF,42,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD,yes
 Wuduwasa,U+1CEC0,U+1CEFD,53,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
-Wuduwasa,U+1CF00,U+1D126,470,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1CF00,U+1D10A,442,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D10B,U+1D10C,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D10D,U+1D10D,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D10E,U+1D112,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D113,U+1D11D,11,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D11E,U+1D124,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D125,U+1D126,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+1D127,U+1D128,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes
-Wuduwasa,U+1D129,U+1D1EA,186,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D129,U+1D129,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D12A,U+1D131,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D132,U+1D133,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D134,U+1D135,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D136,U+1D13C,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D13D,U+1D142,6,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D143,U+1D156,20,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D157,U+1D158,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D159,U+1D16D,21,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D16E,U+1D172,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D17B,U+1D193,25,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D194,U+1D195,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D196,U+1D196,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D197,U+1D197,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D198,U+1D1A9,18,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Wuduwasa,U+1D1AA,U+1D1AA,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Wuduwasa,U+1D1AB,U+1D1EA,64,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Wuduwasa,U+1D1EB,U+1D1F6,12,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
 Wuduwasa,U+1D1F7,U+1D1FE,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,yes
 Wuduwasa,U+1D1FF,U+1D1FF,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes
@@ -6151,14 +6203,18 @@ Ringmend,U+2460,U+24FF,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from 
 Ringmend,U+2500,U+259F,160,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Ringmend,U+25A0,U+261F,128,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2620,U+2620,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
-Ringmend,U+2621,U+2775,341,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+2621,U+267A,90,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+267B,U+267B,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+267C,U+2775,250,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2776,U+2793,30,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
 Ringmend,U+2794,U+27FF,108,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2800,U+2800,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,blank by definition,
 Ringmend,U+2801,U+28FF,255,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Ringmend,U+2900,U+2A73,372,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2A74,U+2A76,3,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,
-Ringmend,U+2A77,U+2B95,285,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+2A77,U+2B7D,261,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+2B7E,U+2B7F,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+2B80,U+2B95,22,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2B96,U+2B96,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
 Ringmend,U+2B97,U+2C2E,152,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+2C2F,U+2C2F,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
@@ -7709,9 +7765,31 @@ Ringmend,U+1CE1A,U+1CE50,55,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD
 Ringmend,U+1CE51,U+1CE8F,63,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by rule,
 Ringmend,U+1CE90,U+1CEBF,42,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Fairfax HD,yes
 Ringmend,U+1CEC0,U+1CEFD,53,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
-Ringmend,U+1CF00,U+1D126,470,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1CF00,U+1D10A,442,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D10B,U+1D10C,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D10D,U+1D10D,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D10E,U+1D112,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D113,U+1D11D,11,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D11E,U+1D124,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D125,U+1D126,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+1D127,U+1D128,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes
-Ringmend,U+1D129,U+1D1EA,186,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D129,U+1D129,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D12A,U+1D131,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D132,U+1D133,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D134,U+1D135,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D136,U+1D13C,7,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D13D,U+1D142,6,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D143,U+1D156,20,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D157,U+1D158,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D159,U+1D16D,21,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D16E,U+1D172,5,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D17B,U+1D193,25,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D194,U+1D195,2,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D196,U+1D196,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D197,U+1D197,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D198,U+1D1A9,18,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
+Ringmend,U+1D1AA,U+1D1AA,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,drawn by hand for this font,
+Ringmend,U+1D1AB,U+1D1EA,64,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Noto,yes
 Ringmend,U+1D1EB,U+1D1F6,12,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,composed or drawn for this font,yes
 Ringmend,U+1D1F7,U+1D1FE,8,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,built from hand-drawn letters,yes
 Ringmend,U+1D1FF,U+1D1FF,1,OFL-1.1 OR CC-BY-4.0 OR MIT OR Apache-2.0,Bravura,yes

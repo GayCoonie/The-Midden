@@ -105,8 +105,31 @@ def flat_(st,c):
 def asoutline(P):
     r=Outline(); r.x=np.array([p[0] for z in P for p in z]).round().astype(np.int32); r.y=np.array([p[1] for z in P for p in z]).round().astype(np.int32); r.on=np.ones(len(r.x),np.uint8); r.ends=np.cumsum([len(z) for z in P])-1; r.adv=1000; r.dx=r.dy=None; return r
 def bar(st,l,cls='SYM'): x0,y0,x1,y1,h=l; w=h*SPC/((HTL if cls=='LAT' else HSS)[st]*.72); return S([(x0*SPC+(x1-x0)*SPC*i/6,y0*SPC+(y1-y0)*SPC*i/6,w) for i in range(7)],STROKE,1,1)
+W1={'goth':1.4,'insular':1.3,'':1.2}[HAND]; WMIN={'goth':1.2,'insular':1.15,'':.95}[HAND]      # how much heavier our pens write than Fieldhand's, and the thinnest line
+def handlines(st,c):
+    """a sign as a person writes it who copies music by hand: lines from Fieldhand (hand/mhand.py, mhand2.py), our pen, our letters"""
+    global _H
+    if '_H' not in globals():
+        d=os.path.join(os.path.dirname(os.path.abspath(__file__)),'hand'); d in sys.path or sys.path.append(d); import mhand,mhand2; _H=(mhand.P,mhand2.TX2)
+    P,TX2=_H
+    if c not in P or os.environ.get('TRACED'): return None
+    from skb import parse; k=SPC/100; ss=[]
+    for q in parse(P[c][0]) if P[c][0] else []: ss.append(S([(x*k,y*k,w*k if q.kind==DOT else max(WMIN,w*W1)) for x,y,w in q.p],q.kind,q.st,q.en,q.fl,q.ang))
+    x=None
+    for s,o in TX2.get(c,()): q,x=letters(st,s,o,x,False,'SYM'); ss+=q
+    return ink(ss,'SYM') if ss else None
+def exact(c): return 0xE000<=c<=0xE04F or 0xE1F0<=c<=0xE21F or 0xE4D8<=c<=0xE4DF      # brackets, staves, bar lines, beams, stems: they have to meet
 def make(st,c):
     """code -> record with strokes, in units of the notation, origin at 0"""
+    r=handlines(st,c)
+    if r: return r
+    r=make_(st,c)
+    if not exact(c) and not os.environ.get('TRACED'):
+        '/home/claude/w/pua/written' in sys.path or sys.path.append('/home/claude/w/pua/written'); import written
+        if not r.get('flat') and written.big(r['ss']): r=dict(r); r['ss']=written.rewrite(r['ss'],c,st,.8)
+    return r
+def make_(st,c):
+    """the same, before the hand has gone over it"""
     if c in TX:
         t=TX[c]; fr=t.get('f'); cls='SYM' if fr else 'LAT'; ss=[]; x=None
         if fr: ss+=traced_(st,0x110000+fr[0]*2+(fr[1]=='fill'))['ss']

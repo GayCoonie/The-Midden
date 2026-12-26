@@ -38,7 +38,7 @@ Among the characters of Unicode, the note is about these. `Wuduwasa` has the sam
 
 | Shapes from | `Wodewose`, `Wuduwasa` | `Ringmend` | `Old` | `Signs` | `HanC` |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Noto | 18,528 | 18,743 | 7,304 | 672 | 470 |
+| Noto | 18,484 | 18,699 | 7,304 | 672 | 470 |
 | Kaiyuan Small Seal |  |  |  |  | 10,968 |
 | New Gardiner |  |  | 3,430 |  |  |
 | GNU Unifont, its stored pixels | 248 | 248 | 74 |  | 572 |
@@ -47,7 +47,7 @@ Among the characters of Unicode, the note is about these. `Wuduwasa` has the sam
 | Fonts by SIL | 119 | 119 |  |  |  |
 | Bravura | 43 | 43 |  |  |  |
 | Drawn here, with a part from one of these fonts | 221 | 539 | 30 |  |  |
-| **Together** | **19,707** | **20,240** | **10,838** | **672** | **12,370** |
+| **Together** | **19,663** | **20,196** | **10,838** | **672** | **12,370** |
 
 The two color fonts and the variable font of each family hold some of the same characters as `Regular`, and the note goes for those too. The Duployan files need no such note, because their letters don't come from an OFL font.
 
@@ -59,13 +59,13 @@ Version 1.500 brought characters that are not in Unicode. [docs/private-use-char
 | --- | ---: | ---: |
 | `Regular` | 15,186 | 12,133 |
 | `Scholar` | 946 | 155 |
-| `Music` | 2,936 | 2,335 |
+| `Music` | 2,936 | 1,949 |
 | `Code` and `CodeMono` | 10,441 | |
 
 - **Catrinity.** For 9,660 places in `Regular`, names and numbers follow the chart of the font [Catrinity](https://catrinity-font.de) by Alexander Lange, which is under the OFL. The chart was looked at as pictures, and the font file was never opened. 6,848 of those characters have a shape that was drawn after the chart or compared with it.
 - **Fairfax HD.** The lines of 5,219 signs of invented scripts and other small sets were read from printed pictures of this font by Kreative Software, which is under the OFL. Its list of names was read, and its outlines were not.
 - **Junicode.** 61 medieval signs in `Scholar`, 45 of them also in `Regular`, were drawn with pictures of the table in the manual of this font by Peter S. Baker at hand. It is under the OFL.
-- **Bravura.** The lines of 2,335 signs in `Music` were read from printed pictures of this font by Steinberg, which is under the OFL. The measurements in the `.json` file beside the font come from our finished drawings.
+- **Bravura.** The lines of 1,949 signs in `Music` were read from printed pictures of this font by Steinberg, which is under the OFL. Until version 1.500 it was 2,335. The common signs, clefs, rests and accidentals among them, are now written the way a hand copies music. The measurements in the `.json` file beside the font come from our finished drawings.
 
 The rest are our own letters with accents, hooks and strokes, or were drawn from their names. The 251 signs of Sitelen Pona and Titi Pula were drawn from the pages of their proposals to the Under-ConScript Unicode Registry.
 

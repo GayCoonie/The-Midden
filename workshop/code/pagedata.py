@@ -8,7 +8,9 @@ from where import table; W,_=table(); core=pickle.load(open(O+'lgc_W.pkl','rb'))
 seal=json.load(open(O+'seal_how.json')); jur={int(k):v for k,v in json.load(open(O+'jur_how.json')).items()}; egy={int(k):v for k,v in json.load(open(O+'egy_how.json')).items()}
 geo=json.load(open(O+'geo_kind.json')); shand=set(json.load(open(O+'seal_hand.json')))
 SRC=['drawn by hand for this font','built from hand-drawn letters','drawn by rule','Noto','GlyphWiki','original Hangul design','Kaiyuan Small Seal','assembled from seal parts','New Gardiner','Aegyptus','Fairfax HD','Bravura','SIL fonts','Unifont pixels','composed or drawn for this font','blank by definition',"David Corbett's Duployan program"]
+REDRAWN=set(json.load(open(O+'redrawn1510.json')))      # signs of music and three others that were drawn anew, stroke by stroke, for version 1.510
 def src(c):
+    if c in REDRAWN: return 0
     if c not in W or c in(0x13441,0x13442): return 15
     s,k=W[c]
     if c==0x20: return 15
@@ -39,7 +41,7 @@ with open('/home/claude/w/docs/coverage-by-character.csv','w',newline='',encodin
     w=csv.writer(f); w.writerow(['code point','character','name','category','block','drawing comes from','detail','finished drawing compared with'])
     from witness import KIND; wit=json.load(open(O+'witness.json'))       # written by witness.py from the results of the comparing scripts
     for c in GRAPHIC:
-        d=seal.get(str(c)) or ('Kaiyuan seal, damaged part drawn again' if c in shand else None) or {'sign':'drawn stroke by stroke','line':'cell geometry','block':'Fairfax HD outline, painted whole','sprite':'Fairfax HD outline, painted whole','letter':'Scheherazade New, dots set apart','people':'Noto Emoji, hair and beards drawn here'}.get(geo.get(str(c))) or jur.get(c) or egy.get(c) or (W[c][0] if c in W else ''); w.writerow(['U+%04X'%c,chr(c),NAME[c],CAT[c],block(c),SRC[S[c]],d,KIND[wit[str(c)]]])
+        d=('drawn stroke by stroke' if c in REDRAWN else None) or seal.get(str(c)) or ('Kaiyuan seal, damaged part drawn again' if c in shand else None) or {'sign':'drawn stroke by stroke','line':'cell geometry','block':'Fairfax HD outline, painted whole','sprite':'Fairfax HD outline, painted whole','letter':'Scheherazade New, dots set apart','people':'Noto Emoji, hair and beards drawn here'}.get(geo.get(str(c))) or jur.get(c) or egy.get(c) or (W[c][0] if c in W else ''); w.writerow(['U+%04X'%c,chr(c),NAME[c],CAT[c],block(c),SRC[S[c]],d,KIND[wit[str(c)]]])
 runs=[]
 for c in list(GRAPHIC)+PCS:
     if runs and runs[-1][1]==c-1 and runs[-1][2]==S[c]: runs[-1][1]=c

@@ -163,7 +163,7 @@ AN={0xF704:(0x2013,0x301),0xF705:(0x2013,0x300),0xF706:(0x23D1,0x301),0xF707:(0x
 for c,(a,b) in AN.items(): over(c,a,b)
 # capitals with a small iota beside them
 for c,s in GR.REDUCED.items(): r,w=shape(s[:-1]); z,w2=shape('ι'); put(c,r+[(z[0][0],w+z[0][1]-m_*.5,0)],w+w2-m_*.5)
-CO[0xE1B8]=shape('M\u0304'); [CO.pop(c,None) for c in(0xEAF0,0xEAF2,0xEAF3)]      # MUFI's letters stand on the four places that both sets have, ss20 gives the Greek ones (found by the Fieldhand thread)
+CO[0xE1B8]=shape('M\u0304'); [CO.pop(c,None) for c in(0xEAF0,0xEAF2,0xEAF3)]      # MUFI's letters stand on the four places that both sets have, ss20 gives the Greek ones (found in Fieldhand)
 TAKE={c:cm[c] for c in HERE if c in cm}; TAKE.update({c:cm[u] for c,u in SAMEAS.items() if u in cm and c not in FIXED})
 have=set(TAKE)|set(CO)|{c for c in GL if c!=1}; want=WIKI|set(CSVN)|GR.ALL; print('wanted',len(want),'made',len(want&have),'missing',['%X'%c for c in sorted(want-have)],'extra',['%X'%c for c in sorted(have-want)]); print('no picture for',[GR.EXTRA[c] for c in OPEN])
 MU=WIKI|set(CSVN); GRK={c for c in GR.ALL if c in MU}      # four Greek codepoints that MUFI has as well

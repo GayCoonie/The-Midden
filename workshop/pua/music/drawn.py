@@ -16,7 +16,7 @@ def cook(st,items,cls='SYM'):
     m=_imp(); H=m.HSS[st]; out=[]
     for q in items:
         if isinstance(q,Ref):
-            c,dx,dy,k,kx,mx,my=q.a; r=m.make(st,c); X=[p[0] for z in r['ss'] for p in z.p]; Y=[p[1] for z in r['ss'] for p in z.p]; cx,cy=min(X)+max(X),min(Y)+max(Y); f=H/m.HTL[st] if r['cls']=='SYM' else 1; f=1 if r['cls']=='SYM' else m.HTL[st]/H
+            c,dx,dy,k,kx,mx,my=q.a; r=m.make_(st,c); X=[p[0] for z in r['ss'] for p in z.p]; Y=[p[1] for z in r['ss'] for p in z.p]; cx,cy=min(X)+max(X),min(Y)+max(Y); f=H/m.HTL[st] if r['cls']=='SYM' else 1; f=1 if r['cls']=='SYM' else m.HTL[st]/H
             for z in r['ss']:
                 P=[(((cx-x) if mx else x)*kx+dx*S_,((cy-y) if my else y)*k+dy*S_,w*k*(f if z.kind==0 else 1) if z.kind!=2 else w) for x,y,w in z.p]
                 if z.kind==2 and mx!=my: P=P[::-1]

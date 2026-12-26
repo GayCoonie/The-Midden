@@ -2,7 +2,7 @@
 
 These programs draw the private-use characters and put them into the finished fonts, and they make the files `Scholar`, `Music`, `Code` and `CodeMono`.
 
-They are here as they ran on 24 December 2026. They expect the folders `/home/claude/w`, `/home/claude/goth`, `/home/claude/ins` and `/home/claude/ringw`, and they keep what they are working on in `/tmp/pua`, `/tmp/mus`, `/tmp/sch` and `/tmp/code`. Nobody has run them from an empty folder yet.
+They are here as they ran on 24 and 26 December 2026. They expect the folders `/home/claude/w`, `/home/claude/goth`, `/home/claude/ins` and `/home/claude/ringw`, and they keep what they are working on in `/tmp/pua`, `/tmp/mus`, `/tmp/sch` and `/tmp/code`. Nobody has run them from an empty folder yet.
 
 | Where | What it is |
 | --- | --- |
@@ -11,14 +11,20 @@ They are here as they ran on 24 December 2026. They expect the folders `/home/cl
 | `pics` | 2,842 pictures: cards, dice, chess, laundry, weather, flags, safety signs and so on. `kit.py` has the shapes |
 | `private.py` | Puts all of these into the finished `Regular`, with their widths, their accents, and the frames of Sitelen Pona |
 | `scholar` | `sch.py` makes `Scholar` |
-| `music` | `paths.py` and `mfont.py` make `Music`, with its `.json` file |
+| `music` | `paths.py` and `mfont.py` make `Music`, with its `.json` file. `music/hand` has the common signs the way a person writes them who copies music |
 | `code` | `obj1.py` to `obj8.py` have the icons, `logos.py` the logos, `mono.py` and `monoforms.py` the letters of equal width, `cells.py` whatever has to join from cell to cell. `codefont.py` makes the two files |
 | `chartcheck` | Lays a finished font beside the chart of Catrinity |
 | `hanadd.py`, `stops.py`, `patchlines.py`, `ownline.py`, `pens.py`, `reink.py` | Signs for everyday text in the Han files, room before a full stop, and other repairs |
 | `goth.py`, `insular.py`, `hands.py`, `habit.py`, `turnpen.py`, `newlines` | [The hands](../hands/README.md) |
-| `build` | The shell scripts, in the order `allonly`, `priv`, `rest`, `schol`, `han`, `music`, `inkall`, `code`, `collect.py` |
+| `build` | The shell scripts. [BUILD.md](../../docs/BUILD.md#repairs-of-version-1510) has their order |
+| `repair` | Version 1.510: finds lines that were lost between a source and its pen path, and puts them back |
+| `written` | Version 1.510: painted areas become strokes of the pen, and words on signs the font's own letters |
+| `places`, `rules2.py`, `otpatch.py` | Version 1.510: compares syllables with the source fonts and mends the rules of a finished font. These programs were made for Fieldhand, a sister font, so its name is still in some paths |
+| `check` | Version 1.510: what the finished files were tested with, and the reading test with changed words |
 | `names.json` | Name, set and kind of every private-use character in `Regular` |
 | `data` | What the programs read |
+
+The texts of the reading test come from the sample texts of Google Fonts. They are not here, and `places/blind/r4` wants them as `texts_gf.json`: a key for each text, with `script` and `text`.
 
 ## In `data`
 

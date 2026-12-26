@@ -18,7 +18,7 @@ Wodewose, Wuduwasa and Ringmend stand on drawings that other people gave away. T
 | [Kanchenjunga](https://github.com/silnrsi/font-kanchenjunga) | Copyright (c) 2021-2026 SIL Global, with Reserved Font Names "Kanchenjunga", "Andika" and "SIL" | [OFL-1.1](docs/licences/Kanchenjunga%20OFL.txt) |
 | [Zaghawa Beria](https://github.com/silnrsi/font-zaghawa-beria) | Copyright (c) 2007-2024 SIL International | [OFL-1.1](docs/licences/Zaghawa%20Beria%20OFL.txt) |
 | [Scheherazade New](https://github.com/silnrsi/font-scheherazade) | Copyright (c) 1994-2026 SIL Global, with Reserved Font Names "Scheherazade" and "SIL" | [OFL-1.1](docs/licences/Scheherazade%20New%20OFL.txt) |
-| [Bravura](https://github.com/steinbergmedia/bravura), also for 2,335 signs of the Music files, read from printed pictures | Copyright (c) 2015 Steinberg Media Technologies GmbH, with Reserved Font Name "Bravura" | [OFL-1.1](docs/licences/Bravura%20OFL.txt) |
+| [Bravura](https://github.com/steinbergmedia/bravura), also for 1,949 signs of the Music files, read from printed pictures | Copyright (c) 2015 Steinberg Media Technologies GmbH, with Reserved Font Name "Bravura" | [OFL-1.1](docs/licences/Bravura%20OFL.txt) |
 
 In the files called `Code` and `CodeMono`:
 

@@ -6,6 +6,8 @@ from multiprocessing import Pool
 from outl import read_skb
 from store import O
 from egbase import records
+assert O.startswith(WS+'/'),O
+sys.path.append('/home/claude/w/pua/written'); import prep      # after store: prep puts the base folder first in the path
 CLASS={}
 for l in open('inkjobs.sh'):
     for m in re.finditer(r'j (\w{3}) ([^;\n]+)',l): CLASS.update({n:m[1] for n in m[2].split()})
@@ -15,7 +17,7 @@ COLOR={'NotoEmoji':'emojiax','xcomp':'xcompax','xgw':'xgwax'}       # the colour
 GEO={int(c):{'sign':'SYM','people':'SYM','letter':'SCR'}.get(v,'LEG') for c,v in json.load(open(O+'geo_kind.json')).items()} if os.path.exists(O+'geo_kind.json') else {}
 def pen(s,k):
     n=PENS.get(s,{}).get(k) or (GEO.get(k,'LEG') if CLASS[s]=='GEO' else CLASS[s]); return n
-def digests(s): return {k:hashlib.md5(P[pen(s,k)+ST].encode()+d).digest() for k,d in read_skb(O+f'sk_{s}.skb').items()}
+def digests(s): return {k:hashlib.md5(P[pen(s,k)+ST].encode()+d+prep.salt(s,k,d,ST)).digest() for k,d in read_skb(O+f'sk_{s}.skb').items()}
 def ink(recs,par,tag):
     a=f'{TMP}{ST}_{tag}.skb'; b=a[:-3]+'oub'
     with open(a,'wb') as f: f.write(b'SKB1'+struct.pack('<I',len(recs))); f.writelines(recs)
@@ -25,7 +27,7 @@ def splice(path,new,keep):
     with open(path+'.tmp','wb') as f: f.write(m+struct.pack('<I',len(rec))+b''.join(rec))
     os.replace(path+'.tmp',path); return len(rec)
 def part(a):
-    s,n,i,ks=a; sk=read_skb(O+f'sk_{s}.skb'); r=ink([sk[k] for k in ks],P[n+ST]+' AXIS=0',f'{s}_{n}_{i}'); x=ink([sk[k] for k in ks],P[n+ST],f'{s}_{n}_{i}ax') if s in COLOR else None; return s,r,x
+    s,n,i,ks=a; sk=read_skb(O+f'sk_{s}.skb'); sk={k:prep.prep(s,k,sk[k],ST) for k in ks}; r=ink([sk[k] for k in ks],P[n+ST]+' AXIS=0',f'{s}_{n}_{i}'); x=ink([sk[k] for k in ks],P[n+ST],f'{s}_{n}_{i}ax') if s in COLOR else None; return s,r,x
 if __name__=='__main__':
     if sys.argv[3:4]==['--migrate']:
         for s,c in CLASS.items():

@@ -8881,7 +8881,7 @@ U+2677,♷,RECYCLING SYMBOL FOR TYPE-5 PLASTICS,So,Miscellaneous Symbols,Noto,li
 U+2678,♸,RECYCLING SYMBOL FOR TYPE-6 PLASTICS,So,Miscellaneous Symbols,Noto,liv,Unifont by program
 U+2679,♹,RECYCLING SYMBOL FOR TYPE-7 PLASTICS,So,Miscellaneous Symbols,Noto,liv,Unifont by program
 U+267A,♺,RECYCLING SYMBOL FOR GENERIC MATERIALS,So,Miscellaneous Symbols,Noto,liv,Unifont by program
-U+267B,♻,BLACK UNIVERSAL RECYCLING SYMBOL,So,Miscellaneous Symbols,Noto,NotoSansSymbols,Unifont by program
+U+267B,♻,BLACK UNIVERSAL RECYCLING SYMBOL,So,Miscellaneous Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+267C,♼,RECYCLED PAPER SYMBOL,So,Miscellaneous Symbols,Noto,liv,Unifont by program
 U+267D,♽,PARTIALLY-RECYCLED PAPER SYMBOL,So,Miscellaneous Symbols,Noto,liv,Unifont by program
 U+267E,♾,PERMANENT PAPER SIGN,So,Miscellaneous Symbols,Noto,NotoSansSymbols,Unifont by program
@@ -10162,8 +10162,8 @@ U+2B7A,⭺,LEFTWARDS TRIANGLE-HEADED ARROW WITH DOUBLE HORIZONTAL STROKE,So,Misc
 U+2B7B,⭻,UPWARDS TRIANGLE-HEADED ARROW WITH DOUBLE HORIZONTAL STROKE,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
 U+2B7C,⭼,RIGHTWARDS TRIANGLE-HEADED ARROW WITH DOUBLE HORIZONTAL STROKE,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
 U+2B7D,⭽,DOWNWARDS TRIANGLE-HEADED ARROW WITH DOUBLE HORIZONTAL STROKE,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
-U+2B7E,⭾,HORIZONTAL TAB KEY,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
-U+2B7F,⭿,VERTICAL TAB KEY,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
+U+2B7E,⭾,HORIZONTAL TAB KEY,So,Miscellaneous Symbols and Arrows,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+2B7F,⭿,VERTICAL TAB KEY,So,Miscellaneous Symbols and Arrows,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+2B80,⮀,LEFTWARDS TRIANGLE-HEADED ARROW OVER RIGHTWARDS TRIANGLE-HEADED ARROW,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
 U+2B81,⮁,UPWARDS TRIANGLE-HEADED ARROW LEFTWARDS OF DOWNWARDS TRIANGLE-HEADED ARROW,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
 U+2B82,⮂,RIGHTWARDS TRIANGLE-HEADED ARROW OVER LEFTWARDS TRIANGLE-HEADED ARROW,So,Miscellaneous Symbols and Arrows,Noto,NotoSansSymbols2,Unifont by program
@@ -80063,14 +80063,14 @@ U+1D107,𝄇,MUSICAL SYMBOL RIGHT REPEAT SIGN,So,Musical Symbols,Noto,NotoMusic,
 U+1D108,𝄈,MUSICAL SYMBOL REPEAT DOTS,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D109,𝄉,MUSICAL SYMBOL DAL SEGNO,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D10A,𝄊,MUSICAL SYMBOL DA CAPO,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D10B,𝄋,MUSICAL SYMBOL SEGNO,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D10C,𝄌,MUSICAL SYMBOL CODA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D10B,𝄋,MUSICAL SYMBOL SEGNO,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D10C,𝄌,MUSICAL SYMBOL CODA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D10D,𝄍,MUSICAL SYMBOL REPEATED FIGURE-1,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D10E,𝄎,MUSICAL SYMBOL REPEATED FIGURE-2,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D10F,𝄏,MUSICAL SYMBOL REPEATED FIGURE-3,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D110,𝄐,MUSICAL SYMBOL FERMATA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D111,𝄑,MUSICAL SYMBOL FERMATA BELOW,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D112,𝄒,MUSICAL SYMBOL BREATH MARK,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D10E,𝄎,MUSICAL SYMBOL REPEATED FIGURE-2,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D10F,𝄏,MUSICAL SYMBOL REPEATED FIGURE-3,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D110,𝄐,MUSICAL SYMBOL FERMATA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D111,𝄑,MUSICAL SYMBOL FERMATA BELOW,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D112,𝄒,MUSICAL SYMBOL BREATH MARK,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D113,𝄓,MUSICAL SYMBOL CAESURA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D114,𝄔,MUSICAL SYMBOL BRACE,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D115,𝄕,MUSICAL SYMBOL BRACKET,So,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80082,30 +80082,30 @@ U+1D11A,𝄚,MUSICAL SYMBOL FIVE-LINE STAFF,So,Musical Symbols,Noto,NotoMusic,Un
 U+1D11B,𝄛,MUSICAL SYMBOL SIX-LINE STAFF,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D11C,𝄜,MUSICAL SYMBOL SIX-STRING FRETBOARD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D11D,𝄝,MUSICAL SYMBOL FOUR-STRING FRETBOARD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D11E,𝄞,MUSICAL SYMBOL G CLEF,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D11F,𝄟,MUSICAL SYMBOL G CLEF OTTAVA ALTA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D120,𝄠,MUSICAL SYMBOL G CLEF OTTAVA BASSA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D121,𝄡,MUSICAL SYMBOL C CLEF,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D122,𝄢,MUSICAL SYMBOL F CLEF,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D123,𝄣,MUSICAL SYMBOL F CLEF OTTAVA ALTA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D124,𝄤,MUSICAL SYMBOL F CLEF OTTAVA BASSA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D11E,𝄞,MUSICAL SYMBOL G CLEF,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D11F,𝄟,MUSICAL SYMBOL G CLEF OTTAVA ALTA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D120,𝄠,MUSICAL SYMBOL G CLEF OTTAVA BASSA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D121,𝄡,MUSICAL SYMBOL C CLEF,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D122,𝄢,MUSICAL SYMBOL F CLEF,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D123,𝄣,MUSICAL SYMBOL F CLEF OTTAVA ALTA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D124,𝄤,MUSICAL SYMBOL F CLEF OTTAVA BASSA,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D125,𝄥,MUSICAL SYMBOL DRUM CLEF-1,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D126,𝄦,MUSICAL SYMBOL DRUM CLEF-2,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D127,𝄧,MUSICAL SYMBOL COMBINING STRESS,Mn,Musical Symbols,Bravura,xMusic,Unifont by program
 U+1D128,𝄨,MUSICAL SYMBOL COMBINING UNSTRESS,Mn,Musical Symbols,Bravura,xMusic,Unifont by program
 U+1D129,𝄩,MUSICAL SYMBOL MULTIPLE MEASURE REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12A,𝄪,MUSICAL SYMBOL DOUBLE SHARP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12B,𝄫,MUSICAL SYMBOL DOUBLE FLAT,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12C,𝄬,MUSICAL SYMBOL FLAT UP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12D,𝄭,MUSICAL SYMBOL FLAT DOWN,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12E,𝄮,MUSICAL SYMBOL NATURAL UP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D12F,𝄯,MUSICAL SYMBOL NATURAL DOWN,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D130,𝄰,MUSICAL SYMBOL SHARP UP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D131,𝄱,MUSICAL SYMBOL SHARP DOWN,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D12A,𝄪,MUSICAL SYMBOL DOUBLE SHARP,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D12B,𝄫,MUSICAL SYMBOL DOUBLE FLAT,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D12C,𝄬,MUSICAL SYMBOL FLAT UP,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D12D,𝄭,MUSICAL SYMBOL FLAT DOWN,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D12E,𝄮,MUSICAL SYMBOL NATURAL UP,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D12F,𝄯,MUSICAL SYMBOL NATURAL DOWN,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D130,𝄰,MUSICAL SYMBOL SHARP UP,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D131,𝄱,MUSICAL SYMBOL SHARP DOWN,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D132,𝄲,MUSICAL SYMBOL QUARTER TONE SHARP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D133,𝄳,MUSICAL SYMBOL QUARTER TONE FLAT,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D134,𝄴,MUSICAL SYMBOL COMMON TIME,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D135,𝄵,MUSICAL SYMBOL CUT TIME,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D134,𝄴,MUSICAL SYMBOL COMMON TIME,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D135,𝄵,MUSICAL SYMBOL CUT TIME,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D136,𝄶,MUSICAL SYMBOL OTTAVA ALTA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D137,𝄷,MUSICAL SYMBOL OTTAVA BASSA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D138,𝄸,MUSICAL SYMBOL QUINDICESIMA ALTA,So,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80113,12 +80113,12 @@ U+1D139,𝄹,MUSICAL SYMBOL QUINDICESIMA BASSA,So,Musical Symbols,Noto,NotoMusic
 U+1D13A,𝄺,MUSICAL SYMBOL MULTI REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D13B,𝄻,MUSICAL SYMBOL WHOLE REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D13C,𝄼,MUSICAL SYMBOL HALF REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D13D,𝄽,MUSICAL SYMBOL QUARTER REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D13E,𝄾,MUSICAL SYMBOL EIGHTH REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D13F,𝄿,MUSICAL SYMBOL SIXTEENTH REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D140,𝅀,MUSICAL SYMBOL THIRTY-SECOND REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D141,𝅁,MUSICAL SYMBOL SIXTY-FOURTH REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D142,𝅂,MUSICAL SYMBOL ONE HUNDRED TWENTY-EIGHTH REST,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D13D,𝄽,MUSICAL SYMBOL QUARTER REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D13E,𝄾,MUSICAL SYMBOL EIGHTH REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D13F,𝄿,MUSICAL SYMBOL SIXTEENTH REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D140,𝅀,MUSICAL SYMBOL THIRTY-SECOND REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D141,𝅁,MUSICAL SYMBOL SIXTY-FOURTH REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D142,𝅂,MUSICAL SYMBOL ONE HUNDRED TWENTY-EIGHTH REST,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D143,𝅃,MUSICAL SYMBOL X NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D144,𝅄,MUSICAL SYMBOL PLUS NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D145,𝅅,MUSICAL SYMBOL CIRCLE X NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80139,8 +80139,8 @@ U+1D153,𝅓,MUSICAL SYMBOL MOON NOTEHEAD BLACK,So,Musical Symbols,Noto,NotoMusi
 U+1D154,𝅔,MUSICAL SYMBOL TRIANGLE-ROUND NOTEHEAD DOWN WHITE,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D155,𝅕,MUSICAL SYMBOL TRIANGLE-ROUND NOTEHEAD DOWN BLACK,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D156,𝅖,MUSICAL SYMBOL PARENTHESIS NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D157,𝅗,MUSICAL SYMBOL VOID NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D158,𝅘,MUSICAL SYMBOL NOTEHEAD BLACK,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D157,𝅗,MUSICAL SYMBOL VOID NOTEHEAD,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D158,𝅘,MUSICAL SYMBOL NOTEHEAD BLACK,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D159,𝅙,MUSICAL SYMBOL NULL NOTEHEAD,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D15A,𝅚,MUSICAL SYMBOL CLUSTER NOTEHEAD WHITE,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D15B,𝅛,MUSICAL SYMBOL CLUSTER NOTEHEAD BLACK,So,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80162,11 +80162,11 @@ U+1D16A,𝅪,MUSICAL SYMBOL FINGERED TREMOLO-1,So,Musical Symbols,Noto,NotoMusic
 U+1D16B,𝅫,MUSICAL SYMBOL FINGERED TREMOLO-2,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D16C,𝅬,MUSICAL SYMBOL FINGERED TREMOLO-3,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D16D,𝅭,MUSICAL SYMBOL COMBINING AUGMENTATION DOT,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D16E,𝅮,MUSICAL SYMBOL COMBINING FLAG-1,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D16F,𝅯,MUSICAL SYMBOL COMBINING FLAG-2,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D170,𝅰,MUSICAL SYMBOL COMBINING FLAG-3,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D171,𝅱,MUSICAL SYMBOL COMBINING FLAG-4,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D172,𝅲,MUSICAL SYMBOL COMBINING FLAG-5,Mc,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D16E,𝅮,MUSICAL SYMBOL COMBINING FLAG-1,Mc,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D16F,𝅯,MUSICAL SYMBOL COMBINING FLAG-2,Mc,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D170,𝅰,MUSICAL SYMBOL COMBINING FLAG-3,Mc,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D171,𝅱,MUSICAL SYMBOL COMBINING FLAG-4,Mc,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D172,𝅲,MUSICAL SYMBOL COMBINING FLAG-5,Mc,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D17B,𝅻,MUSICAL SYMBOL COMBINING ACCENT,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D17C,𝅼,MUSICAL SYMBOL COMBINING STACCATO,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D17D,𝅽,MUSICAL SYMBOL COMBINING TENUTO,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80192,10 +80192,10 @@ U+1D190,𝆐,MUSICAL SYMBOL MEZZO,So,Musical Symbols,Noto,NotoMusic,Unifont by p
 U+1D191,𝆑,MUSICAL SYMBOL FORTE,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D192,𝆒,MUSICAL SYMBOL CRESCENDO,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D193,𝆓,MUSICAL SYMBOL DECRESCENDO,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D194,𝆔,MUSICAL SYMBOL GRACE NOTE SLASH,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D195,𝆕,MUSICAL SYMBOL GRACE NOTE NO SLASH,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D194,𝆔,MUSICAL SYMBOL GRACE NOTE SLASH,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
+U+1D195,𝆕,MUSICAL SYMBOL GRACE NOTE NO SLASH,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D196,𝆖,MUSICAL SYMBOL TR,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D197,𝆗,MUSICAL SYMBOL TURN,So,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D197,𝆗,MUSICAL SYMBOL TURN,So,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D198,𝆘,MUSICAL SYMBOL INVERTED TURN,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D199,𝆙,MUSICAL SYMBOL TURN SLASH,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D19A,𝆚,MUSICAL SYMBOL TURN UP,So,Musical Symbols,Noto,NotoMusic,Unifont by program
@@ -80214,7 +80214,7 @@ U+1D1A6,𝆦,MUSICAL SYMBOL HAUPTSTIMME,So,Musical Symbols,Noto,NotoMusic,Unifon
 U+1D1A7,𝆧,MUSICAL SYMBOL NEBENSTIMME,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D1A8,𝆨,MUSICAL SYMBOL END OF STIMME,So,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D1A9,𝆩,MUSICAL SYMBOL DEGREE SLASH,So,Musical Symbols,Noto,NotoMusic,Unifont by program
-U+1D1AA,𝆪,MUSICAL SYMBOL COMBINING DOWN BOW,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
+U+1D1AA,𝆪,MUSICAL SYMBOL COMBINING DOWN BOW,Mn,Musical Symbols,drawn by hand for this font,drawn stroke by stroke,Unifont by program
 U+1D1AB,𝆫,MUSICAL SYMBOL COMBINING UP BOW,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D1AC,𝆬,MUSICAL SYMBOL COMBINING HARMONIC,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
 U+1D1AD,𝆭,MUSICAL SYMBOL COMBINING SNAP PIZZICATO,Mn,Musical Symbols,Noto,NotoMusic,Unifont by program
